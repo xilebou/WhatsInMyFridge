@@ -7,4 +7,6 @@ import java.util.UUID;
 
 public interface PantryIngredientRepository extends JpaRepository<PantryIngredient, Long> {
     void deleteAllByUuid(UUID uuid);
+
+    PantryIngredient findAllByUuid(UUID uuid);
 }

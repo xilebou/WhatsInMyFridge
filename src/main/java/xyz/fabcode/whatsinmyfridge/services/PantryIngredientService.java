@@ -52,6 +52,6 @@ public class PantryIngredientService {
     }
 
     protected PantryIngredient getIngredientEntityWithUuid(UUID uuid) {
-
+        return pantryIngredientRepository.findAllByUuid(uuid);
     }
 }
