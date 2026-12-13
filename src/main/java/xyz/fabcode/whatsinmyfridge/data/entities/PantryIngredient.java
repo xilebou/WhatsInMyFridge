@@ -21,4 +21,9 @@ public class PantryIngredient {
     @OneToOne
     @JoinColumn(name = "generic_id")
     private Ingredient generic;
+    private Double quantity;
+    private LocalDate expirationDate;
+
+    @Column(unique = true)
+    private String barcode;
 }

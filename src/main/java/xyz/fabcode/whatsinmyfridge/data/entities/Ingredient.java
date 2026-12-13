@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.Data;
 
 import java.time.LocalDate;
+import java.util.UUID;
 
 @Data
 @Entity
@@ -15,14 +16,10 @@ public class Ingredient {
     @Id
     private Long id;
 
+    private UUID uuid;
+
     private String name;
-
-    @Column(unique = true)
-    private String barcode;
-
     @Enumerated(EnumType.STRING)
-    private QuantityUnit unitType;
+    private QuantityUnit unit;
     private String description;
-    private Double quantity;
-    private LocalDate expirationDate;
 }

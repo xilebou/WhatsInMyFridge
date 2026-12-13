@@ -6,6 +6,7 @@ import jakarta.persistence.OneToMany;
 import lombok.Data;
 
 import java.util.Collection;
+import java.util.UUID;
 
 @Data
 @Entity
@@ -19,4 +20,5 @@ public class Recipe {
     private String name;
     private String instructions;
     private String imageURL;
+    private UUID uuid;
 }
