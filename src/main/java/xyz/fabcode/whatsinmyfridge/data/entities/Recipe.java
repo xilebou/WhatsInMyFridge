@@ -1,8 +1,6 @@
 package xyz.fabcode.whatsinmyfridge.data.entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
+import jakarta.persistence.*;
 import lombok.Data;
 
 import java.util.Collection;
@@ -12,6 +10,7 @@ import java.util.UUID;
 @Entity
 public class Recipe {
     @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
 
     @OneToMany

@@ -1,0 +1,23 @@
+package xyz.fabcode.whatsinmyfridge.data.dtos;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+
+import java.time.LocalDate;
+import java.util.UUID;
+
+@Data
+@Builder
+@AllArgsConstructor
+public class IngredientDTO {
+    private String uuid;
+    private String barcode;
+    private String description;
+    private double quantity;
+    private String unit;
+    private LocalDate expiryDate;
+    private String name;
+    private UUID genericUuid;
+    private UUID pantryUuid;
+}
