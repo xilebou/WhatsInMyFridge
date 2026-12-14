@@ -1,7 +1,7 @@
 import {useEffect, useState} from "react";
 import type {Ingredient} from "../models/Ingredient.ts";
 import {usePantryIngredient} from "../hooks/ingredientHooks.ts";
-import {Container, Stack, Typography} from "@mui/material";
+import {Container, Divider, Stack, Typography} from "@mui/material";
 import {useParams} from "react-router";
 
 export default function FullIngredientView() {
@@ -17,19 +17,26 @@ export default function FullIngredientView() {
 
 
     return (
-        <Container>
-            <Stack>
-                <Typography variant="h3">{ingredient[0]?.name ?? "No name"}</Typography>
-                <Typography variant="h5">{ingredient[0]?.description}</Typography>
-                <Typography variant="h5">{ingredient[0]?.barcode}</Typography>
+        <Container sx={{mt: 4}}>
+            <Stack direction={{xs: "column", md: "row"}} spacing={4} sx={{alignItems: "center", border: "2px solid blue", padding: 2, backgroundColor: "lightgrey"}}>
                 <img
                     srcSet={`${i?.imageURL}?w=164&h=164&fit=crop&auto=format&dpr=2 2x`}
                     src={`${i?.imageURL}?w=164&h=164&fit=crop&auto=format`}
                     alt={i?.name}
                     loading="lazy"
-                    height={675}
-                    width={675}
+                    style={{maxWidth: "100%", height: "auto", objectFit: "cover"}}
+                    height={600}
+                    width={600}
                 />
+                <Stack sx={{flex: 1}}>
+                    <Typography variant="h3">{ingredient[0]?.name ?? "Sans nom"}</Typography>
+                    <Divider component="div" sx={{mb: 5}}/>
+                    <Typography variant="body1" color="text.secondary">{ingredient[0]?.description}</Typography>
+                    <Typography variant="body2">{"Code barre: " + (ingredient[0]?.barcode ?? "-")}</Typography>
+                    <Typography variant="h6" sx={{textDecoration: "underline"}}>
+                        {"Vous avez: " + (ingredient[0]?.quantity ?? 0) + " " + (ingredient[0]?.unit ?? "") + " de cet item"}
+                    </Typography>
+                </Stack>
             </Stack>
         </Container>
     )
