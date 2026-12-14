@@ -40,11 +40,10 @@ public class PantryIngredientController {
     }
 
     @PutMapping("/{uuid}")
-    public ResponseEntity<Void> updatePantryIngredient(@PathVariable UUID uuid, @RequestBody IngredientDTO ingredientDTO) {
+    public ResponseEntity<Void> updatePantryIngredient(@PathVariable String uuid, @RequestBody IngredientDTO ingredientDTO) {
         // Assuming pantryUuid can be optional or extracted from DTO, let's pass uuid and pantryUuid or handle update appropriately
         // Let's check PantryIngredientService updatePantryIngredient signature: public void updatePantryIngredient(IngredientDTO ingredientDTO, UUID pantryUuid)
-        UUID pantryUuid = ingredientDTO.getPantryUuid();
-        pantryIngredientService.updatePantryIngredient(ingredientDTO, pantryUuid);
+        pantryIngredientService.updatePantryIngredient(ingredientDTO);
         return ResponseEntity.ok().build();
     }
 

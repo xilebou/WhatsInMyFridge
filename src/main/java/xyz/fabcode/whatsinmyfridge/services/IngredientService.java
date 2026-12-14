@@ -37,10 +37,14 @@ public class IngredientService {
             return false;
         }
         // if there is a generic ingredient with the same name that matches
-        if (ingredientRepository.countAllByName(generic.getName()) != 0) {
+        else if (ingredientRepository.countAllByName(generic.getName()) != 0) {
             Ingredient matchingGeneric = ingredientRepository.findFirstByName(generic.getName());
             generic.setId(matchingGeneric.getId());
             return false;
+        }
+
+        else {
+            ingredientRepository.save(generic);
         }
 
         return true;

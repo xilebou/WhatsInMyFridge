@@ -23,6 +23,7 @@ public class IngredientMapper {
         pantryIngredient.setQuantity(ingredientDTO.getQuantity());
         pantryIngredient.setName(ingredientDTO.getName());
         pantryIngredient.setImageURL(ingredientDTO.getImageURL());
+        pantryIngredient.setUuid(ingredientDTO.getUuid() != null ? UUID.fromString(ingredientDTO.getUuid()): null);
         return pantryIngredient;
     }
     
@@ -32,10 +33,12 @@ public class IngredientMapper {
         return IngredientDTO.builder()
                 .uuid(String.valueOf(pantryIngredient.getUuid()))
                 .barcode(pantryIngredient.getBarcode())
+                .name(pantryIngredient.getName() != null ? pantryIngredient.getName(): pantryIngredient.getGeneric().getName())
                 .description(pantryIngredient.getGeneric().getDescription())
                 .quantity(pantryIngredient.getQuantity())
                 .unit(pantryIngredient.getGeneric().getUnit().toString())
                 .expiryDate(pantryIngredient.getExpirationDate())
+                .genericUuid(pantryIngredient.getGeneric() != null ? pantryIngredient.getGeneric().getUuid(): null)
                 .imageURL(pantryIngredient.getImageURL())
                 .build();
     }

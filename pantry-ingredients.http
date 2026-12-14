@@ -11,30 +11,26 @@ POST http://localhost:8080/api/pantry-ingredients
 Content-Type: application/json
 
 {
-  "name": "Milk",
-  "barcode": "1234567890123",
-  "description": "Fresh whole milk",
+  "name": "Eggs",
+  "description": "Eggs",
   "quantity": 1.0,
-  "unit": "L",
+  "unit": "UNIT",
   "expiryDate": "2026-12-03"
 }
-###
-GET http://localhost:8080/api/pantry-ingredients
-Accept: application/json
 
 ### Update an existing pantry ingredient
-PUT http://localhost:8080/api/pantry-ingredients/123e4567-e89b-12d3-a456-426614174000
+PUT http://localhost:8080/api/pantry-ingredients/26ecdbbe-1e5b-452e-ade5-da506e96a3e3
 Content-Type: application/json
 
 {
-  "uuid": "123e4567-e89b-12d3-a456-426614174000",
-  "name": "Organic Milk",
+  "uuid": "629b5648-3f9e-4ac8-8ec4-e007b68c10cc",
+  "name": "Very good milk",
   "barcode": "1234567890123",
-  "description": "Fresh organic whole milk",
+  "description": "best milk",
   "quantity": 2.0,
-  "unit": "LITER",
-  "expiryDate": "2027-01-15"
+  "unit": "L",
+  "expiryDate": "2027-01-16"
 }
 
 ### Delete a pantry ingredient
-DELETE http://localhost:8080/api/pantry-ingredients/123e4567-e89b-12d3-a456-426614174000
+DELETE http://localhost:8080/api/pantry-ingredients/629b5648-3f9e-4ac8-8ec4-e007b68c10cc

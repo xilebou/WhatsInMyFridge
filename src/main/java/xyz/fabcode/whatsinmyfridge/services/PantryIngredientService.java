@@ -49,10 +49,7 @@ public class PantryIngredientService {
             PantryIngredient exisistingPantryIngredient = pantryIngredientRepository.findFirstByBarcodeAndExpirationDate(createdIngredientEntity.getBarcode(), createdIngredientEntity.getExpirationDate());
             exisistingPantryIngredient.setQuantity(exisistingPantryIngredient.getQuantity() + createdIngredientEntity.getQuantity());
             pantryIngredientRepository.save(exisistingPantryIngredient);
-        } else if (pantryIngredientRepository.countAllByBarcodeOrUuid(ingredientDTO.getBarcode(),
-                ingredientDTO.getUuid()) == 0) { // if new item
-            pantryIngredientRepository.save(createdIngredientEntity);
-        }  else {
+        } else {
             pantryIngredientRepository.save(createdIngredientEntity);
         }
     }
@@ -61,13 +58,18 @@ public class PantryIngredientService {
         pantryIngredientRepository.deleteAllByUuid(uuid);
     }
 
-    public void updatePantryIngredient(IngredientDTO ingredientDTO, UUID pantryUuid) {
+    public void updatePantryIngredient(IngredientDTO ingredientDTO) {
         PantryIngredient ingredient = getIngredientEntityWithUuid(UUID.fromString(ingredientDTO.getUuid()));
+
+        if (ingredient == null) {
+            addPantryIngredient(ingredientDTO);
+            return;
+        }
+
         ingredient.setName(ingredientDTO.getName());
         ingredient.setQuantity(ingredientDTO.getQuantity());
         ingredient.setExpirationDate(ingredientDTO.getExpiryDate());
         ingredient.setBarcode(ingredientDTO.getBarcode());
-        ingredient.setPantry(pantryService.getPantryEntityWithUuid(pantryUuid));
 
         pantryIngredientRepository.save(ingredient);
     }

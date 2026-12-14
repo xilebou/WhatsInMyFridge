@@ -25,6 +25,9 @@ import static org.mockito.Mockito.*;
 class PantryIngredientServiceTest {
 
     @Mock
+    private IngredientService ingredientService;
+
+    @Mock
     private PantryIngredientRepository pantryIngredientRepository;
 
     @Mock
@@ -51,6 +54,7 @@ class PantryIngredientServiceTest {
                 .build();
 
         PantryIngredient entity = new PantryIngredient();
+        entity.setGeneric(new Ingredient());
         when(mapper.mapToEntity(dto)).thenReturn(entity);
         when(pantryIngredientRepository.save(entity)).thenReturn(entity);
 
@@ -73,10 +77,8 @@ class PantryIngredientServiceTest {
     @Test
     void updatePantryIngredient() {
         UUID uuid = UUID.randomUUID();
-        UUID pantryUuid = UUID.randomUUID();
         IngredientDTO dto = IngredientDTO.builder()
                 .uuid(uuid.toString())
-                .pantryUuid(pantryUuid)
                 .name("Organic Milk")
                 .quantity(2.0)
                 .unit("LITER")
@@ -86,19 +88,16 @@ class PantryIngredientServiceTest {
 
         PantryIngredient existingIngredient = new PantryIngredient();
         existingIngredient.setUuid(uuid);
-        Pantry pantry = new Pantry();
 
         when(pantryIngredientRepository.findAllByUuid(uuid)).thenReturn(existingIngredient);
-        when(pantryService.getPantryEntityWithUuid(pantryUuid)).thenReturn(pantry);
         when(pantryIngredientRepository.save(existingIngredient)).thenReturn(existingIngredient);
 
-        pantryIngredientService.updatePantryIngredient(dto, pantryUuid);
+        pantryIngredientService.updatePantryIngredient(dto);
 
         assertEquals("Organic Milk", existingIngredient.getName());
         assertEquals(2.0, existingIngredient.getQuantity());
         assertEquals(dto.getExpiryDate(), existingIngredient.getExpirationDate());
         assertEquals("12345", existingIngredient.getBarcode());
-        assertEquals(pantry, existingIngredient.getPantry());
         verify(pantryIngredientRepository, times(1)).save(existingIngredient);
     }
 

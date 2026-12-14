@@ -90,18 +90,17 @@ class PantryIngredientControllerTest {
         UUID uuid = UUID.randomUUID();
         IngredientDTO dto = IngredientDTO.builder()
                 .uuid(uuid.toString())
-                .pantryUuid(uuid)
                 .name("Milk")
                 .quantity(2.0)
                 .unit("LITER")
                 .expiryDate(LocalDate.now().plusDays(5))
                 .build();
 
-        doNothing().when(pantryIngredientService).updatePantryIngredient(any(IngredientDTO.class), any(UUID.class));
+        doNothing().when(pantryIngredientService).updatePantryIngredient(any(IngredientDTO.class));
 
-        ResponseEntity<Void> response = pantryIngredientController.updatePantryIngredient(uuid, dto);
+        ResponseEntity<Void> response = pantryIngredientController.updatePantryIngredient(uuid.toString(), dto);
         assertEquals(HttpStatus.OK, response.getStatusCode());
-        verify(pantryIngredientService, times(1)).updatePantryIngredient(eq(dto), eq(uuid));
+        verify(pantryIngredientService, times(1)).updatePantryIngredient(eq(dto));
     }
 
     @Test
