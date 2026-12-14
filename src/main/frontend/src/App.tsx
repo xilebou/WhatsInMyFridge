@@ -8,7 +8,7 @@ function App() {
             <Routes>
                 <Route element={<MainLayout/>}>
                     <Route path={"/"} index element/>
-                    <Route path={"/pantry"} index element={<Pantry/>}/>
+                    <Route path={"/pantry"} element={<Pantry/>}/>
                 </Route>
 
             </Routes>

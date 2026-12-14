@@ -10,9 +10,10 @@ import Collapse from '@mui/material/Collapse';
 import ExpandLess from '@mui/icons-material/ExpandLess';
 import ExpandMore from '@mui/icons-material/ExpandMore';
 import StarBorder from '@mui/icons-material/StarBorder';
-import {Kitchen, QrCode2} from "@mui/icons-material";
+import {Dashboard, Kitchen, QrCode2} from "@mui/icons-material";
 import {useState} from "react";
 import Box from "@mui/material/Box";
+import {useNavigate} from "react-router";
 
 export default function NavigationMenu({drawerState}: any) {
     const [drawerOpen, setDrawerOpen] = drawerState;
@@ -28,6 +29,7 @@ export default function NavigationMenu({drawerState}: any) {
 
 function NestedList({setDrawerOpen}: any) {
     const [itemOpen, setItemOpen] = useState(false);
+    const navigate = useNavigate();
 
     function toggleSubMenu(ev: React.MouseEvent<HTMLDivElement>) {
         setItemOpen(b => !b);
@@ -46,13 +48,19 @@ function NestedList({setDrawerOpen}: any) {
                 </ListSubheader>
             }
         >
-            <ListItemButton>
+            <ListItemButton onClick={() => navigate("/")}>
+                <ListItemIcon>
+                    <Dashboard/>
+                </ListItemIcon>
+                <ListItemText primary="Tableau de bord"/>
+            </ListItemButton>
+            <ListItemButton onClick={() => navigate("/pantry")}>
                 <ListItemIcon>
                     <Kitchen/>
                 </ListItemIcon>
                 <ListItemText primary="Garde-Manger"/>
             </ListItemButton>
-            <ListItemButton>
+            <ListItemButton onClick={() => navigate("/add-ingredients")}>
                 <ListItemIcon>
                     <QrCode2/>
                 </ListItemIcon>
@@ -63,7 +71,8 @@ function NestedList({setDrawerOpen}: any) {
             </ListItemButton>
             <Collapse in={itemOpen} timeout="auto" unmountOnExit>
                 <List component="div" disablePadding>
-                    <ListItemButton sx={{pl: 4}}>
+                    <ListItemButton sx={{pl: 4}}
+                                    onClick={() => navigate("/add-ingredients/favorite")}>
                         <ListItemIcon>
                             <StarBorder/>
                         </ListItemIcon>

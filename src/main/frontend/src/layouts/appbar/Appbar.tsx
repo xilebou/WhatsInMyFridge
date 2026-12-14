@@ -10,11 +10,13 @@ import Menu from '@mui/material/Menu';
 import {useState} from "react";
 import * as React from "react";
 import NavigationMenu from "./NavigationMenu.tsx";
+import {useNavigate} from "react-router";
 
 export default function Appbar() {
     const [auth, ] = React.useState(true);
     const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
     const drawerState = useState(false);
+    const navigate = useNavigate();
 
     const handleMenu = (event: React.MouseEvent<HTMLElement>) => {
         setAnchorEl(event.currentTarget);
@@ -39,7 +41,7 @@ export default function Appbar() {
                         <MenuIcon/>
                     </IconButton>
                     <Typography variant="h6" component="div" sx={{flexGrow: 1}}>
-                        Photos
+                        Garde manger
                     </Typography>
                     {auth && (
                         <div>
@@ -68,8 +70,10 @@ export default function Appbar() {
                                 open={Boolean(anchorEl)}
                                 onClose={handleClose}
                             >
-                                <MenuItem onClick={handleClose}>Profile</MenuItem>
-                                <MenuItem onClick={handleClose}>My account</MenuItem>
+                                <MenuItem onClick={() => {
+                                    navigate("/my-account")
+                                    handleClose();
+                                }}>Profile</MenuItem>
                             </Menu>
                         </div>
                     )}
