@@ -15,9 +15,12 @@ Content-Type: application/json
   "barcode": "1234567890123",
   "description": "Fresh whole milk",
   "quantity": 1.0,
-  "unit": "LITER",
-  "expiryDate": "2026-12-31"
+  "unit": "L",
+  "expiryDate": "2026-12-03"
 }
+###
+GET http://localhost:8080/api/pantry-ingredients
+Accept: application/json
 
 ### Update an existing pantry ingredient
 PUT http://localhost:8080/api/pantry-ingredients/123e4567-e89b-12d3-a456-426614174000

@@ -27,6 +27,8 @@ public class IngredientMapper {
     }
     
     public IngredientDTO mapToDto(PantryIngredient pantryIngredient) {
+        if (pantryIngredient == null) return null;
+
         return IngredientDTO.builder()
                 .uuid(String.valueOf(pantryIngredient.getUuid()))
                 .barcode(pantryIngredient.getBarcode())
