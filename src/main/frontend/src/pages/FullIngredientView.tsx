@@ -21,7 +21,7 @@ export default function FullIngredientView() {
             <Stack direction={{xs: "column", md: "row"}} spacing={4} sx={{alignItems: "center", border: "2px solid blue", padding: 2, backgroundColor: "lightgrey"}}>
                 <img
                     srcSet={`${i?.imageURL}?w=164&h=164&fit=crop&auto=format&dpr=2 2x`}
-                    src={`${i?.imageURL}?w=164&h=164&fit=crop&auto=format`}
+                    src={`${i?.imageURL}?w=600h=600&fit=crop&auto=format`}
                     alt={i?.name}
                     loading="lazy"
                     style={{maxWidth: "100%", height: "auto", objectFit: "cover"}}

@@ -10,7 +10,7 @@ export default function PantryIngredient(ingredient: Ingredient) {
     const navigate = useNavigate();
 
     return (
-        <Card sx={{ maxWidth: 345 }} onClick={() => {
+        <Card sx={{ maxWidth: 250 }} onClick={() => {
             navigate(`/ingredient/${ingredient.uuid}`)
         }}>
             <CardHeader
@@ -19,8 +19,8 @@ export default function PantryIngredient(ingredient: Ingredient) {
             />
             <CardMedia
                 component="img"
-                height="194"
-                image={"/static/images/cards/" + ingredient.imageURL}
+                width="194"
+                image={ingredient.imageURL + "?w=194&h=194&fit=crop&auto=format"}
                 alt={ingredient.name}
             />
             <CardContent>
