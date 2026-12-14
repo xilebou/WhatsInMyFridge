@@ -7,8 +7,15 @@ const fetcher = async (input: RequestInfo | URL, init?: RequestInit) => {
 };
 
 export function usePantryIngredients(): Ingredient[] {
-    const { data, error, isLoading } = useSWR('/api/pantry-ingredients', fetcher);
+    const {data, error, isLoading} = useSWR('/api/pantry-ingredients', fetcher);
     if (error) return [];
     if (isLoading) return [];
+    return data;
+}
+
+export function usePantryIngredient(uuid: string | undefined) {
+    const {data, error, isLoading} = useSWR(`/api/pantry-ingredients/${uuid}`, fetcher);
+    if (error) throw new Error("error while fetching ingredient");
+    if (isLoading) return null;
     return data;
 }

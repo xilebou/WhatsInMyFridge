@@ -5,7 +5,6 @@ import {usePantryIngredients} from "../hooks/ingredientHooks.ts";
 
 export default function Pantry() {
     const ingredients = usePantryIngredients();
-    console.log(ingredients);
 
     return (
         <Container>
@@ -14,7 +13,7 @@ export default function Pantry() {
             <Grid container spacing={5}>
                     {ingredients.map(i => {
                         return (<>
-                                <PantryIngredient {...i}/>
+                                <PantryIngredient {...i} key={i.uuid}/>
                             </>
                         );
                     })}
