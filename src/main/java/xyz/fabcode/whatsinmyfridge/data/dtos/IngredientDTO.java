@@ -20,4 +20,5 @@ public class IngredientDTO {
     private String name;
     private UUID genericUuid;
     private UUID pantryUuid;
+    private String imageURL;
 }

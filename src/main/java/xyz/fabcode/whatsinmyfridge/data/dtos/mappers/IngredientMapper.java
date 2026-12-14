@@ -22,6 +22,7 @@ public class IngredientMapper {
         pantryIngredient.setGeneric(generic);
         pantryIngredient.setQuantity(ingredientDTO.getQuantity());
         pantryIngredient.setName(ingredientDTO.getName());
+        pantryIngredient.setImageURL(ingredientDTO.getImageURL());
         return pantryIngredient;
     }
     
@@ -33,6 +34,7 @@ public class IngredientMapper {
                 .quantity(pantryIngredient.getQuantity())
                 .unit(pantryIngredient.getGeneric().getUnit().toString())
                 .expiryDate(pantryIngredient.getExpirationDate())
+                .imageURL(pantryIngredient.getImageURL())
                 .build();
     }
 }

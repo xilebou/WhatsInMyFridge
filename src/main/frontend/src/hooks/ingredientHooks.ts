@@ -1,0 +1,14 @@
+import type {Ingredient} from "../models/Ingredient.ts";
+import useSWR from "swr";
+
+const fetcher = async (input: RequestInfo | URL, init?: RequestInit) => {
+    const res = await fetch(input, init);
+    return await res.json();
+};
+
+export function usePantryIngredients(): Ingredient[] {
+    const { data, error, isLoading } = useSWR('/api/pantry-ingredients', fetcher);
+    if (error) return [];
+    if (isLoading) return [];
+    return data;
+}
