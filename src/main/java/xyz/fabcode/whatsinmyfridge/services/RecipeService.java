@@ -16,12 +16,17 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Service
-@RequiredArgsConstructor
 public class RecipeService {
 
     private final RecipeRepository recipeRepository;
-    private final IngredientRepository ingredientRepository;
     private final RecipeMapper recipeMapper;
+    private final IngredientService ingredientService;
+
+    public RecipeService(RecipeRepository recipeRepository, RecipeMapper recipeMapper, IngredientService ingredientService) {
+        this.recipeRepository = recipeRepository;
+        this.recipeMapper = recipeMapper;
+        this.ingredientService = ingredientService;
+    }
 
     public Collection<RecipeDTO> getAllRecipes() {
         return recipeRepository.findAll().stream()
@@ -39,7 +44,7 @@ public class RecipeService {
         if (recipeDTO.getUuid() == null) {
             recipeDTO.setUuid(UUID.randomUUID());
         }
-        List<Ingredient> ingredients = resolveIngredients(recipeDTO.getIngredients());
+        List<Ingredient> ingredients = ingredientService.resolveIngredients(recipeDTO.getIngredients());
         Recipe recipe = recipeMapper.mapToEntity(recipeDTO, ingredients);
         Recipe saved = recipeRepository.save(recipe);
         return recipeMapper.mapToDto(saved);
@@ -52,7 +57,7 @@ public class RecipeService {
             return null;
         }
         recipeDTO.setUuid(uuid);
-        List<Ingredient> ingredients = resolveIngredients(recipeDTO.getIngredients());
+        List<Ingredient> ingredients = ingredientService.resolveIngredients(recipeDTO.getIngredients());
         Recipe updated = recipeMapper.mapToEntity(recipeDTO, ingredients);
         updated.setId(existing.getId());
         Recipe saved = recipeRepository.save(updated);
@@ -67,19 +72,5 @@ public class RecipeService {
         }
     }
 
-    private List<Ingredient> resolveIngredients(Collection<String> ingredientNames) {
-        if (ingredientNames == null) {
-            return List.of();
-        }
-        return ingredientNames.stream()
-                .map(name -> ingredientRepository.findAll().stream()
-                        .filter(i -> i.getName().equalsIgnoreCase(name))
-                        .findFirst()
-                        .orElseGet(() -> {
-                            Ingredient newIng = new Ingredient();
-                            newIng.setName(name);
-                            return ingredientRepository.save(newIng);
-                        }))
-                .collect(Collectors.toList());
-    }
+
 }

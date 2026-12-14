@@ -9,7 +9,6 @@ import xyz.fabcode.whatsinmyfridge.data.dtos.RecipeDTO;
 import xyz.fabcode.whatsinmyfridge.data.dtos.mappers.RecipeMapper;
 import xyz.fabcode.whatsinmyfridge.data.entities.Ingredient;
 import xyz.fabcode.whatsinmyfridge.data.entities.Recipe;
-import xyz.fabcode.whatsinmyfridge.data.repositories.IngredientRepository;
 import xyz.fabcode.whatsinmyfridge.data.repositories.RecipeRepository;
 
 import java.util.Collection;
@@ -27,7 +26,7 @@ class RecipeServiceTest {
     private RecipeRepository recipeRepository;
 
     @Mock
-    private IngredientRepository ingredientRepository;
+    private IngredientService ingredientService;
 
     @Mock
     private RecipeMapper recipeMapper;
@@ -111,7 +110,7 @@ class RecipeServiceTest {
         Ingredient existingIngredient = new Ingredient();
         existingIngredient.setName("Flour");
 
-        when(ingredientRepository.findAll()).thenReturn(List.of(existingIngredient));
+        when(ingredientService.resolveIngredients(any())).thenReturn(List.of(existingIngredient));
         when(recipeMapper.mapToEntity(eq(inputDto), any(List.class))).thenReturn(recipe);
         when(recipeRepository.save(recipe)).thenReturn(savedRecipe);
         when(recipeMapper.mapToDto(savedRecipe)).thenReturn(outputDto);
@@ -151,8 +150,7 @@ class RecipeServiceTest {
                 .build();
 
         when(recipeRepository.findFirstByUuid(uuid)).thenReturn(existing);
-        when(ingredientRepository.findAll()).thenReturn(List.of());
-        when(ingredientRepository.save(any(Ingredient.class))).thenAnswer(invocation -> invocation.getArgument(0));
+        when(ingredientService.resolveIngredients(any())).thenReturn(List.of());
         when(recipeMapper.mapToEntity(eq(inputDto), any(List.class))).thenReturn(mappedRecipe);
         when(recipeRepository.save(mappedRecipe)).thenReturn(savedRecipe);
         when(recipeMapper.mapToDto(savedRecipe)).thenReturn(outputDto);
