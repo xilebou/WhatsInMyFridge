@@ -8,7 +8,7 @@ export default function Dashboard() {
 
     return (<Container>
         {recipes.map((r) => {
-           return <RecipeComponent {...r}/>
+           return <RecipeComponent {...r} key={r.uuid}/>
         })}
     </Container>);
 }

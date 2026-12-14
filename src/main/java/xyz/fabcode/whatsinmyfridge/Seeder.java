@@ -87,6 +87,7 @@ public class Seeder implements CommandLineRunner {
         pantryIngredient1.setExpirationDate(LocalDate.now().plusDays(7));
         pantryIngredient1.setPantry(pantry);
         pantryIngredient1.setGeneric(milk);
+        pantryIngredient1.setImageURL("https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftiimg.tistatic.com%2Ffp%2F1%2F007%2F684%2Fnatural-farm-fresh-rich-in-proteins-calcium-hygienically-packed-white-cow-milk-623.jpg&f=1&nofb=1&ipt=140a88428e7958481b8f08a051c2081731b21cc8930fb5d4d2323c9a42fef7b4&ipo=images");
         pantryIngredientRepository.save(pantryIngredient1);
 
         PantryIngredient pantryIngredient2 = new PantryIngredient();
@@ -96,6 +97,7 @@ public class Seeder implements CommandLineRunner {
         pantryIngredient2.setExpirationDate(LocalDate.now().plusDays(10));
         pantryIngredient2.setPantry(pantry);
         pantryIngredient2.setGeneric(eggs);
+        pantryIngredient2.setImageURL("https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2F1.bp.blogspot.com%2F-GqmEmnKLa9I%2FUwkmNko962I%2FAAAAAAAABbk%2FiHep7HG9G4s%2Fs1600%2Fscrambled2.jpg&f=1&nofb=1&ipt=57ca07ab5f024896c36cc07fa7052df423221a8e565fac832678346e96719855&ipo=images");
         pantryIngredientRepository.save(pantryIngredient2);
 
         PantryIngredient pantryIngredient3 = new PantryIngredient();
@@ -105,6 +107,7 @@ public class Seeder implements CommandLineRunner {
         pantryIngredient3.setExpirationDate(LocalDate.now().plusDays(14));
         pantryIngredient3.setPantry(pantry);
         pantryIngredient3.setGeneric(cheese);
+        pantryIngredient3.setImageURL("https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse1.mm.bing.net%2Fth%2Fid%2FOIP.dcRG6XEi4HquYrjaDO9SGAHaEK%3Fpid%3DApi&f=1&ipt=e9409fc328ec3e71f2e41dd799092e760843b67702000793975eaa972c155c02&ipo=images");
         pantryIngredientRepository.save(pantryIngredient3);
 
         PantryIngredient pantryIngredient4 = new PantryIngredient();
@@ -114,6 +117,7 @@ public class Seeder implements CommandLineRunner {
         pantryIngredient4.setExpirationDate(LocalDate.now().plusDays(30));
         pantryIngredient4.setPantry(pantry);
         pantryIngredient4.setGeneric(butter);
+        pantryIngredient4.setImageURL("https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fpngimg.com%2Fuploads%2Fbutter%2Fbutter_PNG96689.png&f=1&nofb=1&ipt=179899363c8ad68ce1084c9422cbdbfe9a03d86a289159086667369eb6b4384f&ipo=images");
         pantryIngredientRepository.save(pantryIngredient4);
 
         PantryIngredient pantryIngredient5 = new PantryIngredient();
@@ -123,6 +127,7 @@ public class Seeder implements CommandLineRunner {
         pantryIngredient5.setExpirationDate(LocalDate.now().plusDays(90));
         pantryIngredient5.setPantry(pantry);
         pantryIngredient5.setGeneric(flour);
+        pantryIngredient5.setImageURL("https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.gannett-cdn.com%2Fpresto%2F2020%2F04%2F27%2FUSAT%2Fe88332ed-9706-454f-b95c-a3cc7afba395-flour.jpg%3Fcrop%3D2111%2C1188%2Cx9%2Cy0%26width%3D1600%26height%3D800%26fit%3Dbounds&f=1&nofb=1&ipt=2006bd303bf5a364c2e603e191521f2c583b1799925c946720bc1ff86f5b8f47&ipo=images");
         pantryIngredientRepository.save(pantryIngredient5);
 
         log.info("Seed data successfully inserted!");

@@ -32,5 +32,6 @@ public class PantryIngredient {
 
     @Column(unique = true)
     private String barcode;
+    @Column(length = 8192)
     private String imageURL;
 }
