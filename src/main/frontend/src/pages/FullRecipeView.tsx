@@ -1,0 +1,45 @@
+import {Container, Divider, ListItemText, Stack, Typography} from "@mui/material";
+import {useParams} from "react-router";
+import {useEffect, useState} from "react";
+import {useRecipe} from "../hooks/recipeHooks.ts";
+import type {Recipe} from "../models/Recipe.ts";
+import List from "@mui/material/List";
+
+export default function FullRecipeView() {
+    const {recipeUuid} = useParams();
+    const recipeData = useRecipe(recipeUuid);
+    const recipe: [Recipe | null, any] = useState(null);
+    const r = recipe[0];
+    useEffect(() => {
+        if (recipeData) {
+            recipe[1](recipeData);
+        }
+    }, [recipeData]);
+
+    return (
+        <Container sx={{mt: 4}}>
+            <Stack direction={{xs: "column", md: "row"}} spacing={4}
+                   sx={{alignItems: "center", border: "2px solid blue", padding: 2, backgroundColor: "lightgrey"}}>
+                <img
+                    srcSet={`${r?.imageURL}?w=164&h=164&fit=crop&auto=format&dpr=2 2x`}
+                    src={`${r?.imageURL}?w=600h=600&fit=crop&auto=format`}
+                    alt={r?.name}
+                    loading="lazy"
+                    style={{maxWidth: "100%", height: "auto", objectFit: "cover"}}
+                    height={600}
+                    width={600}
+                />
+                <Stack sx={{flex: 1}}>
+                    <Typography variant="h3">{recipe[0]?.name ?? "Sans nom"}</Typography>
+                    <Divider component="div" sx={{mb: 5}}/>
+                    <Typography variant="h5" color="text.secondary">Ingredients</Typography>
+                    <List>
+                        {r?.ingredients.map(i => {
+                            return <ListItemText>{i}</ListItemText>;
+                        })}
+                    </List>
+                </Stack>
+            </Stack>
+        </Container>
+    );
+}

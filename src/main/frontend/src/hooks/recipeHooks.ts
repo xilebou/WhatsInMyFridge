@@ -12,3 +12,10 @@ export function useRecipes(): Recipe[] {
     if (isLoading) return [];
     return data;
 }
+
+export function useRecipe(uuid: string | undefined): Recipe | null {
+    const { data, error, isLoading } = useSWR(`/api/recipes/${uuid}`, fetcher);
+    if (error) return null;
+    if (isLoading) return null;
+    return data;
+}

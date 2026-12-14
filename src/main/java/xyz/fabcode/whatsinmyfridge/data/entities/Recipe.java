@@ -13,11 +13,14 @@ public class Recipe {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
 
-    @OneToMany
+    @ManyToMany
     private Collection<Ingredient> ingredients;
 
     private String name;
+    @Lob
     private String instructions;
+    @Column(length = 1000)
     private String imageURL;
+    @Column(unique = true)
     private UUID uuid;
 }

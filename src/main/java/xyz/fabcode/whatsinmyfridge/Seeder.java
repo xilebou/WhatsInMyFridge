@@ -8,12 +8,15 @@ import xyz.fabcode.whatsinmyfridge.data.entities.Ingredient;
 import xyz.fabcode.whatsinmyfridge.data.entities.Pantry;
 import xyz.fabcode.whatsinmyfridge.data.entities.PantryIngredient;
 import xyz.fabcode.whatsinmyfridge.data.entities.User;
+import xyz.fabcode.whatsinmyfridge.data.entities.Recipe;
 import xyz.fabcode.whatsinmyfridge.data.repositories.IngredientRepository;
 import xyz.fabcode.whatsinmyfridge.data.repositories.PantryIngredientRepository;
 import xyz.fabcode.whatsinmyfridge.data.repositories.PantryRepository;
+import xyz.fabcode.whatsinmyfridge.data.repositories.RecipeRepository;
 import xyz.fabcode.whatsinmyfridge.data.repositories.UserRepository;
 
 import java.time.LocalDate;
+import java.util.List;
 import java.util.UUID;
 
 @Slf4j
@@ -25,6 +28,7 @@ public class Seeder implements CommandLineRunner {
     private final PantryRepository pantryRepository;
     private final IngredientRepository ingredientRepository;
     private final PantryIngredientRepository pantryIngredientRepository;
+    private final RecipeRepository recipeRepository;
 
     @Override
     public void run(String... args) throws Exception {
@@ -129,6 +133,22 @@ public class Seeder implements CommandLineRunner {
         pantryIngredient5.setGeneric(flour);
         pantryIngredient5.setImageURL("https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.gannett-cdn.com%2Fpresto%2F2020%2F04%2F27%2FUSAT%2Fe88332ed-9706-454f-b95c-a3cc7afba395-flour.jpg%3Fcrop%3D2111%2C1188%2Cx9%2Cy0%26width%3D1600%26height%3D800%26fit%3Dbounds&f=1&nofb=1&ipt=2006bd303bf5a364c2e603e191521f2c583b1799925c946720bc1ff86f5b8f47&ipo=images");
         pantryIngredientRepository.save(pantryIngredient5);
+
+        Recipe pancakes = new Recipe();
+        pancakes.setUuid(UUID.randomUUID());
+        pancakes.setName("Pancakes");
+        pancakes.setInstructions("Mix flour, milk, eggs, and butter. Cook on a hot griddle until golden brown.");
+        pancakes.setImageURL("https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.kingarthurbaking.com%2Fsites%2Fdefault%2Ffiles%2Frecipe_legacy%2F%2F32-3-large.jpg&f=1&nofb=1&ipt=e9409fc328ec3e71f2e41dd799092e760843b67702000793975eaa972c155c02&ipo=images");
+        pancakes.setIngredients(List.of(flour, milk, eggs, butter));
+        recipeRepository.save(pancakes);
+
+        Recipe cheesyOmelet = new Recipe();
+        cheesyOmelet.setUuid(UUID.randomUUID());
+        cheesyOmelet.setName("Cheesy Omelet");
+        cheesyOmelet.setInstructions("Whisk eggs, melt butter in a pan, pour in eggs, and sprinkle with cheese before folding.");
+        cheesyOmelet.setImageURL("https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.seriouseats.com%2Fthmb%2Fh901U8111285223321509%2F1500x1125%2Ffilters%3Afill%28auto%2C1%29%2F__opt__aboutcom__coeus__resource__storage__generator__derivatives__seriouseats__2021__04__20210408-french-omelette-vicky-wasik-7-1500x1125-a131494e8ee242c7be0c594c7df810f3.jpg&f=1&nofb=1&ipt=140a88428e7958481b8f08a051c2081731b21cc8930fb5d4d2323c9a42fef7b4&ipo=images");
+        cheesyOmelet.setIngredients(List.of(eggs, butter, cheese));
+        recipeRepository.save(cheesyOmelet);
 
         log.info("Seed data successfully inserted!");
     }

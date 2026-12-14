@@ -8,10 +8,13 @@ import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
 import FavoriteIcon from '@mui/icons-material/Favorite';
 import ShareIcon from '@mui/icons-material/Share';
+import {useNavigate} from "react-router";
 
 export default function RecipeComponent(recipe: Recipe) {
+    const navigate = useNavigate();
+
     return (
-        <Card sx={{maxWidth: 345}}>
+        <Card sx={{maxWidth: 345}} onClick={() => navigate(`/recipes/${recipe.uuid}`)}>
             <CardHeader
                 title={recipe.name}
             />

@@ -10,7 +10,7 @@ import Collapse from '@mui/material/Collapse';
 import ExpandLess from '@mui/icons-material/ExpandLess';
 import ExpandMore from '@mui/icons-material/ExpandMore';
 import StarBorder from '@mui/icons-material/StarBorder';
-import {Dashboard, Kitchen, QrCode2} from "@mui/icons-material";
+import {Dashboard, Kitchen, QrCode2, Restaurant} from "@mui/icons-material";
 import {useState} from "react";
 import Box from "@mui/material/Box";
 import {useNavigate} from "react-router";
@@ -59,6 +59,12 @@ function NestedList({setDrawerOpen}: any) {
                     <Kitchen/>
                 </ListItemIcon>
                 <ListItemText primary="Garde-Manger"/>
+            </ListItemButton>
+            <ListItemButton onClick={() => navigate("/recipes")}>
+                <ListItemIcon>
+                    <Restaurant/>
+                </ListItemIcon>
+                <ListItemText primary="Recettes"/>
             </ListItemButton>
             <ListItemButton onClick={() => navigate("/add-ingredients")}>
                 <ListItemIcon>
