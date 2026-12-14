@@ -1,5 +1,6 @@
 package xyz.fabcode.whatsinmyfridge.services;
 
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import xyz.fabcode.whatsinmyfridge.data.dtos.IngredientDTO;
 import xyz.fabcode.whatsinmyfridge.data.dtos.mappers.IngredientMapper;
@@ -31,6 +32,7 @@ public class PantryIngredientService {
      * If Pantry ingredient has no generic, create one, else link it from generic Uuid
      * @param ingredientDTO ingredient to save
      */
+    @Transactional
     public void addPantryIngredient(IngredientDTO ingredientDTO) {
         PantryIngredient createdIngredientEntity = mapper.mapToEntity(ingredientDTO);
         if (createdIngredientEntity.getUuid() == null) createdIngredientEntity.setUuid(UUID.randomUUID());
@@ -54,10 +56,12 @@ public class PantryIngredientService {
         }
     }
 
+    @Transactional
     public void removePantryIngredientWithUuid(UUID uuid) {
         pantryIngredientRepository.deleteAllByUuid(uuid);
     }
 
+    @Transactional
     public void updatePantryIngredient(IngredientDTO ingredientDTO) {
         PantryIngredient ingredient = getIngredientEntityWithUuid(UUID.fromString(ingredientDTO.getUuid()));
 
@@ -74,6 +78,7 @@ public class PantryIngredientService {
         pantryIngredientRepository.save(ingredient);
     }
 
+    @Transactional
     public Collection<IngredientDTO> getAllIngredients() {
         return pantryIngredientRepository.findAll().stream()
                 .map(mapper::mapToDto)
