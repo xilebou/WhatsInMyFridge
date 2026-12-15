@@ -4,9 +4,7 @@ import org.springframework.stereotype.Service;
 import xyz.fabcode.whatsinmyfridge.data.dtos.IngredientDTO;
 import xyz.fabcode.whatsinmyfridge.data.dtos.RecipeDTO;
 
-import java.util.Collection;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
 
 @Service
 public class RecipeFinderService {
@@ -20,15 +18,26 @@ public class RecipeFinderService {
 
     public List<RecipeDTO> findRecipesPossibleWithIngredient(List<UUID> pantryIngredientUuid) {
         Collection<RecipeDTO> candidates = recipeService.getRecipesThatContainIngredients(pantryIngredientUuid);
-        Collection<IngredientDTO> ingredients = pantryIngredientUuid.stream()
-                .map(pantryIngredientService::getIngredientWithUuid)
-                .toList();
+        Collection<IngredientDTO> ingredients = pantryIngredientService.getAllIngredients();
         return candidates.stream()
                 .filter(recipe -> recipeIsDoable(recipe, ingredients))
                 .toList();
     }
 
-    private boolean recipeIsDoable(RecipeDTO recipe, Collection<IngredientDTO> ingredientDTOS) {
-        return true; // or implement actual check
+    private boolean recipeIsDoable(RecipeDTO recipe, Collection<IngredientDTO> availableIngredients) {
+        for (IngredientDTO recipeIngredient: recipe.getIngredients()) {
+            if (availableIngredients.stream().noneMatch(i -> i.getGenericUuid() == recipeIngredient.getGenericUuid()))
+                return false;
+        }
+
+        for (IngredientDTO ingredient : recipe.getIngredients()) {
+            List<IngredientDTO> candidates = availableIngredients.stream()
+                    .filter(i -> Objects.equals(i.getGenericUuid(), ingredient.getGenericUuid()))
+                    .toList();
+            double sum = candidates.stream().mapToDouble(IngredientDTO::getQuantity).sum();
+
+            if (sum < ingredient.getQuantity()) return false;
+        }
+        return true;
     }
 }

@@ -5,6 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 
 import java.time.LocalDate;
+import java.util.Objects;
 import java.util.UUID;
 
 @Data
@@ -21,4 +22,16 @@ public class IngredientDTO {
     private UUID genericUuid;
     private UUID pantryUuid;
     private String imageURL;
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        IngredientDTO that = (IngredientDTO) o;
+        return Objects.equals(barcode, that.barcode) && Objects.equals(genericUuid, that.genericUuid);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(barcode, genericUuid);
+    }
 }

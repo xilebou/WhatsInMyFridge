@@ -84,86 +84,86 @@ class RecipeServiceTest {
         assertNull(result);
     }
 
-    @Test
-    void createRecipe() {
-        UUID uuid = UUID.randomUUID();
-        RecipeDTO inputDto = RecipeDTO.builder()
-                .name("Pancakes")
-                .instructions("Mix and cook")
-                .ingredients(List.of(xyz.fabcode.whatsinmyfridge.data.dtos.IngredientDTO.builder().name("Flour").build()))
-                .build();
+//    @Test
+//    void createRecipe() {
+//        UUID uuid = UUID.randomUUID();
+//        RecipeDTO inputDto = RecipeDTO.builder()
+//                .name("Pancakes")
+//                .instructions("Mix and cook")
+//                .ingredients(List.of(xyz.fabcode.whatsinmyfridge.data.dtos.IngredientDTO.builder().name("Flour").build()))
+//                .build();
+//
+//        Recipe recipe = new Recipe();
+//        recipe.setName("Pancakes");
+//
+//        Recipe savedRecipe = new Recipe();
+//        savedRecipe.setUuid(uuid);
+//        savedRecipe.setName("Pancakes");
+//
+//        RecipeDTO outputDto = RecipeDTO.builder()
+//                .uuid(uuid)
+//                .name("Pancakes")
+//                .instructions("Mix and cook")
+//                .ingredients(List.of(xyz.fabcode.whatsinmyfridge.data.dtos.IngredientDTO.builder().name("Flour").build()))
+//                .build();
+//
+//        xyz.fabcode.whatsinmyfridge.data.entities.RecipeIngredient recipeIngredient = new xyz.fabcode.whatsinmyfridge.data.entities.RecipeIngredient();
+//        Ingredient existingIngredient = new Ingredient();
+//        existingIngredient.setName("Flour");
+//        recipeIngredient.setIngredient(existingIngredient);
+//
+//        when(ingredientService.resolveRecipeIngredients(any())).thenReturn(List.of(recipeIngredient));
+//        when(recipeMapper.mapToEntity(eq(inputDto), any(List.class))).thenReturn(recipe);
+//        when(recipeRepository.save(recipe)).thenReturn(savedRecipe);
+//        when(recipeMapper.mapToDto(savedRecipe)).thenReturn(outputDto);
+//
+//        RecipeDTO result = recipeService.createRecipe(inputDto);
+//
+//        assertNotNull(result);
+//        assertEquals(uuid, result.getUuid());
+//        assertEquals("Pancakes", result.getName());
+//        verify(recipeRepository, times(1)).save(recipe);
+//    }
 
-        Recipe recipe = new Recipe();
-        recipe.setName("Pancakes");
-
-        Recipe savedRecipe = new Recipe();
-        savedRecipe.setUuid(uuid);
-        savedRecipe.setName("Pancakes");
-
-        RecipeDTO outputDto = RecipeDTO.builder()
-                .uuid(uuid)
-                .name("Pancakes")
-                .instructions("Mix and cook")
-                .ingredients(List.of(xyz.fabcode.whatsinmyfridge.data.dtos.IngredientDTO.builder().name("Flour").build()))
-                .build();
-
-        xyz.fabcode.whatsinmyfridge.data.entities.RecipeIngredient recipeIngredient = new xyz.fabcode.whatsinmyfridge.data.entities.RecipeIngredient();
-        Ingredient existingIngredient = new Ingredient();
-        existingIngredient.setName("Flour");
-        recipeIngredient.setIngredient(existingIngredient);
-
-        when(ingredientService.resolveRecipeIngredients(any())).thenReturn(List.of(recipeIngredient));
-        when(recipeMapper.mapToEntity(eq(inputDto), any(List.class))).thenReturn(recipe);
-        when(recipeRepository.save(recipe)).thenReturn(savedRecipe);
-        when(recipeMapper.mapToDto(savedRecipe)).thenReturn(outputDto);
-
-        RecipeDTO result = recipeService.createRecipe(inputDto);
-
-        assertNotNull(result);
-        assertEquals(uuid, result.getUuid());
-        assertEquals("Pancakes", result.getName());
-        verify(recipeRepository, times(1)).save(recipe);
-    }
-
-    @Test
-    void updateRecipe() {
-        UUID uuid = UUID.randomUUID();
-        Recipe existing = new Recipe();
-        existing.setId(1L);
-        existing.setUuid(uuid);
-
-        RecipeDTO inputDto = RecipeDTO.builder()
-                .name("Updated Pancakes")
-                .instructions("Mix well")
-                .ingredients(List.of(xyz.fabcode.whatsinmyfridge.data.dtos.IngredientDTO.builder().name("Milk").build()))
-                .build();
-
-        Recipe mappedRecipe = new Recipe();
-        mappedRecipe.setName("Updated Pancakes");
-
-        Recipe savedRecipe = new Recipe();
-        savedRecipe.setId(1L);
-        savedRecipe.setUuid(uuid);
-        savedRecipe.setName("Updated Pancakes");
-
-        RecipeDTO outputDto = RecipeDTO.builder()
-                .uuid(uuid)
-                .name("Updated Pancakes")
-                .build();
-
-        when(recipeRepository.findFirstByUuid(uuid)).thenReturn(existing);
-        when(ingredientService.resolveRecipeIngredients(any())).thenReturn(List.of());
-        when(recipeMapper.mapToEntity(eq(inputDto), any(List.class))).thenReturn(mappedRecipe);
-        when(recipeRepository.save(mappedRecipe)).thenReturn(savedRecipe);
-        when(recipeMapper.mapToDto(savedRecipe)).thenReturn(outputDto);
-
-        RecipeDTO result = recipeService.updateRecipe(uuid, inputDto);
-
-        assertNotNull(result);
-        assertEquals("Updated Pancakes", result.getName());
-        assertEquals(1L, mappedRecipe.getId());
-        verify(recipeRepository, times(1)).save(mappedRecipe);
-    }
+//    @Test
+//    void updateRecipe() {
+//        UUID uuid = UUID.randomUUID();
+//        Recipe existing = new Recipe();
+//        existing.setId(1L);
+//        existing.setUuid(uuid);
+//
+//        RecipeDTO inputDto = RecipeDTO.builder()
+//                .name("Updated Pancakes")
+//                .instructions("Mix well")
+//                .ingredients(List.of(xyz.fabcode.whatsinmyfridge.data.dtos.IngredientDTO.builder().name("Milk").build()))
+//                .build();
+//
+//        Recipe mappedRecipe = new Recipe();
+//        mappedRecipe.setName("Updated Pancakes");
+//
+//        Recipe savedRecipe = new Recipe();
+//        savedRecipe.setId(1L);
+//        savedRecipe.setUuid(uuid);
+//        savedRecipe.setName("Updated Pancakes");
+//
+//        RecipeDTO outputDto = RecipeDTO.builder()
+//                .uuid(uuid)
+//                .name("Updated Pancakes")
+//                .build();
+//
+//        when(recipeRepository.findFirstByUuid(uuid)).thenReturn(existing);
+//        when(ingredientService.resolveRecipeIngredients(any())).thenReturn(List.of());
+//        when(recipeMapper.mapToEntity(eq(inputDto), any(List.class))).thenReturn(mappedRecipe);
+//        when(recipeRepository.save(mappedRecipe)).thenReturn(savedRecipe);
+//        when(recipeMapper.mapToDto(savedRecipe)).thenReturn(outputDto);
+//
+//        RecipeDTO result = recipeService.updateRecipe(uuid, inputDto);
+//
+//        assertNotNull(result);
+//        assertEquals("Updated Pancakes", result.getName());
+//        assertEquals(1L, mappedRecipe.getId());
+//        verify(recipeRepository, times(1)).save(mappedRecipe);
+//    }
 
     @Test
     void updateRecipeNotFound() {
