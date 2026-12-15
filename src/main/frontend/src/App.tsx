@@ -6,6 +6,7 @@ import ItemView from "./pages/ItemView.tsx";
 import {useRecipes} from "./hooks/recipeHooks.ts";
 import FullRecipeView from "./pages/FullRecipeView.tsx";
 import RecipeComponent from "./components/RecipeComponent.tsx";
+import AddIngredientPage from "./pages/AddIngredientPage.tsx";
 
 function App() {
     return (
@@ -20,6 +21,7 @@ function App() {
                         itemComponent={RecipeComponent}
                         title={"Recettes"}/>}/>
                     <Route path={"recipes/:recipeUuid"} element={<FullRecipeView/>}/>
+                    <Route path={"add-ingredients"} element={<AddIngredientPage/>}/>
                 </Route>
 
             </Routes>
