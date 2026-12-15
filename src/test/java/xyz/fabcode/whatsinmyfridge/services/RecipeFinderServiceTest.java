@@ -58,4 +58,51 @@ class RecipeFinderServiceTest {
 
         assertTrue(recipes.contains(recipeDTO));
     }
+
+    @Test
+    void givenNotEnoughIngredientAndOneRecipe_whenfindRecipes_thenReturnNoRecipe() {
+        UUID flourUuid = UUID.randomUUID();
+        UUID eggUuid = UUID.randomUUID();
+        UUID genericFlourUuid = UUID.randomUUID();
+        UUID genericEggUuid = UUID.randomUUID();
+        RecipeDTO recipeDTO = RecipeDTO.builder()
+                .name("Pancakes")
+                .instructions("Mix and cook")
+                .ingredients(List.of(
+                        IngredientDTO.builder().name("Flour").uuid(String.valueOf(flourUuid)).genericUuid(genericFlourUuid).quantity(200).build(),
+                        IngredientDTO.builder().name("Eggs").uuid(String.valueOf(eggUuid)).genericUuid(genericEggUuid).quantity(2).build()
+                ))
+                .build();
+        IngredientDTO flour = IngredientDTO.builder().genericUuid(genericFlourUuid).quantity(2).build();
+        IngredientDTO eggs = IngredientDTO.builder().genericUuid(genericEggUuid).quantity(12).build();
+        when(recipeService.getRecipesThatContainIngredients(any())).thenReturn(List.of(recipeDTO));
+        when(pantryIngredientService.getAllIngredients()).thenReturn(List.of(flour, eggs));
+
+        List<RecipeDTO> recipes = recipeFinderService.findRecipesPossibleWithIngredient(List.of(flourUuid, eggUuid));
+
+        assertFalse(recipes.contains(recipeDTO));
+    }
+
+    @Test
+    void givenMissingIngredientAndOneRecipe_whenfindRecipes_thenReturnNoRecipe() {
+        UUID flourUuid = UUID.randomUUID();
+        UUID eggUuid = UUID.randomUUID();
+        UUID genericFlourUuid = UUID.randomUUID();
+        UUID genericEggUuid = UUID.randomUUID();
+        RecipeDTO recipeDTO = RecipeDTO.builder()
+                .name("Pancakes")
+                .instructions("Mix and cook")
+                .ingredients(List.of(
+                        IngredientDTO.builder().name("Flour").uuid(String.valueOf(flourUuid)).genericUuid(genericFlourUuid).quantity(200).build(),
+                        IngredientDTO.builder().name("Eggs").uuid(String.valueOf(eggUuid)).genericUuid(genericEggUuid).quantity(2).build()
+                ))
+                .build();
+        IngredientDTO eggs = IngredientDTO.builder().genericUuid(genericEggUuid).quantity(12).build();
+        when(recipeService.getRecipesThatContainIngredients(any())).thenReturn(List.of(recipeDTO));
+        when(pantryIngredientService.getAllIngredients()).thenReturn(List.of(eggs));
+
+        List<RecipeDTO> recipes = recipeFinderService.findRecipesPossibleWithIngredient(List.of(flourUuid, eggUuid));
+
+        assertFalse(recipes.contains(recipeDTO));
+    }
 }
