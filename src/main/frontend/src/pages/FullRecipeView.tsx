@@ -31,14 +31,14 @@ export default function FullRecipeView() {
                 />
                 <Stack sx={{flex: 1}}>
                     <Typography variant="h3">{recipe[0]?.name ?? "Sans nom"}</Typography>
-                    <Divider component="div" sx={{mb: 5}}/>
+                    <Divider sx={{mb: 5}}/>
                     <Typography variant="h5" color="text.secondary">Ingredients</Typography>
                     <List>
                         {r?.ingredients.map(i => {
                             return <ListItemText sx={{pl: 5}} key={i.uuid}>- {i.name} {i.quantity} {i.unit}</ListItemText>;
                         })}
                     </List>
-                    <Typography component="body">
+                    <Typography component="p">
                         {r?.instructions}
                     </Typography>
                 </Stack>
