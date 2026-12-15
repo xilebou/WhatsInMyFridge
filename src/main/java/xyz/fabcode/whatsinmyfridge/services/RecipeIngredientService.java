@@ -2,6 +2,7 @@ package xyz.fabcode.whatsinmyfridge.services;
 
 import org.springframework.stereotype.Service;
 import xyz.fabcode.whatsinmyfridge.data.dtos.IngredientDTO;
+import xyz.fabcode.whatsinmyfridge.data.dtos.mappers.IngredientMapper;
 import xyz.fabcode.whatsinmyfridge.data.entities.Ingredient;
 import xyz.fabcode.whatsinmyfridge.data.entities.RecipeIngredient;
 
@@ -14,9 +15,11 @@ import java.util.stream.Collectors;
 public class RecipeIngredientService {
 
     private final IngredientService ingredientService;
+    private final IngredientMapper ingredientMapper;
 
-    public RecipeIngredientService(IngredientService ingredientService) {
+    public RecipeIngredientService(IngredientService ingredientService, IngredientMapper ingredientMapper) {
         this.ingredientService = ingredientService;
+        this.ingredientMapper = ingredientMapper;
     }
 
     public List<RecipeIngredient> resolveRecipeIngredients(Collection<IngredientDTO> ingredientDTOs) {
@@ -39,19 +42,7 @@ public class RecipeIngredientService {
                 ingredient = ingredientService.getIngredientWithName(dto.getName());
             }
             if (ingredient == null && dto.getName() != null) {
-                ingredient = new Ingredient();
-                ingredient.setUuid(UUID.randomUUID());
-                ingredient.setName(dto.getName());
-                ingredient.setDescription(dto.getDescription());
-                if (dto.getUnit() != null) {
-                    try {
-                        ingredient.setUnit(Ingredient.QuantityUnit.valueOf(dto.getUnit()));
-                    } catch (IllegalArgumentException e) {
-                        ingredient.setUnit(Ingredient.QuantityUnit.UNIT);
-                    }
-                } else {
-                    ingredient.setUnit(Ingredient.QuantityUnit.UNIT);
-                }
+                ingredient = ingredientMapper.mapToEntity(dto).getGeneric();
                 ingredientService.addIngredient(ingredient);
             }
 
