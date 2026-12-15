@@ -35,9 +35,12 @@ export default function FullRecipeView() {
                     <Typography variant="h5" color="text.secondary">Ingredients</Typography>
                     <List>
                         {r?.ingredients.map(i => {
-                            return <ListItemText>{i}</ListItemText>;
+                            return <ListItemText sx={{pl: 5}} key={i.uuid}>- {i.name} {i.quantity} {i.unit}</ListItemText>;
                         })}
                     </List>
+                    <Typography component="body">
+                        {r?.instructions}
+                    </Typography>
                 </Stack>
             </Stack>
         </Container>

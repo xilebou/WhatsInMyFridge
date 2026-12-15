@@ -26,7 +26,7 @@ export default function RecipeComponent(recipe: Recipe) {
             />
             <CardContent>
                 <Typography variant="body2" sx={{color: 'text.secondary'}}>
-                    {recipe.ingredients}
+                    {recipe.ingredients[0].name}
                 </Typography>
             </CardContent>
             <CardActions disableSpacing>
