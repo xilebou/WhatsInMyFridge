@@ -1,13 +1,14 @@
 package xyz.fabcode.whatsinmyfridge.controller;
 
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import xyz.fabcode.whatsinmyfridge.data.dtos.RecipeDTO;
+import xyz.fabcode.whatsinmyfridge.services.RecipeFinderService;
 import xyz.fabcode.whatsinmyfridge.services.RecipeService;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -15,9 +16,11 @@ import java.util.UUID;
 public class RecipeController {
 
     private final RecipeService recipeService;
+    private final RecipeFinderService recipeFinderService;
 
-    public RecipeController(RecipeService recipeService) {
+    public RecipeController(RecipeService recipeService, RecipeFinderService recipeFinderService) {
         this.recipeService = recipeService;
+        this.recipeFinderService = recipeFinderService;
     }
 
     @GetMapping
@@ -53,5 +56,11 @@ public class RecipeController {
     public ResponseEntity<Void> deleteRecipe(@PathVariable UUID uuid) {
         recipeService.deleteRecipe(uuid);
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/search")
+    public ResponseEntity<List<RecipeDTO>> getPossibleRecipesFromIngredients(List<UUID> pantryIngredientUuid) {
+        List<RecipeDTO> foundRecipes = recipeFinderService.findRecipesPossibleWithIngredient(pantryIngredientUuid);
+        return ResponseEntity.status(HttpStatus.OK).body(foundRecipes);
     }
 }

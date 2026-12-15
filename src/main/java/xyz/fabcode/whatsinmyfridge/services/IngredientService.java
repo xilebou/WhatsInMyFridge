@@ -2,7 +2,9 @@ package xyz.fabcode.whatsinmyfridge.services;
 
 import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
+import xyz.fabcode.whatsinmyfridge.data.dtos.IngredientDTO;
 import xyz.fabcode.whatsinmyfridge.data.entities.Ingredient;
+import xyz.fabcode.whatsinmyfridge.data.entities.RecipeIngredient;
 import xyz.fabcode.whatsinmyfridge.data.repositories.IngredientRepository;
 
 import java.util.Collection;
@@ -16,15 +18,6 @@ public class IngredientService {
 
     public IngredientService(IngredientRepository ingredientRepository) {
         this.ingredientRepository = ingredientRepository;
-    }
-
-    public List<Ingredient> resolveIngredients(Collection<String> ingredientNames) {
-        if (ingredientNames == null) {
-            return List.of();
-        }
-        return ingredientNames.stream()
-                .map(ingredientRepository::findFirstByName)
-                .collect(Collectors.toList());
     }
 
     public boolean addIngredient(Ingredient generic) {
@@ -52,5 +45,9 @@ public class IngredientService {
 
     public Ingredient getIngredientWithUuid(UUID genericUuid) {
         return ingredientRepository.findFirstByUuid(genericUuid);
+    }
+
+    public Ingredient getIngredientWithName(String name) {
+        return ingredientRepository.findFirstByName(name);
     }
 }

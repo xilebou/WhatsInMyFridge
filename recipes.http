@@ -1,0 +1,76 @@
+### Get all recipes
+GET http://localhost:8080/api/recipes
+Accept: application/json
+
+### Get recipe by UUID
+GET http://localhost:8080/api/recipes/123e4567-e89b-12d3-a456-426614174000
+Accept: application/json
+
+### Create a new recipe
+POST http://localhost:8080/api/recipes
+Content-Type: application/json
+
+{
+  "name": "Pancakes",
+  "description": "Delicious homemade pancakes",
+  "instructions": "Mix flour, milk, eggs, and butter. Cook on a hot griddle until golden brown.",
+  "imageURL": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.kingarthurbaking.com%2Fsites%2Fdefault%2Ffiles%2Frecipe_legacy%2F%2F32-3-large.jpg&f=1&nofb=1&ipt=e9409fc328ec3e71f2e41dd799092e760843b67702000793975eaa972c155c02&ipo=images",
+  "ingredients": [
+    {
+      "name": "Flour",
+      "quantity": 200.0,
+      "unit": "G"
+    },
+    {
+      "name": "Milk",
+      "quantity": 200.0,
+      "unit": "L"
+    },
+    {
+      "name": "Eggs",
+      "quantity": 2.0,
+      "unit": "UNIT"
+    },
+    {
+      "name": "Butter",
+      "quantity": 50.0,
+      "unit": "G"
+    }
+  ]
+}
+
+### Update an existing recipe
+PUT http://localhost:8080/api/recipes/123e4567-e89b-12d3-a456-426614174000
+Content-Type: application/json
+
+{
+  "uuid": "123e4567-e89b-12d3-a456-426614174000",
+  "name": "Super Pancakes",
+  "instructions": "Mix flour, milk, eggs, and butter thoroughly. Cook on a hot griddle until golden brown and fluffy.",
+  "imageURL": "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.kingarthurbaking.com%2Fsites%2Fdefault%2Ffiles%2Frecipe_legacy%2F%2F32-3-large.jpg&f=1&nofb=1&ipt=e9409fc328ec3e71f2e41dd799092e760843b67702000793975eaa972c155c02&ipo=images",
+  "ingredients": [
+    {
+      "name": "Flour",
+      "quantity": 200.0,
+      "unit": "G"
+    },
+    {
+      "name": "Milk",
+      "quantity": 200.0,
+      "unit": "L"
+    },
+    {
+      "name": "Eggs",
+      "quantity": 2.0,
+      "unit": "UNIT"
+    },
+    {
+      "name": "Butter",
+      "quantity": 50.0,
+      "unit": "G"
+    }
+  ]
+}
+
+### Delete a recipe
+DELETE http://localhost:8080/api/recipes/123e4567-e89b-12d3-a456-426614174000

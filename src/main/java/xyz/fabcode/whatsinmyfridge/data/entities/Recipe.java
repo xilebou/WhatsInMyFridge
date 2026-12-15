@@ -13,8 +13,8 @@ public class Recipe {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
 
-    @ManyToMany
-    private Collection<Ingredient> ingredients;
+    @ManyToMany(cascade = CascadeType.ALL)
+    private Collection<RecipeIngredient> ingredients;
 
     private String name;
     @Lob

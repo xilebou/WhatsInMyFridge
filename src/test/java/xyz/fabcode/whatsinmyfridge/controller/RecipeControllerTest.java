@@ -7,6 +7,7 @@ import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import xyz.fabcode.whatsinmyfridge.data.dtos.IngredientDTO;
 import xyz.fabcode.whatsinmyfridge.data.dtos.RecipeDTO;
 import xyz.fabcode.whatsinmyfridge.services.RecipeService;
 
@@ -50,7 +51,7 @@ class RecipeControllerTest {
                 .uuid(uuid)
                 .name("Pancakes")
                 .instructions("Mix and bake")
-                .ingredients(List.of("Flour", "Milk"))
+                .ingredients(List.of(IngredientDTO.builder().name("Flour").build(), IngredientDTO.builder().name("Milk").build()))
                 .build();
 
         when(recipeService.getRecipeByUuid(uuid)).thenReturn(dto);
@@ -74,14 +75,14 @@ class RecipeControllerTest {
         RecipeDTO dto = RecipeDTO.builder()
                 .name("Pancakes")
                 .instructions("Mix and bake")
-                .ingredients(List.of("Flour", "Milk"))
+                .ingredients(List.of(IngredientDTO.builder().name("Flour").build(), IngredientDTO.builder().name("Milk").build()))
                 .build();
 
         RecipeDTO createdDto = RecipeDTO.builder()
                 .uuid(UUID.randomUUID())
                 .name("Pancakes")
                 .instructions("Mix and bake")
-                .ingredients(List.of("Flour", "Milk"))
+                .ingredients(List.of(IngredientDTO.builder().name("Flour").build(), IngredientDTO.builder().name("Milk").build()))
                 .build();
 
         when(recipeService.createRecipe(any(RecipeDTO.class))).thenReturn(createdDto);
@@ -99,7 +100,7 @@ class RecipeControllerTest {
                 .uuid(uuid)
                 .name("Pancakes")
                 .instructions("Mix and bake")
-                .ingredients(List.of("Flour", "Milk"))
+                .ingredients(List.of(IngredientDTO.builder().name("Flour").build(), IngredientDTO.builder().name("Milk").build()))
                 .build();
 
         when(recipeService.updateRecipe(eq(uuid), any(RecipeDTO.class))).thenReturn(dto);

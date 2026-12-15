@@ -7,6 +7,7 @@ import xyz.fabcode.whatsinmyfridge.data.dtos.RecipeDTO;
 import xyz.fabcode.whatsinmyfridge.data.dtos.mappers.RecipeMapper;
 import xyz.fabcode.whatsinmyfridge.data.entities.Ingredient;
 import xyz.fabcode.whatsinmyfridge.data.entities.Recipe;
+import xyz.fabcode.whatsinmyfridge.data.entities.RecipeIngredient;
 import xyz.fabcode.whatsinmyfridge.data.repositories.IngredientRepository;
 import xyz.fabcode.whatsinmyfridge.data.repositories.RecipeRepository;
 
@@ -20,12 +21,12 @@ public class RecipeService {
 
     private final RecipeRepository recipeRepository;
     private final RecipeMapper recipeMapper;
-    private final IngredientService ingredientService;
+    private final RecipeIngredientService recipeIngredientService;
 
-    public RecipeService(RecipeRepository recipeRepository, RecipeMapper recipeMapper, IngredientService ingredientService) {
+    public RecipeService(RecipeRepository recipeRepository, RecipeMapper recipeMapper, RecipeIngredientService recipeIngredientService) {
         this.recipeRepository = recipeRepository;
         this.recipeMapper = recipeMapper;
-        this.ingredientService = ingredientService;
+        this.recipeIngredientService = recipeIngredientService;
     }
 
     public Collection<RecipeDTO> getAllRecipes() {
@@ -44,8 +45,8 @@ public class RecipeService {
         if (recipeDTO.getUuid() == null) {
             recipeDTO.setUuid(UUID.randomUUID());
         }
-        List<Ingredient> ingredients = ingredientService.resolveIngredients(recipeDTO.getIngredients());
-        Recipe recipe = recipeMapper.mapToEntity(recipeDTO, ingredients);
+        List<RecipeIngredient> recipeIngredients = recipeIngredientService.resolveRecipeIngredients(recipeDTO.getIngredients());
+        Recipe recipe = recipeMapper.mapToEntity(recipeDTO, recipeIngredients);
         Recipe saved = recipeRepository.save(recipe);
         return recipeMapper.mapToDto(saved);
     }
@@ -57,8 +58,8 @@ public class RecipeService {
             return null;
         }
         recipeDTO.setUuid(uuid);
-        List<Ingredient> ingredients = ingredientService.resolveIngredients(recipeDTO.getIngredients());
-        Recipe updated = recipeMapper.mapToEntity(recipeDTO, ingredients);
+        List<RecipeIngredient> recipeIngredients = recipeIngredientService.resolveRecipeIngredients(recipeDTO.getIngredients());
+        Recipe updated = recipeMapper.mapToEntity(recipeDTO, recipeIngredients);
         updated.setId(existing.getId());
         Recipe saved = recipeRepository.save(updated);
         return recipeMapper.mapToDto(saved);
@@ -72,5 +73,14 @@ public class RecipeService {
         }
     }
 
+    public Collection<RecipeDTO> getRecipesThatContainIngredients(List<UUID> ingredientUuids) {
+        // todo optimize by making a better sql request
+        return recipeRepository.findAll().stream()
+                .filter(r -> r.getIngredients().stream()
+                        .map(i -> i.getIngredient().getUuid())
+                        .anyMatch(ingredientUuids::contains))
+                .map(recipeMapper::mapToDto)
+                .toList();
+    }
 
 }

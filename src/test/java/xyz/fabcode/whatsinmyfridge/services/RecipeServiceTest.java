@@ -90,7 +90,7 @@ class RecipeServiceTest {
         RecipeDTO inputDto = RecipeDTO.builder()
                 .name("Pancakes")
                 .instructions("Mix and cook")
-                .ingredients(List.of("Flour"))
+                .ingredients(List.of(xyz.fabcode.whatsinmyfridge.data.dtos.IngredientDTO.builder().name("Flour").build()))
                 .build();
 
         Recipe recipe = new Recipe();
@@ -104,13 +104,15 @@ class RecipeServiceTest {
                 .uuid(uuid)
                 .name("Pancakes")
                 .instructions("Mix and cook")
-                .ingredients(List.of("Flour"))
+                .ingredients(List.of(xyz.fabcode.whatsinmyfridge.data.dtos.IngredientDTO.builder().name("Flour").build()))
                 .build();
 
+        xyz.fabcode.whatsinmyfridge.data.entities.RecipeIngredient recipeIngredient = new xyz.fabcode.whatsinmyfridge.data.entities.RecipeIngredient();
         Ingredient existingIngredient = new Ingredient();
         existingIngredient.setName("Flour");
+        recipeIngredient.setIngredient(existingIngredient);
 
-        when(ingredientService.resolveIngredients(any())).thenReturn(List.of(existingIngredient));
+        when(ingredientService.resolveRecipeIngredients(any())).thenReturn(List.of(recipeIngredient));
         when(recipeMapper.mapToEntity(eq(inputDto), any(List.class))).thenReturn(recipe);
         when(recipeRepository.save(recipe)).thenReturn(savedRecipe);
         when(recipeMapper.mapToDto(savedRecipe)).thenReturn(outputDto);
@@ -133,7 +135,7 @@ class RecipeServiceTest {
         RecipeDTO inputDto = RecipeDTO.builder()
                 .name("Updated Pancakes")
                 .instructions("Mix well")
-                .ingredients(List.of("Milk"))
+                .ingredients(List.of(xyz.fabcode.whatsinmyfridge.data.dtos.IngredientDTO.builder().name("Milk").build()))
                 .build();
 
         Recipe mappedRecipe = new Recipe();
@@ -150,7 +152,7 @@ class RecipeServiceTest {
                 .build();
 
         when(recipeRepository.findFirstByUuid(uuid)).thenReturn(existing);
-        when(ingredientService.resolveIngredients(any())).thenReturn(List.of());
+        when(ingredientService.resolveRecipeIngredients(any())).thenReturn(List.of());
         when(recipeMapper.mapToEntity(eq(inputDto), any(List.class))).thenReturn(mappedRecipe);
         when(recipeRepository.save(mappedRecipe)).thenReturn(savedRecipe);
         when(recipeMapper.mapToDto(savedRecipe)).thenReturn(outputDto);

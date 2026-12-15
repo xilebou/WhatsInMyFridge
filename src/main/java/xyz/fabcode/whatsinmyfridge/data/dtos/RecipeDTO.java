@@ -15,5 +15,5 @@ public class RecipeDTO {
     private String imageURL;
     private String instructions;
     private String name;
-    private Collection<String> ingredients;
+    private Collection<IngredientDTO> ingredients;
 }
