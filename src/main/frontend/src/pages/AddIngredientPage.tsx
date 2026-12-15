@@ -11,8 +11,13 @@ export default function AddIngredientPage() {
                 </Stack>
                 <Stack sx={{flex: 1}}>
                     <Button variant={"contained"}
-                    color={"secondary"}
+                    color={"info"}
                     >Scanner une facture</Button>
+                </Stack>
+                <Stack sx={{flex: 1}}>
+                    <Button variant={"contained"}
+                            color="secondary"
+                    >Ajouter un ingrédient manuellement</Button>
                 </Stack>
             </Stack>
         </Container>
