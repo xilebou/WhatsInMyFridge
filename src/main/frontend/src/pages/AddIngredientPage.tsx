@@ -1,6 +1,10 @@
 import {Button, Container, Stack, Typography} from "@mui/material";
+import ItemEdit, { emptyItem } from "../components/ItemEdit.tsx";
+import {useState} from "react";
 
 export default function AddIngredientPage() {
+    const [editOpen, setEditOpen] = useState(false);
+
     return (<Container>
             <Typography variant="h2" sx={{mb: 5}}>Ajouter des ingrédients</Typography>
             <Stack direction={{xs: "column", md: "row"}} spacing={4}
@@ -11,15 +15,20 @@ export default function AddIngredientPage() {
                 </Stack>
                 <Stack sx={{flex: 1}}>
                     <Button variant={"contained"}
-                    color={"info"}
+                            color={"info"}
                     >Scanner une facture</Button>
                 </Stack>
                 <Stack sx={{flex: 1}}>
                     <Button variant={"contained"}
                             color="secondary"
+                            onClick={() => setEditOpen(true)}
                     >Ajouter un ingrédient manuellement</Button>
                 </Stack>
             </Stack>
+            {editOpen &&
+                <ItemEdit ingredient={{...emptyItem, setEditOpen}}/>
+            }
+
         </Container>
     );
 }
