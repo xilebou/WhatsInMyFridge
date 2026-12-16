@@ -55,13 +55,17 @@ export function ItemEdit({ingredient = emptyItem}: { ingredient?: ItemEditType }
 
     function handleForm(ev: React.FormEvent<HTMLFormElement>) {
         ev.preventDefault();
-        ingredientAdder(getFormIngredient())
+        (async () => {
+            const response = await ingredientAdder(getFormIngredient());
+        })();
         hideItemEditDialog();
     }
 
     function handleDeleteForm(ev: React.MouseEvent<HTMLButtonElement>) {
         ev.preventDefault();
-        ingredientRemover(getFormIngredient().uuid)
+        (async () => {
+            const response = ingredientRemover(getFormIngredient().uuid);
+        })();
         hideItemEditDialog();
     }
 
@@ -99,12 +103,12 @@ export function ItemEdit({ingredient = emptyItem}: { ingredient?: ItemEditType }
                                 <TextField name="unit" id="standard-basic" label="Unité de mesure" variant="standard"
                                            defaultValue={ingredient.unit}
                                 />
-                                <GenericIngredientPicker ref={genericIngredientRef}/>
                                 <DateField
                                     format="YYYY-MM-DD"
                                     name="expiryDate" id="standard-basic" label="Date expiration" variant="standard"
                                     defaultValue={ingredient.expiryDate ? dayjs(ingredient.expiryDate) : undefined}
                                 />
+                                <GenericIngredientPicker ref={genericIngredientRef}/>
 
                             </Stack>
                         </form>

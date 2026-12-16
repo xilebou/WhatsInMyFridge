@@ -3,6 +3,10 @@ import type {Ingredient} from "../models/Ingredient.ts";
 import {usePantryIngredient} from "../hooks/ingredientHooks.ts";
 import {Container, Divider, Stack, Typography} from "@mui/material";
 import {useParams} from "react-router";
+import List from "@mui/material/List";
+import ItemView from "./ItemView.tsx";
+import {useRecipesContainingIngredient} from "../hooks/recipeHooks.ts";
+import RecipeComponent from "../components/RecipeComponent.tsx";
 
 export default function FullIngredientView() {
     const {ingredientUuid} = useParams();
@@ -13,12 +17,16 @@ export default function FullIngredientView() {
         if (ingredientData) {
             ingredient[1](ingredientData);
         }
-    }, [ingredientData])
+    }, [ingredientData]);
+    const recipeFunction = () => {
+        return useRecipesContainingIngredient([i?.genericUuid]);
+    }
 
 
     return (
         <Container sx={{mt: 4}}>
-            <Stack direction={{xs: "column", md: "row"}} spacing={4} sx={{alignItems: "center", border: "2px solid blue", padding: 2, backgroundColor: "lightgrey"}}>
+            <Stack direction={{xs: "column", md: "row"}} spacing={4}
+                   sx={{alignItems: "center", border: "2px solid blue", padding: 2, backgroundColor: "lightgrey"}}>
                 <img
                     srcSet={`${i?.imageURL}?w=164&h=164&fit=crop&auto=format&dpr=2 2x`}
                     src={`${i?.imageURL}?w=600h=600&fit=crop&auto=format`}
@@ -38,6 +46,8 @@ export default function FullIngredientView() {
                     </Typography>
                 </Stack>
             </Stack>
+            <Divider sx={{marginBottom: 2, marginTop: 5}}/>
+            <ItemView hook={recipeFunction} itemComponent={RecipeComponent} title={"Recettes avec cet ingrédient"}/>
         </Container>
     )
 }

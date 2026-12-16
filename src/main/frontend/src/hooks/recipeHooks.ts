@@ -19,3 +19,17 @@ export function useRecipe(uuid: string | undefined): Recipe | null {
     if (isLoading) return null;
     return data;
 }
+
+export function useRecipesContainingIngredient(ingredientUuids: (string | undefined)[]): Recipe[] {
+    const params = new URLSearchParams();
+    if (ingredientUuids) {
+        ingredientUuids.forEach((uuid) => {
+            params.append("pantryIngredientUuid", uuid);
+        });
+    }
+    const { data, error, isLoading } = useSWR(ingredientUuids && ingredientUuids.length > 0 ? `/api/recipes/search?${params.toString()}` : null, fetcher);
+    if (isLoading) return [];
+    if (error) return [];
+    if (data.error) return [];
+    return data ?? [];
+}

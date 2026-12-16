@@ -1,5 +1,6 @@
 package xyz.fabcode.whatsinmyfridge.controller;
 
+import org.springframework.data.jpa.repository.Query;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -7,6 +8,7 @@ import xyz.fabcode.whatsinmyfridge.data.dtos.RecipeDTO;
 import xyz.fabcode.whatsinmyfridge.services.RecipeFinderService;
 import xyz.fabcode.whatsinmyfridge.services.RecipeService;
 
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 import java.util.UUID;
@@ -59,8 +61,17 @@ public class RecipeController {
     }
 
     @GetMapping("/search")
-    public ResponseEntity<List<RecipeDTO>> getPossibleRecipesFromIngredients(List<UUID> pantryIngredientUuid) {
-        List<RecipeDTO> foundRecipes = recipeFinderService.findRecipesPossibleWithIngredient(pantryIngredientUuid);
+    public ResponseEntity<List<RecipeDTO>> getPossibleRecipesFromIngredients(@RequestParam(required = true) UUID[] pantryIngredientUuid, boolean strict) {
+        if (pantryIngredientUuid == null) {
+            return ResponseEntity.status(HttpStatus.OK).body(List.of());
+        }
+        List<RecipeDTO> foundRecipes;
+
+        if (strict) {
+            foundRecipes = recipeFinderService.findRecipesPossibleWithIngredient(Arrays.stream(pantryIngredientUuid).toList());
+        } else {
+            foundRecipes = recipeFinderService.findRecipesContainingIngredients(Arrays.stream(pantryIngredientUuid).toList());
+        }
         return ResponseEntity.status(HttpStatus.OK).body(foundRecipes);
     }
 }

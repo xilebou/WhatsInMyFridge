@@ -40,4 +40,8 @@ public class RecipeFinderService {
         }
         return true;
     }
+
+    public List<RecipeDTO> findRecipesContainingIngredients(List<UUID> list) {
+        return recipeService.getRecipesThatContainIngredients(list).stream().toList();
+    }
 }
