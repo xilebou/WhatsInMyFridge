@@ -21,12 +21,30 @@ export function usePantryIngredient(uuid: string | undefined) {
 }
 
 export function useGenericIngredients(): () => Promise<Ingredient[]> {
-    return async function(): Promise<Ingredient[]> {
+    return async function (): Promise<Ingredient[]> {
         const response = await fetch("api/ingredients");
         const json = await response.json();
         return [
             ...json
         ]
+    }
+}
+
+export function useIngredientAdder() {
+    return async function (ingredient: Ingredient) {
+        const request: RequestInit = {
+            method: "POST",
+            headers: {
+                "Content-Type":  "application/json"
+            },
+            body: JSON.stringify(ingredient)
+        }
+        return await fetch("api/pantry-ingredients", request);
+    }
+}
+
+export function useIngredientRemover() {
+    return (_i: string) => {
     }
 }
 

@@ -6,7 +6,7 @@ export type Ingredient = {
     unit: string;
     expiryDate: string;
     name: string;
-    genericUuid: string;
+    genericUuid: string | undefined;
     pantryUuid: string;
     imageURL: string;
 }

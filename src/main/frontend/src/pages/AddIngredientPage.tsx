@@ -1,5 +1,5 @@
 import {Button, Container, Stack, Typography} from "@mui/material";
-import ItemEdit, { emptyItem } from "../components/ItemEdit.tsx";
+import {emptyItem, ItemEdit} from "../components/ItemEdit.tsx";
 import {useState} from "react";
 
 export default function AddIngredientPage() {

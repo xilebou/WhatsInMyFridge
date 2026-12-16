@@ -1,10 +1,10 @@
-import {useState} from "react";
+import {type RefObject, useState} from "react";
 import type {Ingredient} from "../models/Ingredient.ts";
 import Autocomplete from '@mui/material/Autocomplete';
 import {TextField} from "@mui/material";
 import {useGenericIngredients} from "../hooks/ingredientHooks.ts";
 
-export default function GenericIngredientPicker() {
+export default function GenericIngredientPicker({ref}: {ref: RefObject<Ingredient | null>}) {
     const [open, setOpen] = useState(false);
     const [loading, setLoading] = useState(false);
     const fetchGenericIngredients = useGenericIngredients();
@@ -37,11 +37,14 @@ export default function GenericIngredientPicker() {
             loading={loading}
             getOptionKey={o => o.uuid}
             getOptionLabel={o => o.name}
+            onChange={(_event, newValue) => {
+                ref.current = newValue;
+            }}
             renderInput={(params) => (
                 <TextField
                     {...params}
 
-                    label="Generic"
+                    label="Générique"
                 />
             )}
         />

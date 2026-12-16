@@ -2,12 +2,13 @@ import dayjs from "dayjs";
 import {Button, Dialog, DialogActions, DialogContent, DialogTitle, Stack, TextField} from "@mui/material";
 import {DateField} from '@mui/x-date-pickers/DateField';
 import ImagePicker from "./ImagePicker.tsx";
-import React from "react";
+import React, {type RefObject, useRef} from "react";
 import type {Ingredient} from "../models/Ingredient.ts";
 import {v4} from "uuid";
 import {LocalizationProvider} from "@mui/x-date-pickers";
 import {AdapterDayjs} from "@mui/x-date-pickers/AdapterDayjs";
 import GenericIngredientPicker from "./GenericIngredientPicker.tsx";
+import {useIngredientAdder, useIngredientRemover} from "../hooks/ingredientHooks.ts";
 
 export interface ItemEditType extends Ingredient {
     setEditOpen: (value: (((prevState: boolean) => boolean) | boolean)) => void,
@@ -28,35 +29,25 @@ export const emptyItem: ItemEditType = {
     }
 }
 
-function useIngredientAdder() {
-    return (_i: Ingredient) => {
-
-    }
-}
-
-function useIngredientRemover() {
-    return (_i: string) => {
-    }
-}
-
-export default function ItemEdit({ingredient = emptyItem}: { ingredient?: ItemEditType }) {
+export function ItemEdit({ingredient = emptyItem}: { ingredient?: ItemEditType }) {
     const ingredientAdder = useIngredientAdder();
     const ingredientRemover = useIngredientRemover();
+    const genericIngredientRef: RefObject<Ingredient | null> = useRef(null);
 
 
-    function getFormIngredient(ev: React.FormEvent<HTMLFormElement>): Ingredient {
-        const formData = new FormData(ev.currentTarget);
+    function getFormIngredient(): Ingredient {
+        const formElement = document.getElementById("ingredient-form") as HTMLFormElement;
+        const formData = new FormData(formElement);
         const f = Object.fromEntries(formData.entries());
-
         return {
             uuid: v4(),
-            barcode: f.barcode.toString(),
-            description: f.description.toString(),
-            quantity: parseFloat(f.quantity as string),
-            unit: f.unit.toString(),
-            expiryDate: f.expiryDate.toString(),
-            name: f.name.toString(),
-            genericUuid: "",
+            barcode: f.barcode?.toString() || "",
+            description: f.description?.toString() || "",
+            quantity: parseFloat(f.quantity as string) || 0,
+            unit: f.unit?.toString() || "",
+            expiryDate: f.expiryDate?.toString() || "",
+            name: f.name?.toString() || "",
+            genericUuid: genericIngredientRef.current?.uuid,
             pantryUuid: "",
             imageURL: ""
         };
@@ -64,29 +55,13 @@ export default function ItemEdit({ingredient = emptyItem}: { ingredient?: ItemEd
 
     function handleForm(ev: React.FormEvent<HTMLFormElement>) {
         ev.preventDefault();
-        ingredientAdder(getFormIngredient(ev))
+        ingredientAdder(getFormIngredient())
         hideItemEditDialog();
     }
 
     function handleDeleteForm(ev: React.MouseEvent<HTMLButtonElement>) {
         ev.preventDefault();
-        const formElement = document.getElementById("ingredient-form") as HTMLFormElement;
-        if (formElement) {
-            const formData = new FormData(formElement);
-            const f = Object.fromEntries(formData.entries());
-            ingredientRemover({
-                uuid: v4(),
-                barcode: f.barcode?.toString() || "",
-                description: f.description?.toString() || "",
-                quantity: parseFloat(f.quantity as string) || 0,
-                unit: f.unit?.toString() || "",
-                expiryDate: f.expiryDate?.toString() || "",
-                name: f.name?.toString() || "",
-                genericUuid: "",
-                pantryUuid: "",
-                imageURL: ""
-            }.uuid);
-        }
+        ingredientRemover(getFormIngredient().uuid)
         hideItemEditDialog();
     }
 
@@ -124,7 +99,7 @@ export default function ItemEdit({ingredient = emptyItem}: { ingredient?: ItemEd
                                 <TextField name="unit" id="standard-basic" label="Unité de mesure" variant="standard"
                                            defaultValue={ingredient.unit}
                                 />
-                                <GenericIngredientPicker/>
+                                <GenericIngredientPicker ref={genericIngredientRef}/>
                                 <DateField
                                     format="YYYY-MM-DD"
                                     name="expiryDate" id="standard-basic" label="Date expiration" variant="standard"
