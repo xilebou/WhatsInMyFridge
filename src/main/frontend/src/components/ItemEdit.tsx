@@ -7,6 +7,7 @@ import type {Ingredient} from "../models/Ingredient.ts";
 import {v4} from "uuid";
 import {LocalizationProvider} from "@mui/x-date-pickers";
 import {AdapterDayjs} from "@mui/x-date-pickers/AdapterDayjs";
+import GenericIngredientPicker from "./GenericIngredientPicker.tsx";
 
 export interface ItemEditType extends Ingredient {
     setEditOpen: (value: (((prevState: boolean) => boolean) | boolean)) => void,
@@ -123,6 +124,7 @@ export default function ItemEdit({ingredient = emptyItem}: { ingredient?: ItemEd
                                 <TextField name="unit" id="standard-basic" label="Unité de mesure" variant="standard"
                                            defaultValue={ingredient.unit}
                                 />
+                                <GenericIngredientPicker/>
                                 <DateField
                                     format="YYYY-MM-DD"
                                     name="expiryDate" id="standard-basic" label="Date expiration" variant="standard"
@@ -139,7 +141,6 @@ export default function ItemEdit({ingredient = emptyItem}: { ingredient?: ItemEd
                     {ingredient.name &&
                         <Button
                             color="error"
-                            variant="contained"
                             onClick={handleDeleteForm}
                         >Supprimer l'item
                         </Button>
