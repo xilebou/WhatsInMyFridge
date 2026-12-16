@@ -23,7 +23,8 @@ export const emptyItem: ItemEditType = {
     quantity: 0,
     unit: "UNIT",
     uuid: "",
-    setEditOpen: () => {}
+    setEditOpen: () => {
+    }
 }
 
 function useIngredientAdder() {
@@ -37,7 +38,7 @@ function useIngredientRemover() {
     }
 }
 
-export default function ItemEdit({ ingredient = emptyItem }: { ingredient?: ItemEditType }) {
+export default function ItemEdit({ingredient = emptyItem}: { ingredient?: ItemEditType }) {
     const ingredientAdder = useIngredientAdder();
     const ingredientRemover = useIngredientRemover();
 
@@ -68,7 +69,7 @@ export default function ItemEdit({ ingredient = emptyItem }: { ingredient?: Item
 
     function handleDeleteForm(ev: React.MouseEvent<HTMLButtonElement>) {
         ev.preventDefault();
-        const formElement = document.getElementById("subscription-form") as HTMLFormElement;
+        const formElement = document.getElementById("ingredient-form") as HTMLFormElement;
         if (formElement) {
             const formData = new FormData(formElement);
             const f = Object.fromEntries(formData.entries());
@@ -93,42 +94,45 @@ export default function ItemEdit({ ingredient = emptyItem }: { ingredient?: Item
     }
 
     return (
-        <Dialog open={true} onClose={hideItemEditDialog}>
+        <Dialog open={true} onClose={hideItemEditDialog} maxWidth="md" fullWidth>
             <DialogTitle>Ingrédient</DialogTitle>
             <LocalizationProvider dateAdapter={AdapterDayjs} adapterLocale={"ca"}>
 
                 <DialogContent>
-                    <form onSubmit={handleForm} id="subscription-form">
+                    <Stack direction={{xs: "column", sm: "row"}} spacing={3} sx={{width: "100%"}}>
                         <ImagePicker name="photoHref" label="URL de l'image"/>
-                        <Stack spacing={1}>
+                        <form onSubmit={handleForm} id="ingredient-form" style={{flex: 1, minWidth: 280}}>
+                            <Stack spacing={1}>
 
-                            <TextField name={"barcode"} id="standard-basic" label="Code barre" variant="standard"
-                                       defaultValue={ingredient.barcode}
-                                       required
-                            />
-                            <TextField name={"name"} id="standard-basic" label="Nom" variant="standard"
-                                       defaultValue={ingredient.name}
-                                       required
-                            />
-                            <TextField name="quantity" id="standard-basic" label="Quantité" variant="standard"
-                                       defaultValue={ingredient.quantity}
-                                       required
-                            />
-                            <TextField name="description" id="standard-basic" label="Description"
-                                       variant="standard"
-                                       defaultValue={ingredient.description}
-                            />
-                            <TextField name="unit" id="standard-basic" label="Unité de mesure" variant="standard"
-                                       defaultValue={ingredient.unit}
-                            />
-                            <DateField
-                                format="YYYY-MM-DD"
-                                name="expiryDate" id="standard-basic" label="Date expiration" variant="standard"
-                                defaultValue={ingredient.expiryDate ? dayjs(ingredient.expiryDate) : undefined}
-                            />
+                                <TextField name={"barcode"} id="standard-basic" label="Code barre" variant="standard"
+                                           defaultValue={ingredient.barcode}
+                                           required
+                                />
+                                <TextField name={"name"} id="standard-basic" label="Nom" variant="standard"
+                                           defaultValue={ingredient.name}
+                                           required
+                                />
+                                <TextField name="quantity" id="standard-basic" label="Quantité" variant="standard"
+                                           defaultValue={ingredient.quantity}
+                                           required
+                                />
+                                <TextField name="description" id="standard-basic" label="Description"
+                                           variant="standard"
+                                           defaultValue={ingredient.description}
+                                />
+                                <TextField name="unit" id="standard-basic" label="Unité de mesure" variant="standard"
+                                           defaultValue={ingredient.unit}
+                                />
+                                <DateField
+                                    format="YYYY-MM-DD"
+                                    name="expiryDate" id="standard-basic" label="Date expiration" variant="standard"
+                                    defaultValue={ingredient.expiryDate ? dayjs(ingredient.expiryDate) : undefined}
+                                />
 
-                        </Stack>
-                    </form>
+                            </Stack>
+                        </form>
+                    </Stack>
+
                 </DialogContent>
                 <DialogActions>
                     <Button onClick={hideItemEditDialog}>Annuler</Button>
@@ -140,7 +144,7 @@ export default function ItemEdit({ ingredient = emptyItem }: { ingredient?: Item
                         >Supprimer l'item
                         </Button>
                     }
-                    <Button type="submit" form="subscription-form" variant="contained">
+                    <Button type="submit" form="ingredient-form" variant="contained">
                         Confirmer
                     </Button>
                 </DialogActions>

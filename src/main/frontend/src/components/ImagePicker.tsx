@@ -33,7 +33,7 @@ export default function ImagePicker({name, label, defaultValue = placeHolderImag
     return (
         <>
             <Stack>
-                <img style={{marginLeft: 40, marginRight: 40, border: "2px solid black"}} src={currentImage === "" ? null: currentImage} loading={"lazy"} width={"350"} height={"350"}/>
+                <img style={{marginLeft: 10, marginRight: 40, border: "2px solid black"}} src={currentImage === "" ? null: currentImage} loading={"lazy"} width={"350"} height={"350"}/>
                 <TextField id="standard-basic" label={label} variant="standard"
                            name={name}
                            onChange={(ev) => {
