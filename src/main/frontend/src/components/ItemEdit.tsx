@@ -55,8 +55,7 @@ export function ItemEdit({ingredient = emptyItem}: { ingredient?: ItemEditType }
         };
     }
 
-    function handleForm(ev: React.FormEvent<HTMLFormElement>) {
-        // ev.preventDefault();
+    function handleForm() {
         if (ingredient.name) {
             (async () => {
                 await ingredientModifier(getFormIngredient());
@@ -70,8 +69,7 @@ export function ItemEdit({ingredient = emptyItem}: { ingredient?: ItemEditType }
         hideItemEditDialog();
     }
 
-    function handleDeleteForm(ev: React.MouseEvent<HTMLButtonElement>) {
-        ev.preventDefault();
+    function handleDeleteForm() {
         (async () => {
             ingredientRemover(getFormIngredient().uuid);
         })();
