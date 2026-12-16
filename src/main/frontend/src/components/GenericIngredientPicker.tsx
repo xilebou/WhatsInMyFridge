@@ -2,37 +2,7 @@ import {useState} from "react";
 import type {Ingredient} from "../models/Ingredient.ts";
 import Autocomplete from '@mui/material/Autocomplete';
 import {TextField} from "@mui/material";
-
-function useGenericIngredients(): () => Promise<Ingredient[]> {
-    return async function(): Promise<Ingredient[]> {
-        return [
-            {
-                uuid: "a",
-                barcode: "b",
-                description: "c",
-                quantity: 0,
-                unit: "L",
-                expiryDate: "2026-12-31",
-                name: "Banane",
-                genericUuid: "",
-                pantryUuid: "",
-                imageURL: ""
-            },
-            {
-                uuid: "b",
-                barcode: "c",
-                description: "c",
-                quantity: 0,
-                unit: "L",
-                expiryDate: "2026-12-31",
-                name: "Pomme",
-                genericUuid: "",
-                pantryUuid: "",
-                imageURL: ""
-            }
-        ]
-    }
-}
+import {useGenericIngredients} from "../hooks/ingredientHooks.ts";
 
 export default function GenericIngredientPicker() {
     const [open, setOpen] = useState(false);

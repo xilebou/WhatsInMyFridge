@@ -3,6 +3,7 @@ package xyz.fabcode.whatsinmyfridge.services;
 import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 import xyz.fabcode.whatsinmyfridge.data.dtos.IngredientDTO;
+import xyz.fabcode.whatsinmyfridge.data.dtos.mappers.IngredientMapper;
 import xyz.fabcode.whatsinmyfridge.data.entities.Ingredient;
 import xyz.fabcode.whatsinmyfridge.data.entities.RecipeIngredient;
 import xyz.fabcode.whatsinmyfridge.data.repositories.IngredientRepository;
@@ -15,9 +16,11 @@ import java.util.stream.Collectors;
 @Service
 public class IngredientService {
     private final IngredientRepository ingredientRepository;
+    private final IngredientMapper ingredientMapper;
 
-    public IngredientService(IngredientRepository ingredientRepository) {
+    public IngredientService(IngredientRepository ingredientRepository, IngredientMapper ingredientMapper) {
         this.ingredientRepository = ingredientRepository;
+        this.ingredientMapper = ingredientMapper;
     }
 
     public boolean addIngredient(Ingredient generic) {
@@ -49,5 +52,11 @@ public class IngredientService {
 
     public Ingredient getIngredientWithName(String name) {
         return ingredientRepository.findFirstByName(name);
+    }
+
+    public Collection<IngredientDTO> getAllIngredients() {
+        return ingredientRepository.findAll().stream()
+                .map(ingredientMapper::mapToDto)
+                .toList();
     }
 }

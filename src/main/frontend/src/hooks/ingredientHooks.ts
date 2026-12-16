@@ -19,3 +19,14 @@ export function usePantryIngredient(uuid: string | undefined) {
     if (isLoading) return null;
     return data;
 }
+
+export function useGenericIngredients(): () => Promise<Ingredient[]> {
+    return async function(): Promise<Ingredient[]> {
+        const response = await fetch("api/ingredients");
+        const json = await response.json();
+        return [
+            ...json
+        ]
+    }
+}
+

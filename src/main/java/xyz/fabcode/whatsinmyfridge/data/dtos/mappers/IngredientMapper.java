@@ -42,4 +42,18 @@ public class IngredientMapper {
                 .imageURL(pantryIngredient.getImageURL())
                 .build();
     }
+
+    public IngredientDTO mapToDto(Ingredient ingredient) {
+        return IngredientDTO.builder()
+                .uuid(String.valueOf(ingredient.getUuid()))
+                .barcode(null)
+                .name(ingredient.getName())
+                .description(ingredient.getDescription())
+                .quantity(0)
+                .unit(ingredient.getUnit().toString())
+                .expiryDate(null)
+                .genericUuid(ingredient.getUuid())
+                .imageURL(null)
+                .build();
+    }
 }
