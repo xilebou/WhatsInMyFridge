@@ -8,7 +8,7 @@ import {v4} from "uuid";
 import {LocalizationProvider} from "@mui/x-date-pickers";
 import {AdapterDayjs} from "@mui/x-date-pickers/AdapterDayjs";
 import GenericIngredientPicker from "./GenericIngredientPicker.tsx";
-import {useIngredientAdder, useIngredientRemover} from "../hooks/ingredientHooks.ts";
+import {useIngredientAdder, useIngredientModifier, useIngredientRemover} from "../hooks/ingredientHooks.ts";
 
 export interface ItemEditType extends Ingredient {
     setEditOpen: (value: (((prevState: boolean) => boolean) | boolean)) => void,
@@ -26,12 +26,14 @@ export const emptyItem: ItemEditType = {
     unit: "UNIT",
     uuid: "",
     setEditOpen: () => {
-    }
+    },
+
 }
 
 export function ItemEdit({ingredient = emptyItem}: { ingredient?: ItemEditType }) {
     const ingredientAdder = useIngredientAdder();
     const ingredientRemover = useIngredientRemover();
+    const ingredientModifier = useIngredientModifier();
     const genericIngredientRef: RefObject<Ingredient | null> = useRef(null);
 
 
@@ -40,7 +42,7 @@ export function ItemEdit({ingredient = emptyItem}: { ingredient?: ItemEditType }
         const formData = new FormData(formElement);
         const f = Object.fromEntries(formData.entries());
         return {
-            uuid: v4(),
+            uuid: ingredient.uuid,
             barcode: f.barcode?.toString() || "",
             description: f.description?.toString() || "",
             quantity: parseFloat(f.quantity as string) || 0,
@@ -54,17 +56,24 @@ export function ItemEdit({ingredient = emptyItem}: { ingredient?: ItemEditType }
     }
 
     function handleForm(ev: React.FormEvent<HTMLFormElement>) {
-        ev.preventDefault();
-        (async () => {
-            const response = await ingredientAdder(getFormIngredient());
-        })();
+        // ev.preventDefault();
+        if (ingredient.name) {
+            (async () => {
+                await ingredientModifier(getFormIngredient());
+            })();
+        } else {
+            (async () => {
+                await ingredientAdder(getFormIngredient());
+            })();
+        }
+
         hideItemEditDialog();
     }
 
     function handleDeleteForm(ev: React.MouseEvent<HTMLButtonElement>) {
         ev.preventDefault();
         (async () => {
-            const response = ingredientRemover(getFormIngredient().uuid);
+            ingredientRemover(getFormIngredient().uuid);
         })();
         hideItemEditDialog();
     }

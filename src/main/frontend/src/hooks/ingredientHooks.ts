@@ -22,7 +22,7 @@ export function usePantryIngredient(uuid: string | undefined) {
 
 export function useGenericIngredients(): () => Promise<Ingredient[]> {
     return async function (): Promise<Ingredient[]> {
-        const response = await fetch("api/ingredients");
+        const response = await fetch(`${import.meta.env.BASE_URL}api/ingredients`);
         const json = await response.json();
         return [
             ...json
@@ -39,7 +39,20 @@ export function useIngredientAdder() {
             },
             body: JSON.stringify(ingredient)
         }
-        return await fetch("api/pantry-ingredients", request);
+        return await fetch(`${import.meta.env.BASE_URL}api/pantry-ingredients`, request);
+    }
+}
+
+export function useIngredientModifier() {
+    return async function (ingredient: Ingredient) {
+        const request: RequestInit = {
+            method: "PUT",
+            headers: {
+                "Content-Type":  "application/json"
+            },
+            body: JSON.stringify(ingredient)
+        }
+        return await fetch(`${import.meta.env.BASE_URL}api/pantry-ingredients/${ingredient.uuid}`, request);
     }
 }
 

@@ -1,18 +1,19 @@
 import {useEffect, useState} from "react";
 import type {Ingredient} from "../models/Ingredient.ts";
 import {usePantryIngredient} from "../hooks/ingredientHooks.ts";
-import {Container, Divider, Stack, Typography} from "@mui/material";
+import {Button, Container, Divider, Stack, Typography} from "@mui/material";
 import {useParams} from "react-router";
-import List from "@mui/material/List";
 import AllItemsView from "./AllItemsView.tsx";
 import {useRecipesContainingIngredient} from "../hooks/recipeHooks.ts";
 import RecipeComponent from "../components/RecipeComponent.tsx";
+import { ItemEdit } from "../components/ItemEdit.tsx";
 
 export default function FullIngredientView() {
     const {ingredientUuid} = useParams();
     const ingredientData = usePantryIngredient(ingredientUuid);
     const ingredient: [Ingredient | null, any] = useState(null);
     const i = ingredient[0];
+    const [itemEditOpen, setItemEditOpen] = useState(false);
     useEffect(() => {
         if (ingredientData) {
             ingredient[1](ingredientData);
@@ -46,8 +47,10 @@ export default function FullIngredientView() {
                     </Typography>
                 </Stack>
             </Stack>
+            <Button onClick={() => setItemEditOpen(true)}>Modifier cet item</Button>
             <Divider sx={{marginBottom: 2, marginTop: 5}}/>
             <AllItemsView hook={recipeFunction} itemComponent={RecipeComponent} title={"Recettes avec cet ingrédient"}/>
+            {itemEditOpen && <ItemEdit ingredient={{...i, setEditOpen: setItemEditOpen}}  />}
         </Container>
     )
 }
