@@ -3,6 +3,7 @@ package xyz.fabcode.whatsinmyfridge.services;
 import org.springframework.stereotype.Service;
 import xyz.fabcode.whatsinmyfridge.data.dtos.IngredientDTO;
 import xyz.fabcode.whatsinmyfridge.data.dtos.RecipeDTO;
+import xyz.fabcode.whatsinmyfridge.data.entities.PantryIngredient;
 
 import java.util.*;
 
@@ -24,15 +25,23 @@ public class RecipeFinderService {
                 .toList();
     }
 
+    public List<RecipeDTO> findRecipePossibleWithAllIngredients() {
+        List<UUID> allIngredients = pantryIngredientService.getAllIngredients().stream()
+                .map(IngredientDTO::getGenericUuid)
+                .toList();
+        return findRecipesPossibleWithIngredient(allIngredients);
+    }
+
     private boolean recipeIsDoable(RecipeDTO recipe, Collection<IngredientDTO> availableIngredients) {
         for (IngredientDTO recipeIngredient: recipe.getIngredients()) {
-            if (availableIngredients.stream().noneMatch(i -> i.getGenericUuid() == recipeIngredient.getGenericUuid()))
+            if (availableIngredients.stream().noneMatch(
+                    i -> i.getGenericUuid().equals(UUID.fromString(recipeIngredient.getUuid()))))
                 return false;
         }
 
         for (IngredientDTO ingredient : recipe.getIngredients()) {
             List<IngredientDTO> candidates = availableIngredients.stream()
-                    .filter(i -> Objects.equals(i.getGenericUuid(), ingredient.getGenericUuid()))
+                    .filter(i -> Objects.equals(i.getGenericUuid(), UUID.fromString(ingredient.getUuid())))
                     .toList();
             double sum = candidates.stream().mapToDouble(IngredientDTO::getQuantity).sum();
 

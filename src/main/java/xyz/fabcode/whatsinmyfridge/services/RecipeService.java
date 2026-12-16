@@ -73,12 +73,12 @@ public class RecipeService {
         }
     }
 
-    public Collection<RecipeDTO> getRecipesThatContainIngredients(List<UUID> ingredientUuids) {
+    public Collection<RecipeDTO> getRecipesThatContainIngredients(List<UUID> ingredients) {
         // todo optimize by making a better sql request
         return recipeRepository.findAll().stream()
                 .filter(r -> r.getIngredients().stream()
                         .map(i -> i.getIngredient().getUuid())
-                        .anyMatch(ingredientUuids::contains))
+                        .anyMatch(ingredients::contains))
                 .map(recipeMapper::mapToDto)
                 .toList();
     }

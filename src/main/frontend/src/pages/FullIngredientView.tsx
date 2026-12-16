@@ -4,7 +4,7 @@ import {usePantryIngredient} from "../hooks/ingredientHooks.ts";
 import {Container, Divider, Stack, Typography} from "@mui/material";
 import {useParams} from "react-router";
 import List from "@mui/material/List";
-import ItemView from "./ItemView.tsx";
+import AllItemsView from "./AllItemsView.tsx";
 import {useRecipesContainingIngredient} from "../hooks/recipeHooks.ts";
 import RecipeComponent from "../components/RecipeComponent.tsx";
 
@@ -47,7 +47,7 @@ export default function FullIngredientView() {
                 </Stack>
             </Stack>
             <Divider sx={{marginBottom: 2, marginTop: 5}}/>
-            <ItemView hook={recipeFunction} itemComponent={RecipeComponent} title={"Recettes avec cet ingrédient"}/>
+            <AllItemsView hook={recipeFunction} itemComponent={RecipeComponent} title={"Recettes avec cet ingrédient"}/>
         </Container>
     )
 }

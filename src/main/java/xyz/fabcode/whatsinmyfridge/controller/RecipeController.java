@@ -60,6 +60,10 @@ public class RecipeController {
         return ResponseEntity.noContent().build();
     }
 
+    @GetMapping("/available")
+    public ResponseEntity<List<RecipeDTO>> getPossibleRecipesFromMyIngredients() {
+        return ResponseEntity.status(200).body(recipeFinderService.findRecipePossibleWithAllIngredients());
+    }
     @GetMapping("/search")
     public ResponseEntity<List<RecipeDTO>> getPossibleRecipesFromIngredients(@RequestParam(required = true) UUID[] pantryIngredientUuid, boolean strict) {
         if (pantryIngredientUuid == null) {

@@ -141,7 +141,7 @@ public class Seeder implements CommandLineRunner {
 
         RecipeIngredient pancakesMilk = new RecipeIngredient();
         pancakesMilk.setIngredient(milk);
-        pancakesMilk.setQuantityRequired(200.0);
+        pancakesMilk.setQuantityRequired(0.2);
 
         RecipeIngredient pancakesEggs = new RecipeIngredient();
         pancakesEggs.setIngredient(eggs);

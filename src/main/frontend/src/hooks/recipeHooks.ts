@@ -24,10 +24,18 @@ export function useRecipesContainingIngredient(ingredientUuids: (string | undefi
     const params = new URLSearchParams();
     if (ingredientUuids) {
         ingredientUuids.forEach((uuid) => {
-            params.append("pantryIngredientUuid", uuid);
+            params.append("pantryIngredientUuid", uuid ?? "");
         });
     }
     const { data, error, isLoading } = useSWR(ingredientUuids && ingredientUuids.length > 0 ? `/api/recipes/search?${params.toString()}` : null, fetcher);
+    if (isLoading) return [];
+    if (error) return [];
+    if (data.error) return [];
+    return data ?? [];
+}
+
+export function useAvailableRecipes() {
+    const { data, error, isLoading } = useSWR(`/api/recipes/available` , fetcher);
     if (isLoading) return [];
     if (error) return [];
     if (data.error) return [];
