@@ -2,9 +2,11 @@ package xyz.fabcode.whatsinmyfridge.data.dtos.mappers;
 
 import org.springframework.stereotype.Component;
 import xyz.fabcode.whatsinmyfridge.data.dtos.IngredientDTO;
+import xyz.fabcode.whatsinmyfridge.data.dtos.IngredientInformationDTO;
 import xyz.fabcode.whatsinmyfridge.data.entities.Ingredient;
 import xyz.fabcode.whatsinmyfridge.data.entities.PantryIngredient;
 
+import java.util.LinkedHashMap;
 import java.util.UUID;
 
 @Component
@@ -55,5 +57,30 @@ public class IngredientMapper {
                 .genericUuid(ingredient.getUuid())
                 .imageURL(null)
                 .build();
+    }
+
+    public IngredientDTO mapToDto(IngredientInformationDTO ingredient) {
+        return mapToDto(mapToEntity(ingredient));
+    }
+
+    public PantryIngredient mapToEntity(IngredientInformationDTO ingredient) {
+        Ingredient generic = new Ingredient();
+
+        if (ingredient.getProductValue("categories") != null) generic.setDescription(ingredient.getProductValue("categories"));
+        else generic.setDescription(ingredient.getCategories());
+        if (ingredient.getProductValue("generic_name") != null) generic.setName(ingredient.getProductValue("generic_name"));
+        else generic.setName(ingredient.getGenericName());
+        generic.setUnit(Ingredient.QuantityUnit.OTHER);
+        generic.setUuid(UUID.randomUUID());
+
+        PantryIngredient pantryIngredient = new PantryIngredient();
+        pantryIngredient.setBarcode(ingredient.getCode());
+        pantryIngredient.setExpirationDate(null);
+        pantryIngredient.setGeneric(generic);
+        pantryIngredient.setQuantity(0.0);
+        pantryIngredient.setName(ingredient.getProductName());
+        pantryIngredient.setImageURL(ingredient.getImageUrl());
+        pantryIngredient.setUuid(UUID.randomUUID());
+        return pantryIngredient;
     }
 }

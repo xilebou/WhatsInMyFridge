@@ -1,221 +1,594 @@
 package xyz.fabcode.whatsinmyfridge.data.dtos;
 
-import lombok.AllArgsConstructor;
-import lombok.Builder;
+import com.fasterxml.jackson.annotation.JsonAnySetter;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import lombok.Data;
-import lombok.NoArgsConstructor;
 
+/**
+ * Data model representing a product in the Open Food Facts database.
+ */
 @Data
-@Builder
-@NoArgsConstructor
-@AllArgsConstructor
 public class IngredientInformationDTO {
-    private String code;
-    private String url;
-    private String creator;
-    private String createdT;
-    private String createdDatetime;
-    private String lastModifiedT;
-    private String lastModifiedDatetime;
-    private String lastModifiedBy;
-    private String lastUpdatedT;
-    private String lastUpdatedDatetime;
-    private String productName;
-    private String abbreviatedProductName;
-    private String genericName;
-    private String quantity;
-    private String packaging;
-    private String packagingTags;
-    private String packagingEn;
-    private String packagingText;
-    private String brands;
-    private String brandsTags;
-    private String brandsEn;
-    private String categories;
-    private String categoriesTags;
-    private String categoriesEn;
-    private String origins;
-    private String originsTags;
-    private String originsEn;
-    private String manufacturingPlaces;
-    private String manufacturingPlacesTags;
-    private String labels;
-    private String labelsTags;
-    private String labelsEn;
-    private String embCodes;
-    private String embCodesTags;
-    private String firstPackagingCodeGeo;
-    private String cities;
-    private String citiesTags;
-    private String purchasePlaces;
-    private String stores;
-    private String countries;
-    private String countriesTags;
-    private String countriesEn;
-    private String ingredientsText;
-    private String ingredientsTags;
-    private String ingredientsAnalysisTags;
+
+    @JsonProperty("additives_n")
+    private int additivesN;
+
+    @JsonProperty("additives_old_n")
+    private int additivesOldN;
+
+    @JsonProperty("additives_original_tags")
+    private String[] additivesOriginalTags;
+
+    @JsonProperty("additives_old_tags")
+    private String[] additivesOldTags;
+
+    @JsonProperty("additives_prev_original_tags")
+    private String[] additivesPrevOriginalTags;
+
+    @JsonProperty("additives_debug_tags")
+    private String[] additivesDebugTags;
+
+    @JsonProperty("additives_tags")
+    private String[] additivesTags;
+
     private String allergens;
-    private String allergensEn;
-    private String traces;
-    private String tracesTags;
-    private String tracesEnServingSize;
-    private String servingQuantity;
-    private String noNutritionData;
-    private String additivesN;
-    private String additives;
-    private String additivesTags;
-    private String additivesEn;
-    private String nutriscoreScore;
-    private String nutriscoreGradenovaGroup;
-    private String pnnsGroups1;
-    private String pnnsGroups2;
-    private String foodGroups;
-    private String foodGroupsTags;
-    private String foodGroupsEn;
-    private String states;
-    private String statesTags;
-    private String statesEn;
-    private String brandOwner;
-    private String environmentalScoreScore;
-    private String environmentalScoreGrade;
-    private String nutrientLevelsTags;
-    private String productQuantity;
-    private String owner;
-    private String dataQualityErrorsTags;
-    private String uniqueScansN;
-    private String popularityTags;
-    private String completeness;
-    private String lastImageT;
-    private String lastImageDatetime;
-    private String mainCategory;
-    private String mainCategoryEn;
-    private String imageUrl;
-    private String imageSmallUrl;
+
+    @JsonProperty("allergens_from_ingredients")
+    private String allergensFromIngredients;
+
+    @JsonProperty("allergens_from_user")
+    private String allergensFromUser;
+
+    @JsonProperty("allergens_hierarchy")
+    private String[] allergensHierarchy;
+
+    @JsonProperty("allergens_lc")
+    private String allergensLc;
+
+    @JsonProperty("allergens_tags")
+    private String[] allergensTags;
+
+    @JsonProperty("amino_acids_prev_tags")
+    private String[] aminoAcidsPrevTags;
+
+    @JsonProperty("amino_acids_tags")
+    private String[] aminoAcidsTags;
+
+    private String brands;
+
+    @JsonProperty("brands_debug_tags")
+    private String[] brandsDebugTags;
+
+    @JsonProperty("brands_tags")
+    private String[] brandsTags;
+
+    @JsonProperty("carbon_footprint_percent_of_known_ingredients")
+    private String carbonFootprintPercentOfKnownIngredients;
+
+    @JsonProperty("carbon_footprint_from_known_ingredients_debug")
+    private String carbonFootprintFromKnownIngredientsDebug;
+
+    private String categories;
+
+    @JsonProperty("categories_hierarchy")
+    private String[] categoriesHierarchy;
+
+    @JsonProperty("categories_lc")
+    private String categoriesLc;
+
+    @JsonProperty("categories_properties_tags")
+    private String[] categoriesPropertiesTags;
+
+    @JsonProperty("categories_tags")
+    private String[] categoriesTags;
+
+    @JsonProperty("checkers_tags")
+    private String[] checkersTags;
+
+    @JsonProperty("cities_tags")
+    private String[] citiesTags;
+
+    private String code;
+
+    @JsonProperty("codes_tags")
+    private String[] codesTags;
+
+    @JsonProperty("compared_to_category")
+    private String comparedToCategory;
+
+    private int complete;
+
+    @JsonProperty("completed_t")
+    private long completedT;
+
+    private float completeness;
+
+    @JsonProperty("conservation_conditions")
+    private String conservationConditions;
+
+    private String countries;
+
+    @JsonProperty("countries_hierarchy")
+    private String[] countriesHierarchy;
+
+    @JsonProperty("countries_lc")
+    private String countriesLc;
+
+    @JsonProperty("countries_debug_tags")
+    private String[] countriesDebugTags;
+
+    @JsonProperty("countries_tags")
+    private String[] countriesTags;
+
+    @JsonProperty("correctors_tags")
+    private String[] correctorsTags;
+
+    @JsonProperty("created_t")
+    private long createdT;
+
+    private String creator;
+
+    @JsonProperty("data_quality_bugs_tags")
+    private String[] dataQualityBugsTags;
+
+    @JsonProperty("data_quality_errors_tags")
+    private String[] dataQualityErrorsTags;
+
+    @JsonProperty("data_quality_info_tags")
+    private String[] dataQualityInfoTags;
+
+    @JsonProperty("data_quality_tags")
+    private String[] dataQualityTags;
+
+    @JsonProperty("data_quality_warnings_tags")
+    private String[] dataQualityWarningsTags;
+
+    @JsonProperty("data_sources")
+    private String dataSources;
+
+    @JsonProperty("data_sources_tags")
+    private String[] dataSourcesTags;
+
+    @JsonProperty("debug_param_sorted_langs")
+    private String[] debugParamSortedLangs;
+
+    @JsonProperty("editors_tags")
+    private String[] editorsTags;
+
+    @JsonProperty("emb_codes")
+    private String embCodes;
+
+    @JsonProperty("emb_codes_debug_tags")
+    private String[] embCodesDebugTags;
+
+    @JsonProperty("emb_codes_orig")
+    private String embCodesOrig;
+
+    @JsonProperty("emb_codes_tags")
+    private String[] embCodesTags;
+
+    @JsonProperty("entry_dates_tags")
+    private String[] entryDatesTags;
+
+    @JsonProperty("expiration_date")
+    private String expirationDate;
+
+    @JsonProperty("expiration_date_debug_tags")
+    private String[] expirationDateDebugTags;
+
+    @JsonProperty("fruits-vegetables-nuts_100g_estimate")
+    private int fruitsVegetablesNuts100GEstimate;
+
+    @JsonProperty("generic_name")
+    private String genericName;
+
+    private String id;
+
+    private String _id;
+
+    @JsonProperty("image_front_small_url")
+    private String imageFrontSmallUrl;
+
+    @JsonProperty("image_front_thumb_url")
+    private String imageFrontThumbUrl;
+
+    @JsonProperty("image_front_url")
+    private String imageFrontUrl;
+
+    @JsonProperty("image_ingredients_url")
     private String imageIngredientsUrl;
+
+    @JsonProperty("image_ingredients_small_url")
     private String imageIngredientsSmallUrl;
-    private String imageNutritionUrl;
+
+    @JsonProperty("image_ingredients_thumb_url")
+    private String imageIngredientsThumbUrl;
+
+    @JsonProperty("image_nutrition_small_url")
     private String imageNutritionSmallUrl;
-    private String energyKj100g;
-    private String energyKcal100g;
-    private String energy100g;
-    private String energyFromFat100g;
-    private String fat100gsaturatedFat100g;
-    private String butyricAcid100g;
-    private String caproicAcid100g;
-    private String caprylicAcid100g;
-    private String capricAcid100g;
-    private String lauricAcid100g;
-    private String myristicAcid100g;
-    private String palmiticAcid100g;
-    private String stearicAcid100g;
-    private String arachidicAcid100g;
-    private String behenicAcid100g;
-    private String lignocericAcid100g;
-    private String ceroticAcid100g;
-    private String montanicAcid100g;
-    private String melissicAcid100g;
-    private String unsaturatedFat100g;
-    private String monounsaturatedFat100g;
-    private String omega9Fat100g;
-    private String polyunsaturatedFat100g;
-    private String omega3Fat100g;
-    private String omega6Fat100g;
-    private String alphaLinolenicAcid100g;
-    private String eicosapentaenoicAcid100g;
-    private String docosahexaenoicAcid100g;
-    private String linoleicAcid100g;
-    private String arachidonicAcid100g;
-    private String gammaLinolenicAcid100g;
-    private String dihomoGammaLinolenicAcid100g;
-    private String oleicAcid100g;
-    private String elaidicAcid100g;
-    private String gondoicAcid100g;
-    private String meadAcid100g;
-    private String erucicAcid100g;
-    private String nervonicAcid100g;
-    private String transFat100g;
-    private String cholesterol100g;
-    private String carbohydrates100g;
-    private String sugars100g;
-    private String addedSugars100g;
-    private String sucrose100g;
-    private String glucose100g;
-    private String fructose100g;
-    private String galactose100g;
-    private String lactose100g;
-    private String maltose100g;
-    private String maltodextrins100g;
-    private String psicose100g;
-    private String starch100g;
-    private String polyols100g;
-    private String erythritol100g;
-    private String isomalt100g;
-    private String maltitol100g;
-    private String sorbitol100g;
-    private String fiber100g;
-    private String solubleFiber100g;
-    private String polydextrose100g;
-    private String insolubleFiber100g;
-    private String proteins100g;
-    private String casein100g;
-    private String serumProteins100g;
-    private String nucleotides100g;
-    private String salt100g;
-    private String addedSalt100g;
-    private String sodium100g;
-    private String alcohol100g;
-    private String vitaminA100g;
-    private String betaCarotene100g;
-    private String vitaminD100g;
-    private String vitaminE100g;
-    private String vitaminK100g;
-    private String vitaminC100g;
-    private String vitaminB1100g;
-    private String vitaminB2100g;
-    private String vitaminPp100g;
-    private String vitaminB6100g;
-    private String vitaminB9100g;
-    private String folates100g;
-    private String vitaminB12100g;
-    private String biotin100g;
-    private String pantothenicAcid100g;
-    private String silica100g;
-    private String bicarbonate100g;
-    private String potassium100g;
-    private String chloride100g;
-    private String calcium100g;
-    private String phosphorus100g;
-    private String iron100g;
-    private String magnesium100g;
-    private String zinc100g;
-    private String copper100g;
-    private String manganese100g;
-    private String fluoride100g;
-    private String selenium100g;
-    private String chromium100g;
-    private String molybdenum100g;
-    private String iodine100g;
-    private String caffeine100g;
-    private String taurine100g;
-    private String methylsulfonylmethane100g;
-    private String hydroxymethylbutyrate100g;
-    private String ph100g;
-    private String fruitsVegetablesLegumes100g;
-    private String collagenMeatProteinRatio100g;
-    private String cocoa100g;
-    private String chlorophyl100g;
-    private String carbonFootprint100g;
-    private String glycemicIndex100g;
-    private String waterHardness100g;
-    private String choline100g;
-    private String phylloquinone100g;
-    private String betaGlucan100g;
-    private String inositol100g;
-    private String carnitine100g;
-    private String sulphate100g;
-    private String nitrate100g;
-    private String acidity100g;
-    private String carbohydratesTotal100g;
-    private String water100g;
+
+    @JsonProperty("image_nutrition_thumb_url")
+    private String imageNutritionThumbUrl;
+
+    @JsonProperty("image_nutrition_url")
+    private String imageNutritionUrl;
+
+    @JsonProperty("image_small_url")
+    private String imageSmallUrl;
+
+    @JsonProperty("image_thumb_url")
+    private String imageThumbUrl;
+
+    @JsonProperty("image_url")
+    private String imageUrl;
+
+    @JsonProperty("informers_tags")
+    private String[] informersTags;
+
+    @JsonProperty("ingredients_analysis_tags")
+    private String[] ingredientsAnalysisTags;
+
+    @JsonProperty("ingredients_debug")
+    private String[] ingredientsDebug;
+
+    @JsonProperty("ingredients_from_or_that_may_be_from_palm_oil_n")
+    private int ingredientsFromOrThatMayBeFromPalmOilN;
+
+    @JsonProperty("ingredients_from_palm_oil_tags")
+    private String[] ingredientsFromPalmOilTags;
+
+    @JsonProperty("ingredients_from_palm_oil_n")
+    private int ingredientsFromPalmOilN;
+
+    @JsonProperty("ingredients_hierarchy")
+    private String[] ingredientsHierarchy;
+
+    @JsonProperty("ingredients_ids_debug")
+    private String[] ingredientsIdsDebug;
+
+    @JsonProperty("ingredients_n")
+    private int ingredientsN;
+
+    @JsonProperty("ingredients_n_tags")
+    private String[] ingredientsNTags;
+
+    @JsonProperty("ingredients_original_tags")
+    private String[] ingredientsOriginalTags;
+
+    @JsonProperty("ingredients_tags")
+    private String[] ingredientsTags;
+
+    @JsonProperty("ingredients_text")
+    private String ingredientsText;
+
+    @JsonProperty("ingredients_text_debug")
+    private String ingredientsTextDebug;
+
+    @JsonProperty("ingredients_text_with_allergens")
+    private String ingredientsTextWithAllergens;
+
+    @JsonProperty("ingredients_that_may_be_from_palm_oil_n")
+    private int ingredientsThatMayBeFromPalmOilN;
+
+    @JsonProperty("ingredients_that_may_be_from_palm_oil_tags")
+    private String[] ingredientsThatMayBeFromPalmOilTags;
+
+    @JsonProperty("interface_version_created")
+    private String interfaceVersionCreated;
+
+    @JsonProperty("interface_version_modified")
+    private String interfaceVersionModified;
+
+    @JsonProperty("_keywords")
+    private String[] keywords;
+
+    @JsonProperty("known_ingredients_n")
+    private int knownIngredientsN;
+
+    private String labels;
+
+    @JsonProperty("labels_hierarchy")
+    private String[] labelsHierarchy;
+
+    @JsonProperty("labels_lc")
+    private String labelsLc;
+
+    @JsonProperty("labels_prev_hierarchy")
+    private String[] labelsPrevHierarchy;
+
+    @JsonProperty("labels_prev_tags")
+    private String[] labelsPrevTags;
+
+    @JsonProperty("labels_tags")
+    private String[] labelsTags;
+
+    @JsonProperty("labels_debug_tags")
+    private String[] labelsDebugTags;
+
+    private String lang;
+
+    @JsonProperty("lang_debug_tags")
+    private String[] langDebugTags;
+
+    @JsonProperty("languages_hierarchy")
+    private String[] languagesHierarchy;
+
+    @JsonProperty("languages_tags")
+    private String[] languagesTags;
+
+    @JsonProperty("last_edit_dates_tags")
+    private String[] lastEditDatesTags;
+
+    @JsonProperty("last_editor")
+    private String lastEditor;
+
+    @JsonProperty("last_image_dates_tags")
+    private String[] lastImageDatesTags;
+
+    @JsonProperty("last_image_t")
+    private long lastImageT;
+
+    @JsonProperty("last_modified_by")
+    private String lastModifiedBy;
+
+    @JsonProperty("last_modified_t")
+    private long lastModifiedT;
+
+    private String lc;
+
+    private String link;
+
+    @JsonProperty("link_debug_tags")
+    private String[] linkDebugTags;
+
+    @JsonProperty("manufacturing_places")
+    private String manufacturingPlaces;
+
+    @JsonProperty("manufacturing_places_debug_tags")
+    private String[] manufacturingPlacesDebugTags;
+
+    @JsonProperty("manufacturing_places_tags")
+    private String[] manufacturingPlacesTags;
+
+    @JsonProperty("max_imgid")
+    private String maxImgid;
+
+    @JsonProperty("minerals_prev_tags")
+    private String[] mineralsPrevTags;
+
+    @JsonProperty("minerals_tags")
+    private String[] mineralsTags;
+
+    @JsonProperty("misc_tags")
+    private String[] miscTags;
+
+    @JsonProperty("net_weight_unit")
+    private String netWeightUnit;
+
+    @JsonProperty("net_weight_value")
+    private String netWeightValue;
+
+    @JsonProperty("nutrition_data_per")
+    private String nutritionDataPer;
+
+    @JsonProperty("nutrition_score_warning_no_fruits_vegetables_nuts")
+    private int nutritionScoreWarningNoFruitsVegetablesNuts;
+
+    @JsonProperty("no_nutrition_data")
+    private String noNutritionData;
+
+    @JsonProperty("nova_group")
+    private String novaGroup;
+
+    @JsonProperty("nova_groups")
+    private String novaGroups;
+
+    @JsonProperty("nova_group_debug")
+    private String novaGroupDebug;
+
+    @JsonProperty("nova_group_tags")
+    private String[] novaGroupTags;
+
+    @JsonProperty("nova_groups_tags")
+    private String[] novaGroupsTags;
+
+    @JsonProperty("nucleotides_prev_tags")
+    private String[] nucleotidesPrevTags;
+
+    @JsonProperty("nucleotides_tags")
+    private String[] nucleotidesTags;
+
+    @JsonProperty("nutrient_levels_tags")
+    private String[] nutrientLevelsTags;
+
+    @JsonProperty("nutrition_data")
+    private String nutritionData;
+
+    @JsonProperty("nutrition_data_per_debug_tags")
+    private String[] nutritionDataPerDebugTags;
+
+    @JsonProperty("nutrition_data_prepared")
+    private String nutritionDataPrepared;
+
+    @JsonProperty("nutrition_data_prepared_per")
+    private String nutritionDataPreparedPer;
+
+    @JsonProperty("nutrition_grades")
+    private String nutritionGrades;
+
+    @JsonProperty("nutrition_score_beverage")
+    private int nutritionScoreBeverage;
+
+    @JsonProperty("nutrition_score_debug")
+    private String nutritionScoreDebug;
+
+    @JsonProperty("nutrition_score_warning_no_fiber")
+    private int nutritionScoreWarningNoFiber;
+
+    @JsonProperty("nutrition_grades_tags")
+    private String[] nutritionGradesTags;
+
+    private String origins;
+
+    @JsonProperty("origins_debug_tags")
+    private String[] originsDebugTags;
+
+    @JsonProperty("origins_tags")
+    private String[] originsTags;
+
+    @JsonProperty("other_information")
+    private String otherInformation;
+
+    @JsonProperty("other_nutritional_substances_tags")
+    private String[] otherNutritionalSubstancesTags;
+
+    @JsonProperty("owner")
+    private String owner;
+
+    @JsonProperty("owner_fields")
+    private Map<String, Object> ownerFields;
+
+    @JsonProperty("owner_imported")
+    private String ownerImported;
+
+    @JsonProperty("owners_tags")
+    private String ownersTags;
+
+    private String packaging;
+
+    @JsonProperty("packaging_debug_tags")
+    private String[] packagingDebugTags;
+
+    @JsonProperty("packaging_tags")
+    private String[] packagingTags;
+
+    @JsonProperty("photographers_tags")
+    private String[] photographersTags;
+
+    @JsonProperty("pnns_groups_1")
+    private String pnnsGroups1;
+
+    @JsonProperty("pnns_groups_2")
+    private String pnnsGroups2;
+
+    @JsonProperty("pnns_groups_1_tags")
+    private String[] pnnsGroups1Tags;
+
+    @JsonProperty("pnns_groups_2_tags")
+    private String[] pnnsGroups2Tags;
+
+    @JsonProperty("popularity_key")
+    private long popularityKey;
+
+    @JsonProperty("producer_version_id")
+    private String producerVersionId;
+
+    @JsonProperty("product_name")
+    private String productName;
+
+    @JsonProperty("product_quantity")
+    private String productQuantity;
+
+    @JsonProperty("purchase_places")
+    private String purchasePlaces;
+
+    @JsonProperty("purchase_places_debug_tags")
+    private String[] purchasePlacesDebugTags;
+
+    @JsonProperty("purchase_places_tags")
+    private String[] purchasePlacesTags;
+
+    @JsonProperty("quality_tags")
+    private String[] qualityTags;
+
+    private String quantity;
+
+    @JsonProperty("quantity_debug_tags")
+    private String[] quantityDebugTags;
+
+    @JsonProperty("recycling_instructions_to_discard")
+    private String recyclingInstructionsToDiscard;
+
+    private int rev;
+
+    @JsonProperty("serving_quantity")
+    private String servingQuantity;
+
+    @JsonProperty("serving_size")
+    private String servingSize;
+
+    @JsonProperty("serving_size_debug_tags")
+    private String[] servingSizeDebugTags;
+
+    private long sortkey;
+
+    private String states;
+
+    @JsonProperty("states_hierarchy")
+    private String[] statesHierarchy;
+
+    @JsonProperty("states_tags")
+    private String[] statesTags;
+
+    private String stores;
+
+    @JsonProperty("stores_debug_tags")
+    private String[] storesDebugTags;
+
+    @JsonProperty("stores_tags")
+    private String[] storesTags;
+
+    private String traces;
+
+    @JsonProperty("traces_from_ingredients")
+    private String tracesFromIngredients;
+
+    @JsonProperty("traces_hierarchy")
+    private String[] tracesHierarchy;
+
+    @JsonProperty("traces_debug_tags")
+    private String[] tracesDebugTags;
+
+    @JsonProperty("traces_from_user")
+    private String tracesFromUser;
+
+    @JsonProperty("traces_lc")
+    private String tracesLc;
+
+    @JsonProperty("traces_tags")
+    private String[] tracesTags;
+
+    @JsonProperty("unknown_ingredients_n")
+    private int unknownIngredientsN;
+
+    @JsonProperty("unknown_nutrients_tags")
+    private String[] unknownNutrientsTags;
+
+    @JsonProperty("update_key")
+    private String updateKey;
+
+    @JsonProperty("vitamins_prev_tags")
+    private String[] vitaminsPrevTags;
+
+    @JsonProperty("vitamins_tags")
+    private String[] vitaminsTags;
+
+    Map<String, Object> other = new LinkedHashMap<>();
+
+    @JsonAnySetter
+    void setDetail(String key, Object value) {
+        other.put(key, value);
+    }
+
+    public String getProductValue(String key) {
+        Object value = ((LinkedHashMap) other.get("product")).get(key);
+        return value == null ? null: value.toString();
+    }
+
+    public void setProductValue(String key, String value) {
+        LinkedHashMap map = (LinkedHashMap) other.get("product");
+        map.put(key, value);
+    }
 }
