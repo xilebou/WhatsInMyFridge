@@ -31,6 +31,7 @@ public class RecipeMapper {
                                 .description(ri.getIngredient().getDescription())
                                 .unit(ri.getIngredient().getUnit() != null ? ri.getIngredient().getUnit().toString() : null)
                                 .quantity(ri.getQuantityRequired())
+                                .genericUuid(ri.getIngredient().getUuid())
                                 .build())
                         .toList() : List.of())
                 .build();

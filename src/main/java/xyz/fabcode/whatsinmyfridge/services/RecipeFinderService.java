@@ -34,14 +34,22 @@ public class RecipeFinderService {
 
     private boolean recipeIsDoable(RecipeDTO recipe, Collection<IngredientDTO> availableIngredients) {
         for (IngredientDTO recipeIngredient: recipe.getIngredients()) {
+            UUID genericUuid = recipeIngredient.getGenericUuid() != null
+                    ? recipeIngredient.getGenericUuid()
+                    : (recipeIngredient.getUuid() != null ? UUID.fromString(recipeIngredient.getUuid()) : null);
+
             if (availableIngredients.stream().noneMatch(
-                    i -> i.getGenericUuid().equals(UUID.fromString(recipeIngredient.getUuid()))))
+                    i -> Objects.equals(i.getGenericUuid(), genericUuid)))
                 return false;
         }
 
         for (IngredientDTO ingredient : recipe.getIngredients()) {
+            UUID genericUuid = ingredient.getGenericUuid() != null
+                    ? ingredient.getGenericUuid()
+                    : (ingredient.getUuid() != null ? UUID.fromString(ingredient.getUuid()) : null);
+
             List<IngredientDTO> candidates = availableIngredients.stream()
-                    .filter(i -> Objects.equals(i.getGenericUuid(), UUID.fromString(ingredient.getUuid())))
+                    .filter(i -> Objects.equals(i.getGenericUuid(), genericUuid))
                     .toList();
             double sum = candidates.stream().mapToDouble(IngredientDTO::getQuantity).sum();
 

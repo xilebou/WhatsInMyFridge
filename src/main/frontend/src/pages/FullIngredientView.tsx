@@ -6,7 +6,7 @@ import {useParams} from "react-router";
 import AllItemsView from "./AllItemsView.tsx";
 import {useRecipesContainingIngredient} from "../hooks/recipeHooks.ts";
 import RecipeComponent from "../components/RecipeComponent.tsx";
-import { ItemEdit } from "../components/ItemEdit.tsx";
+import {emptyItem, ItemEdit} from "../components/ItemEdit.tsx";
 
 export default function FullIngredientView() {
     const {ingredientUuid} = useParams();
@@ -49,8 +49,8 @@ export default function FullIngredientView() {
             </Stack>
             <Button onClick={() => setItemEditOpen(true)}>Modifier cet item</Button>
             <Divider sx={{marginBottom: 2, marginTop: 5}}/>
-            <AllItemsView hook={recipeFunction} itemComponent={RecipeComponent} title={"Recettes avec cet ingrédient"}/>
-            {itemEditOpen && <ItemEdit ingredient={{...i, setEditOpen: setItemEditOpen}}  />}
+            <AllItemsView hook={recipeFunction} itemComponent={RecipeComponent} />
+            {itemEditOpen && <ItemEdit ingredient={{...i?? emptyItem, setEditOpen: setItemEditOpen}}  />}
         </Container>
     )
 }
