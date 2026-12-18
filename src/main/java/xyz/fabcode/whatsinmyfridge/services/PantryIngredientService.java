@@ -38,8 +38,8 @@ public class PantryIngredientService {
         if (createdIngredientEntity.getUuid() == null) createdIngredientEntity.setUuid(UUID.randomUUID());
 
         if (ingredientDTO.getGenericUuid() == null) {
-            Ingredient generic = createdIngredientEntity.getGeneric();
-            ingredientService.addIngredient(generic); // create new generic because it doesn't exist yet
+            Ingredient generic = ingredientService.createIngredientFromBarcode(ingredientDTO.getBarcode()); // create new generic from off
+            createdIngredientEntity.setGeneric(generic);
         } else {
             Ingredient generic = ingredientService.getIngredientWithUuid(ingredientDTO.getGenericUuid());
             if (generic == null) throw new RuntimeException("Generic ingredient with this uuid could not be found");

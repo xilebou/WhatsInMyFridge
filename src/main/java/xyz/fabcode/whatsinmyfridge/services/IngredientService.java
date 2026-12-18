@@ -7,6 +7,7 @@ import xyz.fabcode.whatsinmyfridge.data.dtos.mappers.IngredientMapper;
 import xyz.fabcode.whatsinmyfridge.data.entities.Ingredient;
 import xyz.fabcode.whatsinmyfridge.data.entities.RecipeIngredient;
 import xyz.fabcode.whatsinmyfridge.data.repositories.IngredientRepository;
+import xyz.fabcode.whatsinmyfridge.services.exceptions.ApiLimitException;
 
 import java.util.Collection;
 import java.util.List;
@@ -17,10 +18,12 @@ import java.util.stream.Collectors;
 public class IngredientService {
     private final IngredientRepository ingredientRepository;
     private final IngredientMapper ingredientMapper;
+    private final BarcodeResolverService barcodeResolverService;
 
-    public IngredientService(IngredientRepository ingredientRepository, IngredientMapper ingredientMapper) {
+    public IngredientService(IngredientRepository ingredientRepository, IngredientMapper ingredientMapper, BarcodeResolverService barcodeResolverService) {
         this.ingredientRepository = ingredientRepository;
         this.ingredientMapper = ingredientMapper;
+        this.barcodeResolverService = barcodeResolverService;
     }
 
     public boolean addIngredient(Ingredient generic) {
@@ -44,6 +47,16 @@ public class IngredientService {
         }
 
         return true;
+    }
+
+    public Ingredient createIngredientFromBarcode(String barcode) {
+        try {
+            Ingredient ingredient = ingredientMapper.mapToEntity(barcodeResolverService.resolveBarcode(barcode)).getGeneric();
+            ingredientRepository.save(ingredient);
+            return ingredient;
+        } catch (ApiLimitException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     public Ingredient getIngredientWithUuid(UUID genericUuid) {

@@ -25,7 +25,7 @@ public class IngredientMapper {
         pantryIngredient.setQuantity(ingredientDTO.getQuantity());
         pantryIngredient.setName(ingredientDTO.getName());
         pantryIngredient.setImageURL(ingredientDTO.getImageURL());
-        pantryIngredient.setUuid(ingredientDTO.getUuid() != null ? UUID.fromString(ingredientDTO.getUuid()): null);
+        pantryIngredient.setUuid(ingredientDTO.getUuid() != null && !ingredientDTO.getUuid().isBlank() ? UUID.fromString(ingredientDTO.getUuid()): UUID.randomUUID());
         return pantryIngredient;
     }
     
