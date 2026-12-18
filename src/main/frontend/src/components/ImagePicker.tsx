@@ -3,8 +3,9 @@ import {Stack, TextField} from "@mui/material";
 
 const placeHolderImage = "https://t4.ftcdn.net/jpg/06/57/37/01/360_F_657370150_pdNeG5pjI976ZasVbKN9VqH1rfoykdYU.jpg";
 
-export default function ImagePicker({name, label, defaultValue = placeHolderImage}: any) {
+export default function ImagePicker({name, label, defaultValue = placeHolderImage, imageValueRef}: any) {
     let [currentImage, setCurrentImage] = useState(defaultValue);
+    imageValueRef.current = currentImage;
 
     async function isValidImage(src: string) {
         const img = new Image();

@@ -34,6 +34,7 @@ export function ItemEdit({ingredient = emptyItem}: { ingredient?: ItemEditType }
     const ingredientRemover = useIngredientRemover();
     const ingredientModifier = useIngredientModifier();
     const genericIngredientRef: RefObject<Ingredient | null> = useRef(null);
+    const imageValueRef: RefObject<string | null> = useRef(null)
 
 
     function getFormIngredient(): Ingredient {
@@ -50,7 +51,7 @@ export function ItemEdit({ingredient = emptyItem}: { ingredient?: ItemEditType }
             name: f.name?.toString() || "",
             genericUuid: genericIngredientRef.current?.uuid,
             pantryUuid: "",
-            imageURL: ""
+            imageURL: imageValueRef?.current ?? ""
         };
     }
 
@@ -86,7 +87,7 @@ export function ItemEdit({ingredient = emptyItem}: { ingredient?: ItemEditType }
 
                 <DialogContent>
                     <Stack direction={{xs: "column", sm: "row"}} spacing={3} sx={{width: "100%"}}>
-                        <ImagePicker name="photoHref" label="URL de l'image"/>
+                        <ImagePicker name="photoHref" label="URL de l'image" imageValueRef={imageValueRef}/>
                         <form onSubmit={handleForm} id="ingredient-form" style={{flex: 1, minWidth: 280}}>
                             <Stack spacing={1}>
 

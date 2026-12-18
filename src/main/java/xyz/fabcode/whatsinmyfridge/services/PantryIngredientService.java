@@ -2,6 +2,7 @@ package xyz.fabcode.whatsinmyfridge.services;
 
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.HttpClientErrorException;
 import xyz.fabcode.whatsinmyfridge.data.dtos.IngredientDTO;
 import xyz.fabcode.whatsinmyfridge.data.dtos.mappers.IngredientMapper;
 import xyz.fabcode.whatsinmyfridge.data.entities.Ingredient;
@@ -38,7 +39,13 @@ public class PantryIngredientService {
         if (createdIngredientEntity.getUuid() == null) createdIngredientEntity.setUuid(UUID.randomUUID());
 
         if (ingredientDTO.getGenericUuid() == null) {
-            Ingredient generic = ingredientService.createIngredientFromBarcode(ingredientDTO.getBarcode()); // create new generic from off
+            Ingredient generic;
+            try {
+                generic = ingredientService.createIngredientFromBarcode(ingredientDTO.getBarcode()); // create new generic from off;
+            } catch (HttpClientErrorException.NotFound e) {
+                generic = createdIngredientEntity.getGeneric();
+                ingredientService.addIngredient(generic);
+            }
             createdIngredientEntity.setGeneric(generic);
         } else {
             Ingredient generic = ingredientService.getIngredientWithUuid(ingredientDTO.getGenericUuid());
