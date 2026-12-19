@@ -23,7 +23,7 @@ public class ReceiptScannerService {
         return true;
     }
 
-    public ReceiptScannerResponseDTO getReceipt(String imageBase64) {
+    public ReceiptDTO getReceipt(String imageBase64) {
         if (!isInitialized()) throw new RuntimeException("Service not initialized");
         Request req = Request.builder()
                 .model("deepseek-ocr")
@@ -40,7 +40,7 @@ public class ReceiptScannerService {
                 .uri("api/chat")
                 .body(req)
                 .retrieve();
-        return response.body(ReceiptScannerResponseDTO.class);
+        return null;
     }
 
     @Data

@@ -1,0 +1,62 @@
+package xyz.fabcode.whatsinmyfridge.services.vision.parsers;
+
+import org.springframework.stereotype.Component;
+import xyz.fabcode.whatsinmyfridge.services.vision.ReceiptDTO;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+@Component
+public class ProvigoRecipeParser implements ReceiptParser {
+    private static final Pattern lineWithItemRegex = Pattern.compile("^(\\(\\d\\))?(\\d+(?= [A-Z]))");
+
+    @Override
+    public ReceiptDTO parse(String markdown) {
+        ReceiptDTO dto = new ReceiptDTO();
+
+        dto.setBarcodeAndAmount(parseItems(markdown));
+        dto.setAddress(parseAddress(markdown));
+        return dto;
+    }
+
+    @Override
+    public boolean isGoodCandidate(String markdown) {
+        String[] lines = markdown.split("\n");
+        return (lines[1].startsWith("Provi"));
+    }
+
+    private Map<String, Integer> parseItems(String markdown) {
+        Map<String, Integer> items = new HashMap<>();
+
+        for (String line : markdown.split("\n")) {
+            Matcher matcher = lineWithItemRegex.matcher(line);
+            String newItemBarcode = null;
+            int newItemAmount = 1;
+            if (matcher.find()) {
+                if (matcher.group(0).charAt(0) != '(') {
+                    newItemBarcode = matcher.group();
+                } else {
+                    newItemBarcode = matcher.group(2);
+                    String amountString = matcher.group(1)
+                            .replaceAll("\\(", "")
+                            .replaceAll("\\)", "");
+                    newItemAmount = Integer.parseInt(amountString);
+                }
+
+                if (newItemBarcode != null) {
+                    if (items.get(newItemBarcode) != null) throw new RuntimeException("Item with key already exists");
+                    items.put(newItemBarcode, newItemAmount);
+                }
+            }
+        }
+        return items;
+    }
+
+    private String parseAddress(String markdown) {
+        String[] lines = markdown.split("\n");
+        // should be at last line
+        return lines[lines.length - 1];
+    }
+}

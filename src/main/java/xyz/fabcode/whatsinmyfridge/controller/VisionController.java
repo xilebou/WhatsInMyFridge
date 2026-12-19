@@ -1,6 +1,7 @@
 package xyz.fabcode.whatsinmyfridge.controller;
 
 import org.springframework.web.bind.annotation.*;
+import xyz.fabcode.whatsinmyfridge.services.vision.ReceiptDTO;
 import xyz.fabcode.whatsinmyfridge.services.vision.ReceiptScannerService;
 
 @RestController
@@ -14,7 +15,7 @@ public class VisionController {
     }
 
     @PostMapping()
-    public String post(@RequestBody String base64String) {
-        return receiptScannerService.getReceipt(base64String).getMessage().getContent();
+    public ReceiptDTO post(@RequestBody String base64String) {
+        return receiptScannerService.getReceipt(base64String);
     }
 }
