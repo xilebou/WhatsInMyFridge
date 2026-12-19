@@ -136,7 +136,7 @@ class ReceiptParserServiceTest {
         provigoParser = new ProvigoReceiptParser();
         service = new ReceiptParserService(List.of(
                 provigoParser
-        ));
+        ), null);
     }
 
     @Test

@@ -16,7 +16,7 @@ public class ReceiptScannerResponseDTO {
     @JsonProperty("created_at")
     private String createdAt;
 
-    private ReceiptMessageDTO message;
+    private String response;
 
     private Boolean done;
 
@@ -43,13 +43,4 @@ public class ReceiptScannerResponseDTO {
 
     @JsonProperty("eval_duration")
     private Long evalDuration;
-
-    @Data
-    @Builder
-    @NoArgsConstructor
-    @AllArgsConstructor
-    public static class ReceiptMessageDTO {
-        private String role;
-        private String content;
-    }
 }
