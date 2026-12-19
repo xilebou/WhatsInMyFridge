@@ -11,6 +11,7 @@ public class ProvigoReceiptParser extends SimpleReceiptParser {
     @Override
     public boolean isGoodCandidate(String markdown) {
         String[] lines = markdown.split("\n");
+        if (lines.length < 2) return false;
         return (lines[1].startsWith("Provi"));
     }
 

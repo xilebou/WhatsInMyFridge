@@ -29,7 +29,7 @@ export const emptyItem: ItemEditType = {
 
 }
 
-export function ItemEdit({ingredient = emptyItem}: { ingredient?: ItemEditType }) {
+export function IngredientEdit({ingredient = emptyItem}: { ingredient?: ItemEditType }) {
     const ingredientAdder = useIngredientAdder();
     const ingredientRemover = useIngredientRemover();
     const ingredientModifier = useIngredientModifier();

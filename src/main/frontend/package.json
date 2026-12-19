@@ -15,6 +15,7 @@
     "@mui/icons-material": "^9.6.0",
     "@mui/material": "^9.6.0",
     "@mui/x-date-pickers": "^9.19.0",
+    "@shivantra/react-web-camera": "^1.2.0",
     "dayjs": "^1.11.23",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

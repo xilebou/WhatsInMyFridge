@@ -1,9 +1,11 @@
 import {Button, Container, Stack, Typography} from "@mui/material";
-import {emptyItem, ItemEdit} from "../components/ItemEdit.tsx";
+import {emptyItem, IngredientEdit} from "../components/IngredientEdit.tsx";
 import {useState} from "react";
+import ReceiptScanner from "../components/ReceiptScanner.tsx";
 
 export default function AddIngredientPage() {
     const [editOpen, setEditOpen] = useState(false);
+    const [scannerOpen, setScannerOpen] = useState(false);
 
     return (<Container>
             <Typography variant="h2" sx={{mb: 5}}>Ajouter des ingrédients</Typography>
@@ -16,6 +18,7 @@ export default function AddIngredientPage() {
                 <Stack sx={{flex: 1}}>
                     <Button variant={"contained"}
                             color={"info"}
+                            onClick={() => setScannerOpen(true)}
                     >Scanner une facture</Button>
                 </Stack>
                 <Stack sx={{flex: 1}}>
@@ -26,7 +29,10 @@ export default function AddIngredientPage() {
                 </Stack>
             </Stack>
             {editOpen &&
-                <ItemEdit ingredient={{...emptyItem, setEditOpen}}/>
+                <IngredientEdit ingredient={{...emptyItem, setEditOpen}}/>
+            }
+            {scannerOpen &&
+                <ReceiptScanner setScannerOpen={setScannerOpen}/>
             }
 
         </Container>
