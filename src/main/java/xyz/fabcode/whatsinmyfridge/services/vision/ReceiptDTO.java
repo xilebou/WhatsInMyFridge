@@ -11,4 +11,5 @@ import java.util.Map;
 public class ReceiptDTO {
     private Map<String, Integer> barcodeAndAmount;
     private String address;
+    private String parserUsed;
 }

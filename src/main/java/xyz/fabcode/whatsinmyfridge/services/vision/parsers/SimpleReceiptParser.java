@@ -16,6 +16,7 @@ public class SimpleReceiptParser implements ReceiptParser {
     public ReceiptDTO parse(String markdown) {
         ReceiptDTO dto = new ReceiptDTO();
 
+        dto.setParserUsed(this.getClass().getSimpleName());
         dto.setBarcodeAndAmount(parseItems(markdown));
         dto.setAddress(parseAddress(markdown));
         return dto;
