@@ -18,15 +18,16 @@ public class ReceiptParserService implements ReceiptParser {
     @Override
     public ReceiptDTO parse(String markdown) {
         ReceiptParser candidate = findGoodCandidate(markdown);
-        if (candidate == null) throw new RuntimeException("No parser found for this type of recipe");
+        if (candidate == null) throw new NoValidParserException();
         return candidate.parse(markdown);
     }
 
     private ReceiptParser findGoodCandidate(String markdown) {
-       return parsers.stream()
+       List<ReceiptParser> candidates = parsers.stream()
                .filter(f -> f.isGoodCandidate(markdown))
-               .toList()
-               .getFirst();
+               .toList();
+       if (candidates.isEmpty()) throw new NoValidParserException();
+       return candidates.getFirst();
     }
 
     @Override

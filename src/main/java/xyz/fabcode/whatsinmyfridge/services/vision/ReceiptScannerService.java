@@ -15,8 +15,11 @@ public class ReceiptScannerService {
     @Qualifier("visionClient")
     private final RestClient restClient;
 
-    public ReceiptScannerService(@Qualifier("visionClient") RestClient restClient) {
+    private final ReceiptParserService parser;
+
+    public ReceiptScannerService(@Qualifier("visionClient") RestClient restClient, ReceiptParserService parser) {
         this.restClient = restClient;
+        this.parser = parser;
     }
 
     private boolean isInitialized() {
@@ -36,11 +39,13 @@ public class ReceiptScannerService {
                                 .build()
                 ))
                 .build();
-        RestClient.ResponseSpec response = restClient.post()
+        ReceiptScannerResponseDTO response = restClient.post()
                 .uri("api/chat")
                 .body(req)
-                .retrieve();
-        return null;
+                .retrieve()
+                .body(ReceiptScannerResponseDTO.class);
+        String markdown = response.getMessage().getContent();
+        return parser.parse(markdown);
     }
 
     @Data

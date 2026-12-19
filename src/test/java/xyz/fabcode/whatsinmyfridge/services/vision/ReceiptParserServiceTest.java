@@ -2,9 +2,7 @@ package xyz.fabcode.whatsinmyfridge.services.vision;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.InjectMocks;
-import xyz.fabcode.whatsinmyfridge.services.vision.parsers.ProvigoRecipeParser;
-import xyz.fabcode.whatsinmyfridge.services.vision.parsers.ReceiptParser;
+import xyz.fabcode.whatsinmyfridge.services.vision.parsers.ProvigoReceiptParser;
 
 import java.util.List;
 
@@ -130,12 +128,12 @@ class ReceiptParserServiceTest {
             2925 Rue Rachel E
             """;
 
-    ProvigoRecipeParser provigoParser;
+    ProvigoReceiptParser provigoParser;
     ReceiptParserService service;
 
     @BeforeEach
     void setUp() {
-        provigoParser = new ProvigoRecipeParser();
+        provigoParser = new ProvigoReceiptParser();
         service = new ReceiptParserService(List.of(
                 provigoParser
         ));

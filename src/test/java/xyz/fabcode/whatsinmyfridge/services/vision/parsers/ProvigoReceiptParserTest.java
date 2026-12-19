@@ -4,12 +4,11 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.MockitoAnnotations;
-import xyz.fabcode.whatsinmyfridge.data.dtos.RecipeDTO;
 import xyz.fabcode.whatsinmyfridge.services.vision.ReceiptDTO;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class ProvigoRecipeParserTest {
+class ProvigoReceiptParserTest {
 
     final static String goodReceipt = """
             text[[212, 27, 367, 52]]
@@ -131,7 +130,7 @@ class ProvigoRecipeParserTest {
             """;
 
     @InjectMocks
-    ProvigoRecipeParser parser;
+    ProvigoReceiptParser parser;
 
     @BeforeEach
     void setUp() {
