@@ -128,7 +128,7 @@ public class Seeder implements CommandLineRunner {
         PantryIngredient pantryIngredient5 = new PantryIngredient();
         pantryIngredient5.setUuid(UUID.randomUUID());
         pantryIngredient5.setName("Flour");
-        pantryIngredient5.setQuantity(1000.0);
+        pantryIngredient5.setQuantity(10.0);
         pantryIngredient5.setExpirationDate(LocalDate.now().plusDays(90));
         pantryIngredient5.setPantry(pantry);
         pantryIngredient5.setGeneric(flour);

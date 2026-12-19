@@ -1,0 +1,20 @@
+package xyz.fabcode.whatsinmyfridge.controller;
+
+import org.springframework.web.bind.annotation.*;
+import xyz.fabcode.whatsinmyfridge.services.vision.ReceiptScannerService;
+
+@RestController
+@RequestMapping("/api/vision")
+public class VisionController {
+
+    private final ReceiptScannerService receiptScannerService;
+
+    public VisionController(ReceiptScannerService receiptScannerService) {
+        this.receiptScannerService = receiptScannerService;
+    }
+
+    @PostMapping()
+    public String post(@RequestBody String base64String) {
+        return receiptScannerService.getReceipt(base64String).getMessage().getContent();
+    }
+}

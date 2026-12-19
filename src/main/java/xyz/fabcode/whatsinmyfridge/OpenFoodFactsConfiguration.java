@@ -22,7 +22,7 @@ public class OpenFoodFactsConfiguration {
     }
 
     @Bean
-    public RestClient restClient() {
+    public RestClient off() {
         String contact = (props != null && props.getContactEmail() != null) ? props.getContactEmail() : "contact@example.com";
         return RestClient
                 .builder()

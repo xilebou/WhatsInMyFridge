@@ -1,5 +1,6 @@
 package xyz.fabcode.whatsinmyfridge.services;
 
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
@@ -19,9 +20,10 @@ public class BarcodeResolverService {
     private int searchRequestsDone;
     private int getRequestsDone;
 
+    @Qualifier("off")
     private final RestClient restClient;
 
-    public BarcodeResolverService(RestClient restClient, IngredientMapper ingredientMapper) {
+    public BarcodeResolverService(@Qualifier("off") RestClient restClient, IngredientMapper ingredientMapper) {
         this.restClient = restClient;
         this.ingredientMapper = ingredientMapper;
     }
