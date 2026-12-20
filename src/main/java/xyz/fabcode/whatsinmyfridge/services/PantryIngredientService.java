@@ -42,6 +42,10 @@ public class PantryIngredientService {
             Ingredient generic;
             try {
                 generic = ingredientService.createIngredientFromBarcode(ingredientDTO.getBarcode()); // create new generic from off;
+                if (generic == null) {
+                    generic = createdIngredientEntity.getGeneric();
+                    ingredientService.addIngredient(generic);
+                }
             } catch (HttpClientErrorException.NotFound e) {
                 generic = createdIngredientEntity.getGeneric();
                 ingredientService.addIngredient(generic);

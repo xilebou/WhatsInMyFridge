@@ -12,4 +12,5 @@ public class ReceiptDTO {
     private Map<String, Integer> barcodeAndAmount;
     private String address;
     private String parserUsed;
+    private Map<String, String> barcodeAndName;
 }

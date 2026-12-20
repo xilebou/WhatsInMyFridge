@@ -1,12 +1,17 @@
 package xyz.fabcode.whatsinmyfridge.services.vision;
 
+import lombok.SneakyThrows;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import xyz.fabcode.whatsinmyfridge.data.dtos.IngredientDTO;
+import xyz.fabcode.whatsinmyfridge.services.BarcodeResolverService;
 import xyz.fabcode.whatsinmyfridge.services.vision.parsers.ProvigoReceiptParser;
 
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.*;
 
 class ReceiptParserServiceTest {
     final static String goodReceipt = """
@@ -129,14 +134,18 @@ class ReceiptParserServiceTest {
             """;
 
     ProvigoReceiptParser provigoParser;
+    BarcodeResolverService barcodeResolverService;
     ReceiptParserService service;
 
+    @SneakyThrows
     @BeforeEach
     void setUp() {
         provigoParser = new ProvigoReceiptParser();
+        barcodeResolverService = mock(BarcodeResolverService.class);
+        when(barcodeResolverService.resolveBarcode(any())).thenReturn(IngredientDTO.builder().build());
         service = new ReceiptParserService(List.of(
                 provigoParser
-        ), null);
+        ), null, barcodeResolverService);
     }
 
     @Test

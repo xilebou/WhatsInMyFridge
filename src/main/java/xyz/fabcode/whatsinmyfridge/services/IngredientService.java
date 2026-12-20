@@ -51,7 +51,9 @@ public class IngredientService {
 
     public Ingredient createIngredientFromBarcode(String barcode) {
         try {
-            Ingredient ingredient = ingredientMapper.mapToEntity(barcodeResolverService.resolveBarcode(barcode)).getGeneric();
+            IngredientDTO ingredientDTO = barcodeResolverService.resolveBarcode(barcode);
+            if (ingredientDTO == null) return null;
+            Ingredient ingredient = ingredientMapper.mapToEntity(ingredientDTO).getGeneric();
             ingredientRepository.save(ingredient);
             return ingredient;
         } catch (ApiLimitException e) {
