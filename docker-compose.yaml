@@ -11,8 +11,6 @@ services:
       - backend
   backend:
     build: ./
-    depends_on:
-      - database
     ports:
       - "5005:5005"
       - "8080:8080"

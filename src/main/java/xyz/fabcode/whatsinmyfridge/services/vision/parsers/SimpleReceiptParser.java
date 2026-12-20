@@ -10,7 +10,7 @@ import java.util.regex.Pattern;
 
 @Component("fallbackReceiptParser")
 public class SimpleReceiptParser implements ReceiptParser {
-    private static final Pattern lineWithItemRegex = Pattern.compile("^(\\(\\d\\))?(\\d+(?= [A-Z]))");
+    protected Pattern lineWithItemRegex = Pattern.compile("^(\\(\\d\\))?(\\d+(?= [A-Z]))");
 
     @Override
     public ReceiptDTO parse(String markdown) {
