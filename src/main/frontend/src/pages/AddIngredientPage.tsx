@@ -1,7 +1,7 @@
 import {Button, Container, Stack, Typography} from "@mui/material";
 import {emptyItem, IngredientEdit} from "../components/IngredientEdit.tsx";
 import {useState} from "react";
-import ReceiptScanner from "../components/ReceiptScanner.tsx";
+import ReceiptScanner from "../components/receipt/ReceiptScanner.tsx";
 
 export default function AddIngredientPage() {
     const [editOpen, setEditOpen] = useState(false);
