@@ -1,7 +1,7 @@
 import {Button, Container, Divider, ListItemText, Stack, Typography} from "@mui/material";
 import {useParams} from "react-router";
 import {useEffect, useState} from "react";
-import {useRecipe} from "../hooks/recipeHooks.ts";
+import {useRecipe, useRecipeCooker} from "../hooks/recipeHooks.ts";
 import type {Recipe} from "../models/Recipe.ts";
 import List from "@mui/material/List";
 
@@ -11,11 +11,21 @@ export default function FullRecipeView() {
     const recipe: [Recipe | null, any] = useState(null);
     const r = recipe[0];
     const [cookModeOn, setCookModeOn] = useState(false);
+    const cooker = useRecipeCooker(r?.uuid ?? "");
     useEffect(() => {
         if (recipeData) {
             recipe[1](recipeData);
         }
     }, [recipeData]);
+
+    function cook() {
+        cooker()
+        setCookModeOn(true);
+    }
+
+    function uncook() {
+        setCookModeOn(false)
+    }
 
     return (
         <Container sx={{mt: 4}}>
@@ -43,17 +53,17 @@ export default function FullRecipeView() {
                     <Typography component="p">
                         {r?.instructions}
                     </Typography>
-                    <Stack direction={"row"} sx={{alignSelf: "flex-end", justifySelf: "flex-end"}}>
+                    <Stack direction={{xs: "column", md: "row"}} sx={{alignSelf: "flex-end", justifySelf: "flex-end"}}>
                         <Button
                             disabled={!cookModeOn}
                             color={"secondary"}
-                            onClick={() => setCookModeOn(false)}
+                            onClick={uncook}
                         >Annuler</Button>
                         <Button
                             disabled={cookModeOn}
                             color={"primary"}
                             variant="outlined"
-                            onClick={() => setCookModeOn(true)}
+                            onClick={cook}
                         >Cuisiner</Button>
 
                     </Stack>

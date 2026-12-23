@@ -1,4 +1,4 @@
-package xyz.fabcode.whatsinmyfridge.services;
+package xyz.fabcode.whatsinmyfridge.services.exceptions;
 
 public class InsufficientIngredientAmountException extends Exception {
 

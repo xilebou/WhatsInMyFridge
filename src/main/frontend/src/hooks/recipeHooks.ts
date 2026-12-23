@@ -7,14 +7,14 @@ const fetcher = async (input: RequestInfo | URL, init?: RequestInit) => {
 };
 
 export function useRecipes(): Recipe[] {
-    const { data, error, isLoading } = useSWR('/api/recipes', fetcher);
+    const {data, error, isLoading} = useSWR('/api/recipes', fetcher);
     if (error) return [];
     if (isLoading) return [];
     return data;
 }
 
 export function useRecipe(uuid: string | undefined): Recipe | null {
-    const { data, error, isLoading } = useSWR(`/api/recipes/${uuid}`, fetcher);
+    const {data, error, isLoading} = useSWR(`/api/recipes/${uuid}`, fetcher);
     if (error) return null;
     if (isLoading) return null;
     return data;
@@ -27,7 +27,11 @@ export function useRecipesContainingIngredient(ingredientUuids: (string | undefi
             params.append("pantryIngredientUuid", uuid ?? "");
         });
     }
-    const { data, error, isLoading } = useSWR(ingredientUuids && ingredientUuids.length > 0 ? `/api/recipes/search?${params.toString()}` : null, fetcher);
+    const {
+        data,
+        error,
+        isLoading
+    } = useSWR(ingredientUuids && ingredientUuids.length > 0 ? `/api/recipes/search?${params.toString()}` : null, fetcher);
     if (isLoading) return [];
     if (error) return [];
     if (data.error) return [];
@@ -35,7 +39,7 @@ export function useRecipesContainingIngredient(ingredientUuids: (string | undefi
 }
 
 export function useAvailableRecipes() {
-    const { data, error, isLoading } = useSWR(`/api/recipes/available` , fetcher);
+    const {data, error, isLoading} = useSWR(`/api/recipes/available`, fetcher);
     if (isLoading) return [];
     if (error) return [];
     if (data.error) return [];
@@ -47,10 +51,18 @@ export function useRecipeAdder() {
         const request: RequestInit = {
             method: "POST",
             headers: {
-                "Content-Type":  "application/json"
+                "Content-Type": "application/json"
             },
             body: JSON.stringify(recipe)
         }
         return await fetch(`${import.meta.env.BASE_URL}api/recipes`, request);
+    }
+}
+
+export function useRecipeCooker(uuid: string) {
+    return async function () {
+        return await fetch(`${import.meta.env.BASE_URL}api/recipes/cook/${uuid}`, {
+            method: "POST"
+        });
     }
 }

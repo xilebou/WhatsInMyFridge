@@ -6,6 +6,7 @@ import xyz.fabcode.whatsinmyfridge.data.dtos.IngredientDTO;
 import xyz.fabcode.whatsinmyfridge.data.dtos.RecipeDTO;
 import xyz.fabcode.whatsinmyfridge.data.dtos.mappers.CookMapper;
 import xyz.fabcode.whatsinmyfridge.data.repositories.CookRepository;
+import xyz.fabcode.whatsinmyfridge.services.exceptions.InsufficientIngredientAmountException;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -53,7 +54,7 @@ public class RecipeCookerService {
     private Collection<IngredientDTO> getIngredientsNecessaryForRecipe(RecipeDTO recipeDTO) throws InsufficientIngredientAmountException {
         Collection<IngredientDTO> ingredients = new ArrayList<>();
         for (IngredientDTO i : recipeDTO.getIngredients()) {
-            IngredientDTO pantryIngredient = pantryIngredientService.getIngredientWithUuid(UUID.fromString(i.getUuid()));
+            IngredientDTO pantryIngredient = pantryIngredientService.getIngredientFromGenericUuid(UUID.fromString(i.getUuid()));
             if (pantryIngredient.getQuantity() < i.getQuantity()) throw new InsufficientIngredientAmountException();
             pantryIngredient.setQuantity(i.getQuantity());
             ingredients.add(pantryIngredient);

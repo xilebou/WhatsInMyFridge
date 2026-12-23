@@ -52,7 +52,7 @@ class RecipeCookerServiceTest {
                 .build();
 
         when(recipeService.getRecipeByUuid(recipeUuid)).thenReturn(recipe);
-        when(pantryIngredientService.getIngredientWithUuid(ingredientUuid)).thenReturn(pantryIngredient);
+        when(pantryIngredientService.getIngredientFromGenericUuid(ingredientUuid)).thenReturn(pantryIngredient);
 
         boolean success = recipeCookerService.cookRecipe(recipeUuid);
 
@@ -76,7 +76,7 @@ class RecipeCookerServiceTest {
                 .build();
 
         when(recipeService.getRecipeByUuid(recipeUuid)).thenReturn(recipe);
-        when(pantryIngredientService.getIngredientWithUuid(ingredientUuid)).thenReturn(pantryIngredient);
+        when(pantryIngredientService.getIngredientFromGenericUuid(ingredientUuid)).thenReturn(pantryIngredient);
 
         boolean success = recipeCookerService.cookRecipe(recipeUuid);
 
@@ -102,7 +102,7 @@ class RecipeCookerServiceTest {
                 .build();
 
         when(recipeService.getRecipeByUuid(recipeUuid)).thenReturn(recipe);
-        when(pantryIngredientService.getIngredientWithUuid(ingredientUuid)).thenReturn(pantryIngredient);
+        when(pantryIngredientService.getIngredientFromGenericUuid(ingredientUuid)).thenReturn(pantryIngredient);
 
         boolean success = recipeCookerService.cookRecipe(recipeUuid);
 

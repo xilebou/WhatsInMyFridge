@@ -112,4 +112,8 @@ public class PantryIngredientService {
     protected PantryIngredient getIngredientEntityWithUuid(UUID uuid) {
         return pantryIngredientRepository.findAllByUuid(uuid);
     }
+
+    public IngredientDTO getIngredientFromGenericUuid(UUID uuid) {
+        return mapper.mapToDto(pantryIngredientRepository.findAllByGeneric_Uuid(uuid));
+    }
 }
