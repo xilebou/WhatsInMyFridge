@@ -12,7 +12,7 @@ export default function AddRecipePage() {
     const imageValueRef = useRef(null);
     const [ingredients, setIngredients]: [{ id: string, ref: RefObject<Ingredient> }[], any] = useState([{
         id: v4(),
-        ref: createRef<Ingredient>()
+        ref: createRef<Ingredient>() as RefObject<Ingredient>
     }]);
     const addRecipe = useRecipeAdder();
 
@@ -39,12 +39,14 @@ export default function AddRecipePage() {
     }
 
     function handleForm() {
+        const instructions = document.getElementById("recipe-instructions") as any;
+        const recipeName = document.getElementById("recipe-name") as any;
 
         const recipe: Recipe = {
             imageURL: imageValueRef.current ?? "",
             ingredients: ingredients.map(i => i.ref.current),
-            instructions: document.getElementById("recipe-instructions")?.value ?? "",
-            name: document.getElementById("recipe-name")?.value ?? "",
+            instructions: instructions.value ?? "",
+            name: recipeName.value ?? "",
             uuid: null
         }
         addRecipe(recipe)
