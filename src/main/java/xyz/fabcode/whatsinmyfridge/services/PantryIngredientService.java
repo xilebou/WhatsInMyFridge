@@ -11,6 +11,7 @@ import xyz.fabcode.whatsinmyfridge.data.repositories.PantryIngredientRepository;
 
 import java.util.Collection;
 import java.util.UUID;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 @Service
@@ -87,6 +88,14 @@ public class PantryIngredientService {
         ingredient.setBarcode(ingredientDTO.getBarcode());
 
         pantryIngredientRepository.save(ingredient);
+    }
+
+    @Transactional
+    public void updatePantryIngredient(UUID ingredientUUID, Function<IngredientDTO, IngredientDTO> updater) {
+        IngredientDTO ingredient = getIngredientWithUuid(ingredientUUID);
+        IngredientDTO updatedIngredient = updater.apply(ingredient);
+
+        updatePantryIngredient(updatedIngredient);
     }
 
     @Transactional

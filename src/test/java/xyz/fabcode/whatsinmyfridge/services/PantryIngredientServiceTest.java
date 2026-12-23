@@ -102,6 +102,37 @@ class PantryIngredientServiceTest {
     }
 
     @Test
+    void updatePantryIngredientWithCallback() {
+        UUID uuid = UUID.randomUUID();
+        IngredientDTO dto = IngredientDTO.builder()
+                .uuid(uuid.toString())
+                .name("Organic Milk")
+                .quantity(2.0)
+                .unit("LITER")
+                .expiryDate(LocalDate.now().plusDays(10))
+                .barcode("12345")
+                .build();
+
+        PantryIngredient existingIngredient = new PantryIngredient();
+        existingIngredient.setUuid(uuid);
+
+        when(pantryIngredientRepository.findAllByUuid(uuid)).thenReturn(existingIngredient);
+        when(pantryIngredientRepository.save(existingIngredient)).thenReturn(existingIngredient);
+        when(mapper.mapToDto(existingIngredient)).thenReturn(dto);
+
+        pantryIngredientService.updatePantryIngredient(UUID.fromString(dto.getUuid()), (i) -> {
+            i.setQuantity(Double.MAX_VALUE);
+            return i;
+        });
+
+        assertEquals("Organic Milk", existingIngredient.getName());
+        assertEquals(Double.MAX_VALUE, existingIngredient.getQuantity());
+        assertEquals(dto.getExpiryDate(), existingIngredient.getExpirationDate());
+        assertEquals("12345", existingIngredient.getBarcode());
+        verify(pantryIngredientRepository, times(1)).save(existingIngredient);
+    }
+
+    @Test
     void getAllIngredients() {
         PantryIngredient pi1 = new PantryIngredient();
         PantryIngredient pi2 = new PantryIngredient();

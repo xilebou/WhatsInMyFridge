@@ -61,6 +61,32 @@ class RecipeCookerServiceTest {
     }
 
     @Test
+    void givenPantryWithEnoughIngredient_whenCookRecipe_thenIngredientsNecessaryRemoved() {
+        UUID recipeUuid = UUID.randomUUID();
+        UUID ingredientUuid = UUID.randomUUID();
+
+        RecipeDTO recipe = RecipeDTO.builder()
+                .uuid(recipeUuid)
+                .ingredients(List.of(IngredientDTO.builder().uuid(ingredientUuid.toString()).quantity(1.0).build()))
+                .build();
+
+        IngredientDTO pantryIngredient = IngredientDTO.builder()
+                .uuid(ingredientUuid.toString())
+                .quantity(5.0)
+                .build();
+
+        when(recipeService.getRecipeByUuid(recipeUuid)).thenReturn(recipe);
+        when(pantryIngredientService.getIngredientWithUuid(ingredientUuid)).thenReturn(pantryIngredient);
+
+        boolean success = recipeCookerService.cookRecipe(recipeUuid);
+
+        assertTrue(success);
+        verify(pantryIngredientService, times(1))
+                .updatePantryIngredient(any(), any());
+        verify(cookRepository, times(1)).save(any());
+    }
+
+    @Test
     void cookRecipeInsufficientIngredients() {
         UUID recipeUuid = UUID.randomUUID();
         UUID ingredientUuid = UUID.randomUUID();

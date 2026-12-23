@@ -41,6 +41,12 @@ public class RecipeCookerService {
                 .build();
 
         cookRepository.save(cookMapper.mapToEntity(cookDTO));
+        ingredientsNecessary.forEach(recipeIngredient -> {
+            pantryIngredientService.updatePantryIngredient(UUID.fromString(recipeIngredient.getUuid()), (ingredient) -> {
+                ingredient.setQuantity(ingredient.getQuantity() - recipeIngredient.getQuantity());
+                return ingredient;
+            });
+        });
         return true;
     }
 
