@@ -1,4 +1,4 @@
-import {Container, Divider, ListItemText, Stack, Typography} from "@mui/material";
+import {Button, Container, Divider, ListItemText, Stack, Typography} from "@mui/material";
 import {useParams} from "react-router";
 import {useEffect, useState} from "react";
 import {useRecipe} from "../hooks/recipeHooks.ts";
@@ -10,6 +10,7 @@ export default function FullRecipeView() {
     const recipeData = useRecipe(recipeUuid);
     const recipe: [Recipe | null, any] = useState(null);
     const r = recipe[0];
+    const [cookModeOn, setCookModeOn] = useState(false);
     useEffect(() => {
         if (recipeData) {
             recipe[1](recipeData);
@@ -29,18 +30,33 @@ export default function FullRecipeView() {
                     height={600}
                     width={600}
                 />
-                <Stack sx={{flex: 1}}>
+                <Stack sx={{flex: 1, flexGrow: 1}}>
                     <Typography variant="h3">{recipe[0]?.name ?? "Sans nom"}</Typography>
                     <Divider sx={{mb: 5}}/>
                     <Typography variant="h5" color="text.secondary">Ingredients</Typography>
                     <List>
                         {r?.ingredients.map(i => {
-                            return <ListItemText sx={{pl: 5}} key={i.uuid}>- {i.name} {i.quantity} {i.unit}</ListItemText>;
+                            return <ListItemText sx={{pl: 5}}
+                                                 key={i.uuid}>- {i.name} {i.quantity} {i.unit}</ListItemText>;
                         })}
                     </List>
                     <Typography component="p">
                         {r?.instructions}
                     </Typography>
+                    <Stack direction={"row"} sx={{alignSelf: "flex-end", justifySelf: "flex-end"}}>
+                        <Button
+                            disabled={!cookModeOn}
+                            color={"secondary"}
+                            onClick={() => setCookModeOn(false)}
+                        >Annuler</Button>
+                        <Button
+                            disabled={cookModeOn}
+                            color={"primary"}
+                            variant="outlined"
+                            onClick={() => setCookModeOn(true)}
+                        >Cuisiner</Button>
+
+                    </Stack>
                 </Stack>
             </Stack>
         </Container>
