@@ -41,3 +41,16 @@ export function useAvailableRecipes() {
     if (data.error) return [];
     return data ?? [];
 }
+
+export function useRecipeAdder() {
+    return async function (recipe: Recipe) {
+        const request: RequestInit = {
+            method: "POST",
+            headers: {
+                "Content-Type":  "application/json"
+            },
+            body: JSON.stringify(recipe)
+        }
+        return await fetch(`${import.meta.env.BASE_URL}api/recipes`, request);
+    }
+}

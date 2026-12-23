@@ -4,6 +4,6 @@ export type Recipe = {
     name: string;
     instructions: string;
     imageURL: string;
-    uuid: string;
+    uuid: string | null;
     ingredients: Ingredient[]
 }
