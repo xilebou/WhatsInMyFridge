@@ -9,6 +9,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import xyz.fabcode.whatsinmyfridge.data.dtos.IngredientDTO;
 import xyz.fabcode.whatsinmyfridge.data.dtos.RecipeDTO;
+import xyz.fabcode.whatsinmyfridge.services.RecipeCookerService;
 import xyz.fabcode.whatsinmyfridge.services.RecipeService;
 
 import java.util.Collection;
@@ -25,6 +26,8 @@ class RecipeControllerTest {
 
     @Mock
     private RecipeService recipeService;
+    @Mock
+    private RecipeCookerService recipeCookerService;
 
     @InjectMocks
     private RecipeController recipeController;
@@ -130,5 +133,25 @@ class RecipeControllerTest {
         ResponseEntity<Void> response = recipeController.deleteRecipe(uuid);
         assertEquals(HttpStatus.NO_CONTENT, response.getStatusCode());
         verify(recipeService, times(1)).deleteRecipe(uuid);
+    }
+
+    @Test
+    void cookRecipeSuccess() {
+        UUID uuid = UUID.randomUUID();
+        when(recipeCookerService.cookRecipe(uuid)).thenReturn(true);
+
+        ResponseEntity<Void> response = recipeController.cookRecipe(uuid);
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+        verify(recipeCookerService, times(1)).cookRecipe(uuid);
+    }
+
+    @Test
+    void cookRecipeFailure() {
+        UUID uuid = UUID.randomUUID();
+        when(recipeCookerService.cookRecipe(uuid)).thenReturn(false);
+
+        ResponseEntity<Void> response = recipeController.cookRecipe(uuid);
+        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
+        verify(recipeCookerService, times(1)).cookRecipe(uuid);
     }
 }

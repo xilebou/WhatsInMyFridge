@@ -11,6 +11,7 @@ import xyz.fabcode.whatsinmyfridge.data.repositories.PantryIngredientRepository;
 
 import java.util.Collection;
 import java.util.UUID;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 @Service
@@ -90,6 +91,14 @@ public class PantryIngredientService {
     }
 
     @Transactional
+    public void updatePantryIngredient(UUID ingredientUUID, Function<IngredientDTO, IngredientDTO> updater) {
+        IngredientDTO ingredient = getIngredientWithUuid(ingredientUUID);
+        IngredientDTO updatedIngredient = updater.apply(ingredient);
+
+        updatePantryIngredient(updatedIngredient);
+    }
+
+    @Transactional
     public Collection<IngredientDTO> getAllIngredients() {
         return pantryIngredientRepository.findAll().stream()
                 .map(mapper::mapToDto)
@@ -102,5 +111,9 @@ public class PantryIngredientService {
 
     protected PantryIngredient getIngredientEntityWithUuid(UUID uuid) {
         return pantryIngredientRepository.findAllByUuid(uuid);
+    }
+
+    public IngredientDTO getIngredientFromGenericUuid(UUID uuid) {
+        return mapper.mapToDto(pantryIngredientRepository.findAllByGeneric_Uuid(uuid));
     }
 }

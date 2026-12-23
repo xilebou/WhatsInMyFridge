@@ -5,6 +5,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import xyz.fabcode.whatsinmyfridge.data.dtos.RecipeDTO;
+import xyz.fabcode.whatsinmyfridge.services.RecipeCookerService;
 import xyz.fabcode.whatsinmyfridge.services.RecipeFinderService;
 import xyz.fabcode.whatsinmyfridge.services.RecipeService;
 
@@ -19,10 +20,12 @@ public class RecipeController {
 
     private final RecipeService recipeService;
     private final RecipeFinderService recipeFinderService;
+    private final RecipeCookerService recipeCookerService;
 
-    public RecipeController(RecipeService recipeService, RecipeFinderService recipeFinderService) {
+    public RecipeController(RecipeService recipeService, RecipeFinderService recipeFinderService, RecipeCookerService recipeCookerService) {
         this.recipeService = recipeService;
         this.recipeFinderService = recipeFinderService;
+        this.recipeCookerService = recipeCookerService;
     }
 
     @GetMapping
@@ -77,5 +80,17 @@ public class RecipeController {
             foundRecipes = recipeFinderService.findRecipesContainingIngredients(Arrays.stream(pantryIngredientUuid).toList());
         }
         return ResponseEntity.status(HttpStatus.OK).body(foundRecipes);
+    }
+
+    @PostMapping("/cook/{recipeUuid}")
+    public ResponseEntity<Void> cookRecipe(@PathVariable UUID recipeUuid) {
+        boolean success = recipeCookerService.cookRecipe(recipeUuid);
+        return ResponseEntity.status(success ? 200: 400).body(null);
+    }
+
+    @PostMapping("/uncook/{recipeUuid}")
+    public ResponseEntity<Void> uncook(@PathVariable UUID recipeUuid) {
+        boolean success = recipeCookerService.unCookRecipe(recipeUuid);
+        return ResponseEntity.status(success ? 200: 400).body(null);
     }
 }
