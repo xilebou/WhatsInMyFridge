@@ -10,3 +10,16 @@ export type Ingredient = {
     pantryUuid: string;
     imageURL: string;
 }
+
+export const emptyIngredient: Ingredient = {
+    barcode: "",
+    description: "",
+    expiryDate: "",
+    genericUuid: undefined,
+    imageURL: "",
+    name: "",
+    pantryUuid: "",
+    quantity: 0,
+    unit: "",
+    uuid: ""
+}
