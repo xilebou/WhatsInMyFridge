@@ -6,13 +6,14 @@ import FullRecipeView from "./pages/FullRecipeView.tsx";
 import AddIngredientPage from "./pages/AddIngredientPage.tsx";
 import AllRecipesView from "./pages/AllRecipesView.tsx";
 import AddRecipePage from "./pages/AddRecipePage.tsx";
+import Dashboard from "./pages/Dashboard.tsx";
 
 function App() {
     return (
         <>
             <Routes>
                 <Route element={<MainLayout/>}>
-                    <Route path={"/"} index element/>
+                    <Route path={"/"} index element={<Dashboard/>}/>
                     <Route path={"/pantry"} element={<Pantry/>}/>
                     <Route path={"/ingredient/:ingredientUuid"} element={<FullIngredientView/>}/>
                     <Route path={"/recipes"} element={<AllRecipesView/>}/>
