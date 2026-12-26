@@ -19,11 +19,12 @@ public class VisionController {
 
     @PostMapping()
     public ReceiptDTO post(@RequestBody String base64String) {
-//        ReceiptDTO dto = new ReceiptDTO();
-//        dto.setParserUsed("Test");
-//        dto.setAddress("Unknown");
-//        dto.setBarcodeAndAmount(Map.of("010101", 1, "11111168", 10));
-//        return dto;
-        return receiptScannerService.getReceipt(base64String);
+        ReceiptDTO dto = new ReceiptDTO();
+        dto.setParserUsed("Test");
+        dto.setAddress("Unknown");
+        dto.setBarcodeAndAmount(Map.of("010101", 1, "11111168", 10));
+        dto.setBarcodeAndName(Map.of("010101", "eggs", "11111168", "milk"));
+        return dto;
+//        return receiptScannerService.getReceipt(base64String);
     }
 }

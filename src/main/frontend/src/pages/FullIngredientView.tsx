@@ -1,12 +1,17 @@
 import {useEffect, useState} from "react";
-import type {Ingredient} from "../models/Ingredient.ts";
-import {usePantryIngredient} from "../hooks/ingredientHooks.ts";
+import {emptyIngredient, type Ingredient} from "../models/Ingredient.ts";
+import {
+    useIngredientAdder,
+    useIngredientModifier,
+    useIngredientRemover,
+    usePantryIngredient
+} from "../hooks/ingredientHooks.ts";
 import {Button, Container, Divider, Stack, Typography} from "@mui/material";
 import {useParams} from "react-router";
 import AllItemsView from "./AllItemsView.tsx";
 import {useRecipesContainingIngredient} from "../hooks/recipeHooks.ts";
 import RecipeComponent from "../components/RecipeComponent.tsx";
-import {emptyItem, IngredientEdit} from "../components/IngredientEdit.tsx";
+import {IngredientEdit} from "../components/IngredientEdit.tsx";
 
 export default function FullIngredientView() {
     const {ingredientUuid} = useParams();
@@ -14,6 +19,9 @@ export default function FullIngredientView() {
     const ingredient: [Ingredient | null, any] = useState(null);
     const i = ingredient[0];
     const [itemEditOpen, setItemEditOpen] = useState(false);
+    const ingredientAdder = useIngredientAdder();
+    const ingredientModifier = useIngredientModifier();
+    const ingredientRemover = useIngredientRemover();
     useEffect(() => {
         if (ingredientData) {
             ingredient[1](ingredientData);
@@ -50,7 +58,11 @@ export default function FullIngredientView() {
             <Button onClick={() => setItemEditOpen(true)}>Modifier cet item</Button>
             <Divider sx={{marginBottom: 2, marginTop: 5}}/>
             <AllItemsView hook={recipeFunction} itemComponent={RecipeComponent} />
-            {itemEditOpen && <IngredientEdit ingredient={{...i?? emptyItem, setEditOpen: setItemEditOpen}}  />}
+            {itemEditOpen &&
+                <IngredientEdit ingredient={i ?? emptyIngredient} closeEdit={() => {setItemEditOpen(false)}}
+                                onSubmitCallback={ingredientAdder}
+                                onRemoveCallback={ingredientRemover}
+                                onModifyCallback={ingredientModifier} />}
         </Container>
     )
 }

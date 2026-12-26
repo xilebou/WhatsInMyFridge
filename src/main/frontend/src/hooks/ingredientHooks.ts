@@ -31,7 +31,7 @@ export function useGenericIngredients(): () => Promise<Ingredient[]> {
 }
 
 export function useIngredientAdder() {
-    return async function (ingredient: Ingredient) {
+    return async function (ingredient: Ingredient | Ingredient[]) {
         const request: RequestInit = {
             method: "POST",
             headers: {
