@@ -20,6 +20,6 @@ export const emptyIngredient: Ingredient = {
     name: "",
     pantryUuid: "",
     quantity: 0,
-    unit: "",
+    unit: "UNIT",
     uuid: ""
 }

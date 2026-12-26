@@ -57,7 +57,8 @@ export function useIngredientModifier() {
 }
 
 export function useIngredientRemover() {
-    return (_i: string) => {
+    return (_ingredient: Ingredient) => {
+
     }
 }
 

@@ -53,11 +53,21 @@ export default function ReceiptRecap(receipt: { setReceiptOpen: any, receipt: Re
     const ingredientAdder = useIngredientAdder();
     const [selectedIngredient, setSelectedIngredient]: [Ingredient | null, any] = useState(null);
 
-    async function addIngredients() {
-        const res = await ingredientAdder(ingredients)
-        if (res.ok) {
-            alert("ingredients added successfuly")
-        }
+    function addIngredients() {
+        const res = ingredientAdder(ingredients)
+        res.then(r => {
+            if (r.ok) {
+                alert("ingredients added successfuly");
+            }
+        })
+
+        receipt.setReceiptOpen(false);
+    }
+
+    function removeIngredient(ingredient: Ingredient) {
+        setIngredients((ingredients: Ingredient[]) => {
+            return ingredients.filter(i => i.barcode !== ingredient.barcode);
+        })
     }
 
     function modifyIngredient(ingredient: Ingredient) {
@@ -78,7 +88,7 @@ export default function ReceiptRecap(receipt: { setReceiptOpen: any, receipt: Re
                 <Divider sx={{mb: 2}}/>
                 <List>
                     {ingredients.map(i => (
-                        <ListItemButton key={i.uuid}
+                        <ListItemButton key={i.barcode ?? i.uuid}
                                         onClick={() => setSelectedIngredient(i)}
                                         sx={{borderRadius: 0}}>
                             <ListItemText primary={i.name} secondary={i.expiryDate}/>
@@ -93,7 +103,7 @@ export default function ReceiptRecap(receipt: { setReceiptOpen: any, receipt: Re
                         onClick={() => receipt.setReceiptOpen(false)}>Annuler</Button>
                 {keys.length > 0 &&
                     <Button variant={"contained"}
-                            onClick={() => addIngredients}
+                            onClick={addIngredients}
                     >Confirmer et ajouter ces ingrédient</Button>}
             </DialogActions>
             {selectedIngredient !== null &&
@@ -101,9 +111,8 @@ export default function ReceiptRecap(receipt: { setReceiptOpen: any, receipt: Re
                     ingredient={selectedIngredient}
                     onSubmitCallback={modifyIngredient}
                     onModifyCallback={modifyIngredient}
-                    onRemoveCallback={() => {
-                        setIngredients();
-                    }} closeEdit={() => setSelectedIngredient(null)}/>}
+                    onRemoveCallback={removeIngredient}
+                    closeEdit={() => setSelectedIngredient(null)}/>}
         </Dialog>
     );
 }

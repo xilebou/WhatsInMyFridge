@@ -37,7 +37,7 @@ export function IngredientEdit(itemEdit: BetterItemEditType = {ingredient: empty
             barcode: f.barcode?.toString() || "",
             description: f.description?.toString() || "",
             quantity: parseFloat(f.quantity as string) || 0,
-            unit: f.unit?.toString() || "",
+            unit: f.unit?.toString() || "UNIT",
             expiryDate: f.expiryDate?.toString() || "",
             name: f.name?.toString() || "",
             genericUuid: genericIngredientRef.current?.uuid,
@@ -62,7 +62,7 @@ export function IngredientEdit(itemEdit: BetterItemEditType = {ingredient: empty
 
     function handleDeleteForm() {
         (async () => {
-            onRemoveCallback(getFormIngredient().uuid);
+            onRemoveCallback(getFormIngredient());
         })();
         hideItemEditDialog();
     }
