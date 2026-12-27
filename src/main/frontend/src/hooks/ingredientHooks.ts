@@ -1,8 +1,9 @@
 import type {Ingredient} from "../models/Ingredient.ts";
 import useSWR from "swr";
+import authFetch from "./authRequest.ts";
 
 const fetcher = async (input: RequestInfo | URL, init?: RequestInit) => {
-    const res = await fetch(input, init);
+    const res = await authFetch(input, init);
     return await res.json();
 };
 
@@ -22,7 +23,7 @@ export function usePantryIngredient(uuid: string | undefined) {
 
 export function useGenericIngredients(): () => Promise<Ingredient[]> {
     return async function (): Promise<Ingredient[]> {
-        const response = await fetch(`${import.meta.env.BASE_URL}api/ingredients`);
+        const response = await authFetch(`${import.meta.env.BASE_URL}api/ingredients`);
         const json = await response.json();
         return [
             ...json
@@ -39,7 +40,7 @@ export function useIngredientAdder() {
             },
             body: JSON.stringify(ingredient)
         }
-        return await fetch(`${import.meta.env.BASE_URL}api/pantry-ingredients`, request);
+        return await authFetch(`${import.meta.env.BASE_URL}api/pantry-ingredients`, request);
     }
 }
 
@@ -52,7 +53,7 @@ export function useIngredientModifier() {
             },
             body: JSON.stringify(ingredient)
         }
-        return await fetch(`${import.meta.env.BASE_URL}api/pantry-ingredients/${ingredient.uuid}`, request);
+        return await authFetch(`${import.meta.env.BASE_URL}api/pantry-ingredients/${ingredient.uuid}`, request);
     }
 }
 
