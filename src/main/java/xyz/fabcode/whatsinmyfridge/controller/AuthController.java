@@ -46,7 +46,6 @@ public class AuthController {
 
     @GetMapping("/current")
     public ResponseEntity<UserDetails> getCurrentUser(@RequestHeader String authorization) {
-        System.out.println(authorization.replaceAll("Bearer ", ""));
         String subject = jwtDecoder.decode(authorization.replaceAll("Bearer ", "")).getSubject();
         return ResponseEntity.status(200).body(userService.loadUserByUsername(subject));
     }
