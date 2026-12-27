@@ -13,7 +13,7 @@ public class Recipe {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long id;
 
-    @ManyToMany(cascade = CascadeType.ALL)
+    @ManyToMany(cascade = {CascadeType.DETACH, CascadeType.MERGE, CascadeType.PERSIST, CascadeType.REFRESH})
     private Collection<RecipeIngredient> ingredients;
 
     private String name;
@@ -23,4 +23,7 @@ public class Recipe {
     private String imageURL;
     @Column(unique = true)
     private UUID uuid;
+    private int portions;
+    private int cookTime;
+    private int preparationTime;
 }

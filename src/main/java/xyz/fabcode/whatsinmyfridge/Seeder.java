@@ -157,6 +157,9 @@ public class Seeder implements CommandLineRunner {
         pancakes.setInstructions("Mix flour, milk, eggs, and butter. Cook on a hot griddle until golden brown.");
         pancakes.setImageURL("https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.kingarthurbaking.com%2Fsites%2Fdefault%2Ffiles%2Frecipe_legacy%2F%2F32-3-large.jpg&f=1&nofb=1&ipt=e9409fc328ec3e71f2e41dd799092e760843b67702000793975eaa972c155c02&ipo=images");
         pancakes.setIngredients(List.of(pancakesFlour, pancakesMilk, pancakesEggs, pancakesButter));
+        pancakes.setPreparationTime(20);
+        pancakes.setCookTime(30);
+        pancakes.setPortions(6);
         recipeRepository.save(pancakes);
 
         RecipeIngredient omeletEggs = new RecipeIngredient();
@@ -177,6 +180,9 @@ public class Seeder implements CommandLineRunner {
         cheesyOmelet.setInstructions("Whisk eggs, melt butter in a pan, pour in eggs, and sprinkle with cheese before folding.");
         cheesyOmelet.setImageURL("https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.seriouseats.com%2Fthmb%2Fh901U8111285223321509%2F1500x1125%2Ffilters%3Afill%28auto%2C1%29%2F__opt__aboutcom__coeus__resource__storage__generator__derivatives__seriouseats__2021__04__20210408-french-omelette-vicky-wasik-7-1500x1125-a131494e8ee242c7be0c594c7df810f3.jpg&f=1&nofb=1&ipt=140a88428e7958481b8f08a051c2081731b21cc8930fb5d4d2323c9a42fef7b4&ipo=images");
         cheesyOmelet.setIngredients(List.of(omeletEggs, omeletButter, omeletCheese));
+        cheesyOmelet.setPreparationTime(10);
+        cheesyOmelet.setCookTime(7);
+        cheesyOmelet.setPortions(1);
         recipeRepository.save(cheesyOmelet);
 
         log.info("Seed data successfully inserted!");

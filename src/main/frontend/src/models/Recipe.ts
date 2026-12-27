@@ -5,5 +5,8 @@ export type Recipe = {
     instructions: string;
     imageURL: string;
     uuid: string | null;
-    ingredients: Ingredient[]
+    ingredients: Ingredient[];
+    cookTime: number
+    preparationTime: number
+    portions: number
 }
