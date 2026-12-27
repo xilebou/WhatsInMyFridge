@@ -9,6 +9,7 @@ import Typography from '@mui/material/Typography';
 import FavoriteIcon from '@mui/icons-material/Favorite';
 import ShareIcon from '@mui/icons-material/Share';
 import {useNavigate} from "react-router";
+import {Divider, Stack} from "@mui/material";
 
 export default function RecipeComponent(recipe: Recipe) {
     const navigate = useNavigate();
@@ -25,10 +26,17 @@ export default function RecipeComponent(recipe: Recipe) {
                 alt={recipe.name}
             />
             <CardContent>
-                <Typography variant="body2" sx={{color: 'text.secondary'}}>
-                    {recipe.ingredients[0].name}
-                </Typography>
+                <Stack direction={"row"} sx={{flex: 1}}>
+                    <Typography variant="body2" sx={{color: 'text.secondary'}}>
+                        {(recipe.cookTime + recipe.preparationTime) + "m"}
+                    </Typography>
+                    <Divider orientation="vertical" sx={{mx: 1}} />
+                    <Typography variant="body2" sx={{color: 'text.secondary', alignSelf: "flex-end"}}>
+                        {(recipe.portions) + " portions"}
+                    </Typography>
+                </Stack>
             </CardContent>
+
             <CardActions disableSpacing>
                 <IconButton aria-label="add to favorites">
                     <FavoriteIcon/>

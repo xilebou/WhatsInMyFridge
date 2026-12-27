@@ -42,7 +42,12 @@ export default function FullRecipeView() {
                 />
                 <Stack sx={{flex: 1, flexGrow: 1}}>
                     <Typography variant="h3">{recipe[0]?.name ?? "Sans nom"}</Typography>
-                    <Divider sx={{mb: 5}}/>
+                    <Divider sx={{mb: 2}}/>
+                    <Stack sx={{alignSelf: "flex-end"}}>
+                        <Typography >Préparation: {recipe[0]?.preparationTime + "m"}</Typography>
+                        <Typography >Cuisson: {recipe[0]?.cookTime + "m"}</Typography>
+                        <Typography >Portions: {recipe[0]?.portions}</Typography>
+                    </Stack>
                     <Typography variant="h5" color="text.secondary">Ingredients</Typography>
                     <List>
                         {r?.ingredients.map(i => {
