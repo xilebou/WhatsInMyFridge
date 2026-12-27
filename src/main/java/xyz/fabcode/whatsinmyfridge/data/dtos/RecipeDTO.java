@@ -16,4 +16,7 @@ public class RecipeDTO {
     private String instructions;
     private String name;
     private Collection<IngredientDTO> ingredients;
+    private int portions;
+    private int cookTime;
+    private int preparationTime;
 }

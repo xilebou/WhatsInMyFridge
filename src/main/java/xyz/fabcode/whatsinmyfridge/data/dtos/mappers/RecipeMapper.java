@@ -34,6 +34,9 @@ public class RecipeMapper {
                                 .genericUuid(ri.getIngredient().getUuid())
                                 .build())
                         .toList() : List.of())
+                .portions(recipe.getPortions())
+                .cookTime(recipe.getCookTime())
+                .preparationTime(recipe.getPreparationTime())
                 .build();
     }
 
@@ -49,6 +52,9 @@ public class RecipeMapper {
         recipe.setInstructions(recipeDTO.getInstructions());
         recipe.setName(recipeDTO.getName());
         recipe.setUuid(recipeDTO.getUuid());
+        recipe.setPortions(recipeDTO.getPortions());
+        recipe.setCookTime(recipeDTO.getCookTime());
+        recipe.setPreparationTime(recipeDTO.getPreparationTime());
 
         return recipe;
     }
