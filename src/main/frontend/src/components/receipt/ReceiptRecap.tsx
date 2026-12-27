@@ -96,12 +96,12 @@ export default function ReceiptRecap(receipt: { setReceiptOpen: any, receipt: Re
                     ))}
                 </List>
 
-                {keys.length == 0 && <Typography>Aucun item n'a été detecté dans cette facture</Typography>}
+                {ingredients.length == 0 && <Typography>Aucun item n'a été detecté dans cette facture</Typography>}
             </DialogContent>
             <DialogActions>
                 <Button color={"error"} variant={keys.length == 0 ? "contained" : "outlined"}
                         onClick={() => receipt.setReceiptOpen(false)}>Annuler</Button>
-                {keys.length > 0 &&
+                {ingredients.length > 0 &&
                     <Button variant={"contained"}
                             onClick={addIngredients}
                     >Confirmer et ajouter ces ingrédient</Button>}
