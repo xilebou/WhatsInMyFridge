@@ -116,4 +116,8 @@ public class PantryIngredientService {
     public IngredientDTO getIngredientFromGenericUuid(UUID uuid) {
         return mapper.mapToDto(pantryIngredientRepository.findAllByGeneric_Uuid(uuid));
     }
+
+    public void addPantryIngredients(Collection<IngredientDTO> ingredientDTO) {
+        ingredientDTO.forEach(this::addPantryIngredient);
+    }
 }

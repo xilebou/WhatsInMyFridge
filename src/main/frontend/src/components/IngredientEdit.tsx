@@ -3,36 +3,29 @@ import {Button, Dialog, DialogActions, DialogContent, DialogTitle, Stack, TextFi
 import {DateField} from '@mui/x-date-pickers/DateField';
 import ImagePicker from "./ImagePicker.tsx";
 import {type RefObject, useRef} from "react";
-import type {Ingredient} from "../models/Ingredient.ts";
+import {emptyIngredient, type Ingredient} from "../models/Ingredient.ts";
 import {LocalizationProvider} from "@mui/x-date-pickers";
 import {AdapterDayjs} from "@mui/x-date-pickers/AdapterDayjs";
 import GenericIngredientPicker from "./GenericIngredientPicker.tsx";
 import {useIngredientAdder, useIngredientModifier, useIngredientRemover} from "../hooks/ingredientHooks.ts";
 
-export interface ItemEditType extends Ingredient {
-    setEditOpen: (value: (((prevState: boolean) => boolean) | boolean)) => void,
+export interface BetterItemEditType {
+    ingredient: Ingredient,
+    isNew?: boolean,
+    closeEdit: () => void,
+    onSubmitCallback: (value: any) => any,
+    onRemoveCallback: (value: any) => any,
+    onModifyCallback: (value: any) => any,
 }
 
-export const emptyItem: ItemEditType = {
-    barcode: "",
-    description: "",
-    expiryDate: "",
-    genericUuid: "",
-    imageURL: "",
-    name: "",
-    pantryUuid: "",
-    quantity: 0,
-    unit: "UNIT",
-    uuid: "",
-    setEditOpen: () => {
-    },
-
-}
-
-export function IngredientEdit({ingredient = emptyItem}: { ingredient?: ItemEditType }) {
-    const ingredientAdder = useIngredientAdder();
-    const ingredientRemover = useIngredientRemover();
-    const ingredientModifier = useIngredientModifier();
+export function IngredientEdit(itemEdit: BetterItemEditType = {ingredient: emptyIngredient,
+    onSubmitCallback: useIngredientAdder(),
+    onRemoveCallback: useIngredientRemover(),
+    onModifyCallback: useIngredientModifier(),
+    closeEdit: () => {}
+}) {
+    const {ingredient, closeEdit, onSubmitCallback, onRemoveCallback, onModifyCallback} = itemEdit;
+    const isNew = itemEdit.isNew ?? !ingredient.uuid;
     const genericIngredientRef: RefObject<Ingredient | null> = useRef(null);
     const imageValueRef: RefObject<string | null> = useRef(null)
 
@@ -46,7 +39,7 @@ export function IngredientEdit({ingredient = emptyItem}: { ingredient?: ItemEdit
             barcode: f.barcode?.toString() || "",
             description: f.description?.toString() || "",
             quantity: parseFloat(f.quantity as string) || 0,
-            unit: f.unit?.toString() || "",
+            unit: f.unit?.toString() || "UNIT",
             expiryDate: f.expiryDate?.toString() || "",
             name: f.name?.toString() || "",
             genericUuid: genericIngredientRef.current?.uuid,
@@ -56,28 +49,25 @@ export function IngredientEdit({ingredient = emptyItem}: { ingredient?: ItemEdit
     }
 
     function handleForm() {
-        if (ingredient.name) {
-            (async () => {
-                await ingredientModifier(getFormIngredient());
-            })();
-        } else {
-            (async () => {
-                await ingredientAdder(getFormIngredient());
-            })();
-        }
+        const callback = isNew ? onSubmitCallback : onModifyCallback;
+        (async () => {
+            await callback(getFormIngredient());
+        })();
 
         hideItemEditDialog();
     }
 
     function handleDeleteForm() {
         (async () => {
-            ingredientRemover(getFormIngredient().uuid);
+            onRemoveCallback(getFormIngredient());
         })();
         hideItemEditDialog();
     }
 
     function hideItemEditDialog() {
-        ingredient.setEditOpen(false);
+        if (closeEdit) {
+            closeEdit()
+        }
     }
 
     return (
@@ -124,7 +114,7 @@ export function IngredientEdit({ingredient = emptyItem}: { ingredient?: ItemEdit
                 </DialogContent>
                 <DialogActions>
                     <Button onClick={hideItemEditDialog}>Annuler</Button>
-                    {ingredient.name &&
+                    {!isNew &&
                         <Button
                             color="error"
                             onClick={handleDeleteForm}

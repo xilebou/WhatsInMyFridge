@@ -1,28 +1,26 @@
 import type {ReceiptResult} from "../models/Receipt.ts";
 
-export async function getReceiptResult(file: File, then: (result: ReceiptResult) => void) {
-    if (file) {
-        await convertTobase64String(file, (base64string) => {
-            fetch("api/vision", {
-                method: "POST",
-                body: base64string
-            }).then(async (res) => {
-                const json: ReceiptResult = await res.json()
-                then(json)
-            });
-        })
+export async function getReceiptResult(file: File): Promise<ReceiptResult> {
+    const base64string = await convertTobase64String(file);
+    const res = await fetch(`${import.meta.env.BASE_URL}api/vision`, {
+        method: "POST",
+        body: base64string
+    });
+    if (!res.ok) {
+        throw new Error(`Receipt scan failed (HTTP ${res.status})`);
     }
-
+    return await res.json();
 }
 
-export async function convertTobase64String(file: File, then: (str: string) => void) {
-    let reader = new FileReader();
-    let base64String = "";
-    reader.onload = function () {
-        base64String = (reader.result as string).replace("data:", "")
-            .replace(/^.+,/, "");
-        then(base64String)
-    }
-    reader.readAsDataURL(file);
-
+export function convertTobase64String(file: File): Promise<string> {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = function () {
+            const base64String = (reader.result as string).replace("data:", "")
+                .replace(/^.+,/, "");
+            resolve(base64String);
+        }
+        reader.onerror = () => reject(reader.error ?? new Error("Unable to read file"));
+        reader.readAsDataURL(file);
+    });
 }

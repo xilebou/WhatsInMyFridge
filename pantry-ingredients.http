@@ -15,7 +15,7 @@ Content-Type: application/json
   "description": "Eggs",
   "quantity": 1.0,
   "unit": "UNIT",
-  "expiryDate": "2026-12-03"
+  "expiryDate": "2027-01-05"
 }
 
 ### Update an existing pantry ingredient

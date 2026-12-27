@@ -1,5 +1,6 @@
 package xyz.fabcode.whatsinmyfridge.controller;
 
+import org.antlr.v4.runtime.misc.NotNull;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -7,6 +8,7 @@ import xyz.fabcode.whatsinmyfridge.data.dtos.IngredientDTO;
 import xyz.fabcode.whatsinmyfridge.services.PantryIngredientService;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -34,8 +36,8 @@ public class PantryIngredientController {
     }
 
     @PostMapping
-    public ResponseEntity<Void> createPantryIngredient(@RequestBody IngredientDTO ingredientDTO) {
-        pantryIngredientService.addPantryIngredient(ingredientDTO);
+    public ResponseEntity<Void> createPantryIngredients(@RequestBody List<IngredientDTO> ingredientDTOs) {
+        pantryIngredientService.addPantryIngredients(ingredientDTOs);
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 

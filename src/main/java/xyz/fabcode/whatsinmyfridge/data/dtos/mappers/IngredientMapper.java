@@ -15,7 +15,11 @@ public class IngredientMapper {
         Ingredient generic = new Ingredient();
         generic.setDescription(ingredientDTO.getDescription());
         generic.setName(ingredientDTO.getName());
-        generic.setUnit(Ingredient.QuantityUnit.valueOf(ingredientDTO.getUnit()));
+        try {
+            generic.setUnit(Ingredient.QuantityUnit.valueOf(ingredientDTO.getUnit()));
+        } catch (IllegalArgumentException e) {
+            generic.setUnit(Ingredient.QuantityUnit.UNIT);
+        }
         generic.setUuid(ingredientDTO.getGenericUuid());
 
         PantryIngredient pantryIngredient = new PantryIngredient();
