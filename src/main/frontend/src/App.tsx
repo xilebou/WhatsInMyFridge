@@ -14,6 +14,7 @@ function App() {
         <>
             <Routes>
                 <Route path={"/login"} element={<LoginPage/>}/>
+                <Route path={"/logout"} element={<LoginPage/>}/>
                 <Route element={<MainLayout/>}>
                     <Route path={"/"} index element={<Dashboard/>}/>
                     <Route path={"/pantry"} element={<Pantry/>}/>
