@@ -4,6 +4,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
+import xyz.fabcode.whatsinmyfridge.data.dtos.UserDTO;
 import xyz.fabcode.whatsinmyfridge.data.entities.User;
 import xyz.fabcode.whatsinmyfridge.data.repositories.UserRepository;
 
@@ -15,7 +16,6 @@ public class UserService implements UserDetailsService {
         this.userRepository = userRepository;
     }
 
-    @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         User user = userRepository.findFirstByUsername(username);
         if (user == null) {

@@ -1,7 +1,7 @@
 import {useNavigate} from "react-router";
 import {useState} from "react";
 import {Alert, Box, Button, Stack, TextField, Typography} from "@mui/material";
-import {getJWT} from "../hooks/loginHooks.ts";
+import {getJWT} from "../hooks/userHooks.ts";
 
 export default function LoginPage() {
     const navigate = useNavigate();

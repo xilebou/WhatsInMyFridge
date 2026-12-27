@@ -1,7 +1,16 @@
+import authFetch from "./authRequest.ts";
+import useSWR from "swr";
+import type {User} from "../models/User.ts";
+
 export type LoginType = {
     username: string,
     password: string
 }
+
+const fetcher = async (input: RequestInfo | URL, init?: RequestInit) => {
+    const res = await authFetch(input, init);
+    return await res.json();
+};
 
 export async function getJWT(username: string, password: string) {
     const login: LoginType = {
@@ -18,4 +27,11 @@ export async function getJWT(username: string, password: string) {
     }
     const jwt = await fetch("api/auth", request);
     return await jwt.json()
+}
+
+export function useCurrentUser(): User | null {
+    const {data, error, isLoading} = useSWR('/api/auth/current', fetcher);
+    if (error) return null;
+    if (isLoading) return null;
+    return data;
 }

@@ -8,6 +8,7 @@ import AllRecipesView from "./pages/AllRecipesView.tsx";
 import AddRecipePage from "./pages/AddRecipePage.tsx";
 import Dashboard from "./pages/Dashboard.tsx";
 import LoginPage from "./pages/LoginPage.tsx";
+import Profile from "./pages/Profile.tsx";
 
 function App() {
     return (
@@ -23,6 +24,7 @@ function App() {
                     <Route path={"/recipes/:recipeUuid"} element={<FullRecipeView/>}/>
                     <Route path={"/add-ingredients"} element={<AddIngredientPage/>}/>
                     <Route path={"/recipes/add"} element={<AddRecipePage/>}/>
+                    <Route path={"/my-account"} element={<Profile/>}/>
                 </Route>
 
             </Routes>
