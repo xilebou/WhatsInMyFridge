@@ -59,7 +59,7 @@ export default function FullIngredientView() {
             <Divider sx={{marginBottom: 2, marginTop: 5}}/>
             <AllItemsView hook={recipeFunction} itemComponent={RecipeComponent} />
             {itemEditOpen &&
-                <IngredientEdit ingredient={i ?? emptyIngredient} closeEdit={() => {setItemEditOpen(false)}}
+                <IngredientEdit ingredient={i ?? emptyIngredient} isNew={false} closeEdit={() => {setItemEditOpen(false)}}
                                 onSubmitCallback={ingredientAdder}
                                 onRemoveCallback={ingredientRemover}
                                 onModifyCallback={ingredientModifier} />}

@@ -11,6 +11,7 @@ import {useIngredientAdder, useIngredientModifier, useIngredientRemover} from ".
 
 export interface BetterItemEditType {
     ingredient: Ingredient,
+    isNew?: boolean,
     closeEdit: () => void,
     onSubmitCallback: (value: any) => any,
     onRemoveCallback: (value: any) => any,
@@ -24,6 +25,7 @@ export function IngredientEdit(itemEdit: BetterItemEditType = {ingredient: empty
     closeEdit: () => {}
 }) {
     const {ingredient, closeEdit, onSubmitCallback, onRemoveCallback, onModifyCallback} = itemEdit;
+    const isNew = itemEdit.isNew ?? !ingredient.uuid;
     const genericIngredientRef: RefObject<Ingredient | null> = useRef(null);
     const imageValueRef: RefObject<string | null> = useRef(null)
 
@@ -47,15 +49,10 @@ export function IngredientEdit(itemEdit: BetterItemEditType = {ingredient: empty
     }
 
     function handleForm() {
-        if (ingredient.name) {
-            (async () => {
-                await onModifyCallback(getFormIngredient());
-            })();
-        } else {
-            (async () => {
-                await onSubmitCallback(getFormIngredient());
-            })();
-        }
+        const callback = isNew ? onSubmitCallback : onModifyCallback;
+        (async () => {
+            await callback(getFormIngredient());
+        })();
 
         hideItemEditDialog();
     }
@@ -117,7 +114,7 @@ export function IngredientEdit(itemEdit: BetterItemEditType = {ingredient: empty
                 </DialogContent>
                 <DialogActions>
                     <Button onClick={hideItemEditDialog}>Annuler</Button>
-                    {ingredient.name &&
+                    {!isNew &&
                         <Button
                             color="error"
                             onClick={handleDeleteForm}

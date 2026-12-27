@@ -34,7 +34,7 @@ export default function AddIngredientPage() {
                 </Stack>
             </Stack>
             {editOpen &&
-                <IngredientEdit ingredient={emptyIngredient} closeEdit={() => {setEditOpen(false)}}
+                <IngredientEdit ingredient={emptyIngredient} isNew={true} closeEdit={() => {setEditOpen(false)}}
                                 onSubmitCallback={ingredientAdder}
                                 onRemoveCallback={ingredientRemover}
                                 onModifyCallback={ingredientModifier} />            }
