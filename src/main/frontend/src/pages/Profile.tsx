@@ -11,7 +11,6 @@ export default function Profile() {
             <Stack direction="row" sx={{mt: 2}}>
                 <Typography sx={{fontStyle: "italic"}}>{user?.username} - {user?.email}</Typography>
             </Stack>
-
         </Stack>
     </Container>)
 }
