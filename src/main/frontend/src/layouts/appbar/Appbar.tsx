@@ -74,6 +74,10 @@ export default function Appbar() {
                                     navigate("/my-account")
                                     handleClose();
                                 }}>Profile</MenuItem>
+                                <MenuItem onClick={() => {
+                                    navigate("/logout")
+                                    handleClose();
+                                }}>Log out</MenuItem>
                             </Menu>
                         </div>
                     )}

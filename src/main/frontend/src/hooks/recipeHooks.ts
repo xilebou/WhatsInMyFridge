@@ -1,8 +1,9 @@
 import useSWR from "swr";
 import type {Recipe} from "../models/Recipe.ts";
+import authFetch from "./authRequest.ts";
 
 const fetcher = async (input: RequestInfo | URL, init?: RequestInit) => {
-    const res = await fetch(input, init);
+    const res = await authFetch(input, init);
     return await res.json();
 };
 
@@ -55,13 +56,13 @@ export function useRecipeAdder() {
             },
             body: JSON.stringify(recipe)
         }
-        return await fetch(`${import.meta.env.BASE_URL}api/recipes`, request);
+        return await authFetch(`${import.meta.env.BASE_URL}api/recipes`, request);
     }
 }
 
 export function useRecipeCooker(uuid: string) {
     return async function () {
-        return await fetch(`${import.meta.env.BASE_URL}api/recipes/cook/${uuid}`, {
+        return await authFetch(`${import.meta.env.BASE_URL}api/recipes/cook/${uuid}`, {
             method: "POST"
         });
     }

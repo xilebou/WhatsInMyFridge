@@ -3,6 +3,7 @@ package xyz.fabcode.whatsinmyfridge;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import xyz.fabcode.whatsinmyfridge.data.entities.Ingredient;
 import xyz.fabcode.whatsinmyfridge.data.entities.Pantry;
@@ -30,6 +31,7 @@ public class Seeder implements CommandLineRunner {
     private final IngredientRepository ingredientRepository;
     private final PantryIngredientRepository pantryIngredientRepository;
     private final RecipeRepository recipeRepository;
+    private final PasswordEncoder passwordEncoder;
 
     @Override
     public void run(String... args) throws Exception {
@@ -43,6 +45,9 @@ public class Seeder implements CommandLineRunner {
         User user = new User();
         user.setUsername("testuser");
         user.setEmail("testuser@example.com");
+        user.setUuid(UUID.randomUUID());
+        user.setPasswordHash(passwordEncoder.encode("password"));
+        user.setEnabled(true);
         userRepository.save(user);
 
         Pantry pantry = new Pantry();

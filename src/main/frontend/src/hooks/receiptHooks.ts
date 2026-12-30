@@ -1,8 +1,9 @@
 import type {ReceiptResult} from "../models/Receipt.ts";
+import authFetch from "./authRequest.ts";
 
 export async function getReceiptResult(file: File): Promise<ReceiptResult> {
     const base64string = await convertTobase64String(file);
-    const res = await fetch(`${import.meta.env.BASE_URL}api/vision`, {
+    const res = await authFetch(`${import.meta.env.BASE_URL}api/vision`, {
         method: "POST",
         body: base64string
     });

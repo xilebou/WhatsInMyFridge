@@ -41,13 +41,19 @@ export default function AddRecipePage() {
     function handleForm() {
         const instructions = document.getElementById("recipe-instructions") as any;
         const recipeName = document.getElementById("recipe-name") as any;
+        const cookTime = document.getElementById("recipe-cooktime") as any;
+        const preparationTime = document.getElementById("recipe-preparationTime") as any;
+        const portions = document.getElementById("recipe-portions") as any;
 
         const recipe: Recipe = {
             imageURL: imageValueRef.current ?? "",
             ingredients: ingredients.map(i => i.ref.current),
             instructions: instructions.value ?? "",
             name: recipeName.value ?? "",
-            uuid: null
+            uuid: null,
+            cookTime: parseInt(cookTime.value) ?? 0,
+            preparationTime: parseInt(preparationTime.value) ?? 0,
+            portions: parseInt(portions.value) ?? 0
         }
         addRecipe(recipe)
     }
@@ -113,6 +119,21 @@ export default function AddRecipePage() {
                             id="recipe-source"
                             name="recipe-source"
                             label="Source"
+                        />
+                        <TextField
+                            id="recipe-cooktime"
+                            name="recipe-cooktime"
+                            label="Temps de cuisson"
+                        />
+                        <TextField
+                            id="recipe-preparationTime"
+                            name="recipe-preparationTime"
+                            label="Temps de préparation"
+                        />
+                        <TextField
+                            id="recipe-portions"
+                            name="recipe-portions"
+                            label="Portions"
                         />
                         <Button type="submit" form="recipe-form" variant="contained"
                                 onClick={handleForm}
