@@ -69,7 +69,8 @@ public class AuthConfiguration {
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests((authorize) -> authorize
                         .requestMatchers("/api/auth").permitAll()
-                        .anyRequest().permitAll()
+                        .requestMatchers("/api/auth/**").authenticated()
+                        .anyRequest().authenticated()
                 )
                 .oauth2ResourceServer((oauth2) -> oauth2
                         .jwt((jwt) -> jwt.jwtAuthenticationConverter(jwtAuthenticationConverter)));
