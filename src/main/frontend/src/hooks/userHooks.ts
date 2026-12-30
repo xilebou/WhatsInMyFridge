@@ -21,7 +21,7 @@ export async function getJWT(username: string, password: string) {
     const request: RequestInit = {
         method: "POST",
         headers: {
-            "Content-Type":  "application/json"
+            "Content-Type": "application/json"
         },
         body: JSON.stringify(login)
     }
@@ -34,4 +34,20 @@ export function useCurrentUser(): User | null {
     if (error) return null;
     if (isLoading) return null;
     return data;
+}
+
+export type ModifyPasswordRequest = {
+    username: string, currentPassword: string, newPassword: string, newPasswordConfirm: string
+}
+
+export async function modifyUserPassword(requestBody: ModifyPasswordRequest): Promise<boolean> {
+    const request: RequestInit = {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(requestBody)
+    }
+    const res = await fetch("api/auth/modify-password", request);
+    return res.ok;
 }

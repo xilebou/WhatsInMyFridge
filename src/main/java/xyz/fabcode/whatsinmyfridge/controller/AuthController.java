@@ -6,6 +6,7 @@ import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.web.bind.annotation.*;
+import xyz.fabcode.whatsinmyfridge.data.dtos.ModifyPasswordRequest;
 import xyz.fabcode.whatsinmyfridge.data.dtos.UserDTO;
 import xyz.fabcode.whatsinmyfridge.services.UserService;
 import xyz.fabcode.whatsinmyfridge.services.auth.AuthService;
@@ -13,6 +14,7 @@ import xyz.fabcode.whatsinmyfridge.services.auth.JWTService;
 
 @RestController
 @RequestMapping("/api/auth")
+@CrossOrigin
 public class AuthController {
 
     private final UserService userService;
@@ -47,6 +49,13 @@ public class AuthController {
     @GetMapping("/current")
     public ResponseEntity<UserDetails> getCurrentUser(@RequestHeader String authorization) {
         String subject = jwtDecoder.decode(authorization.replaceAll("Bearer ", "")).getSubject();
-        return ResponseEntity.status(200).body(userService.loadUserByUsername(subject));
+        UserDetails dto = userService.loadUserByUsername(subject);
+        return ResponseEntity.status(200).body(dto);
+    }
+
+    @PostMapping("/modify-password")
+    public ResponseEntity<Void> modifyUserPassword(@RequestBody ModifyPasswordRequest modifyPasswordRequest) {
+        boolean success = userService.modifyPassword(modifyPasswordRequest);
+        return ResponseEntity.status(success ? 200: 400).build();
     }
 }
