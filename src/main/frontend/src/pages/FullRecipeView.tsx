@@ -15,6 +15,7 @@ export default function FullRecipeView() {
     const cooker = useRecipeCooker(r?.uuid ?? "");
     const [cookable, setCookable] = useState(null);
     const [cookWarningDialogOpen, setCookWarningDialogOpen] = useState(false);
+    const [uncookWarningDialogOpen, setUncookWarningDialogOpen] = useState(false);
     canCookRecipe(r?.uuid ?? "")
         .then(res => res.json())
         .then(setCookable);
@@ -76,7 +77,9 @@ export default function FullRecipeView() {
                         <Button
                             disabled={!cookModeOn}
                             color={"secondary"}
-                            onClick={uncook}
+                            onClick={() => {
+                                setUncookWarningDialogOpen(true);
+                            }}
                         >Annuler</Button>
                         <Button
                             disabled={cookModeOn}
@@ -93,6 +96,17 @@ export default function FullRecipeView() {
                 open={cookWarningDialogOpen}
                 setOpen={setCookWarningDialogOpen}
                 message={"Attention! Vous n'avez peut-être pas tous les ingrédients nécéssaire pour cuisiner cette recette. Les ingrédients que vous avez seront quand même déduits. Voulez vous procéder?"}/>
+            <WarningConfirmDialog
+                onAgree={uncook}
+                onDisagree={() => {}}
+                open={uncookWarningDialogOpen}
+                setOpen={setUncookWarningDialogOpen}
+                message={"" +
+                    "CETTE FONCTIONALITÉ N'EST PAS ENCORE IMPLÉMENTÉE" +
+                    "Les ingrédients utilisés dans la recette seront remis dans votre garde manger. Voulez-vous continuer?"}
+            >
+
+            </WarningConfirmDialog>
         </Container>
     );
 }

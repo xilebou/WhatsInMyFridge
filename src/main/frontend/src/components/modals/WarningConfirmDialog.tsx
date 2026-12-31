@@ -37,7 +37,7 @@ export default function WarningConfirmDialog({setOpen, open, onDisagree, onAgree
             role="alertdialog"
         >
             <DialogTitle id="alert-dialog-title">
-                {"Use Google's location service?"}
+                {"Attention"}
             </DialogTitle>
             <DialogContent>
                 <DialogContentText id="alert-dialog-description">
