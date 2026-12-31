@@ -1,9 +1,10 @@
-import {Button, Container, Divider, ListItemText, Stack, Typography} from "@mui/material";
+import {Alert, Button, Container, Divider, ListItemText, Stack, Typography} from "@mui/material";
 import {useParams} from "react-router";
 import {useEffect, useState} from "react";
-import {useRecipe, useRecipeCooker} from "../hooks/recipeHooks.ts";
+import {useRecipe, useRecipeCooker, canCookRecipe} from "../hooks/recipeHooks.ts";
 import type {Recipe} from "../models/Recipe.ts";
 import List from "@mui/material/List";
+import WarningConfirmDialog from "../components/modals/WarningConfirmDialog.tsx";
 
 export default function FullRecipeView() {
     const {recipeUuid} = useParams();
@@ -12,13 +13,22 @@ export default function FullRecipeView() {
     const r = recipe[0];
     const [cookModeOn, setCookModeOn] = useState(false);
     const cooker = useRecipeCooker(r?.uuid ?? "");
+    const [cookable, setCookable] = useState(null);
+    const [cookWarningDialogOpen, setCookWarningDialogOpen] = useState(false);
+    canCookRecipe(r?.uuid ?? "")
+        .then(res => res.json())
+        .then(setCookable);
     useEffect(() => {
         if (recipeData) {
             recipe[1](recipeData);
         }
-    }, [recipeData]);
+    }, [recipeData, cookModeOn]);
 
-    function cook() {
+    function cook(force: boolean) {
+        if (!cookable && !force) {
+            setCookWarningDialogOpen(true);
+            return;
+        }
         cooker()
         setCookModeOn(true);
     }
@@ -42,6 +52,10 @@ export default function FullRecipeView() {
                 />
                 <Stack sx={{flex: 1, flexGrow: 1}}>
                     <Typography variant="h3">{recipe[0]?.name ?? "Sans nom"}</Typography>
+                    {cookable !== null && <Alert severity={cookable? "success": "warning"}>
+                        {cookable? "Vous avez tous les ingrédients pour cuisiner cette recette!":
+                            "Il vous manque peut-être des ingrédients pour cuisiner cette recette"}
+                    </Alert> }
                     <Divider sx={{mb: 2}}/>
                     <Stack sx={{alignSelf: "flex-end"}}>
                         <Typography >Préparation: {recipe[0]?.preparationTime + "m"}</Typography>
@@ -68,12 +82,17 @@ export default function FullRecipeView() {
                             disabled={cookModeOn}
                             color={"primary"}
                             variant="outlined"
-                            onClick={cook}
+                            onClick={() => cook(false)}
                         >Cuisiner</Button>
-
                     </Stack>
                 </Stack>
             </Stack>
+            <WarningConfirmDialog
+                onAgree={() => cook(true)}
+                onDisagree={() => {}}
+                open={cookWarningDialogOpen}
+                setOpen={setCookWarningDialogOpen}
+                message={"Attention! Vous n'avez peut-être pas tous les ingrédients nécéssaire pour cuisiner cette recette. Les ingrédients que vous avez seront quand même déduits. Voulez vous procéder?"}/>
         </Container>
     );
 }

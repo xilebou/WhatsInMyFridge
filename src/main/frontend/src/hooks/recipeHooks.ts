@@ -67,3 +67,7 @@ export function useRecipeCooker(uuid: string) {
         });
     }
 }
+
+export async function canCookRecipe(uuid: string) {
+    return await fetch(`${import.meta.env.BASE_URL}api/recipes/cancook/${uuid}`);
+}

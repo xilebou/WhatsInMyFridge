@@ -93,4 +93,10 @@ public class RecipeController {
         boolean success = recipeCookerService.unCookRecipe(recipeUuid);
         return ResponseEntity.status(success ? 200: 400).body(null);
     }
+
+    @GetMapping("/cancook/{recipeUuid}")
+    public ResponseEntity<Boolean> canCookRecipe(@PathVariable UUID recipeUuid) {
+        boolean success = recipeCookerService.canDoRecipeFully(recipeUuid);
+        return ResponseEntity.status(200).body(success);
+    }
 }

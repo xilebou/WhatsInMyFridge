@@ -27,11 +27,21 @@ public class RecipeCookerService {
         this.cookMapper = cookMapper;
     }
 
+    public boolean canDoRecipeFully(UUID recipeUuid) {
+        RecipeDTO recipe = recipeService.getRecipeByUuid(recipeUuid);
+        try {
+            getIngredientsNecessaryForRecipe(recipe);
+        } catch (InsufficientIngredientAmountException e) {
+            return false;
+        }
+        return true;
+    }
+
     public boolean cookRecipe(UUID recipeUuid) {
         RecipeDTO recipe = recipeService.getRecipeByUuid(recipeUuid);
         Collection<IngredientDTO> ingredientsNecessary;
         try {
-            ingredientsNecessary = getIngredientsNecessaryForRecipe(recipe);
+            ingredientsNecessary = getIngredientsNecessaryForRecipe(recipe, false);
         } catch (InsufficientIngredientAmountException e) {
             return false;
         }
@@ -45,6 +55,7 @@ public class RecipeCookerService {
         ingredientsNecessary.forEach(recipeIngredient -> {
             pantryIngredientService.updatePantryIngredient(UUID.fromString(recipeIngredient.getUuid()), (ingredient) -> {
                 ingredient.setQuantity(ingredient.getQuantity() - recipeIngredient.getQuantity());
+                if (ingredient.getQuantity() <= 0) ingredient.setQuantity(0);
                 return ingredient;
             });
         });
@@ -52,10 +63,14 @@ public class RecipeCookerService {
     }
 
     private Collection<IngredientDTO> getIngredientsNecessaryForRecipe(RecipeDTO recipeDTO) throws InsufficientIngredientAmountException {
+        return getIngredientsNecessaryForRecipe(recipeDTO, true);
+    }
+
+    private Collection<IngredientDTO> getIngredientsNecessaryForRecipe(RecipeDTO recipeDTO, boolean force) throws InsufficientIngredientAmountException {
         Collection<IngredientDTO> ingredients = new ArrayList<>();
         for (IngredientDTO i : recipeDTO.getIngredients()) {
             IngredientDTO pantryIngredient = pantryIngredientService.getIngredientFromGenericUuid(UUID.fromString(i.getUuid()));
-            if (pantryIngredient.getQuantity() < i.getQuantity()) throw new InsufficientIngredientAmountException();
+            if (force && pantryIngredient.getQuantity() < i.getQuantity()) throw new InsufficientIngredientAmountException();
             pantryIngredient.setQuantity(i.getQuantity());
             ingredients.add(pantryIngredient);
         }
