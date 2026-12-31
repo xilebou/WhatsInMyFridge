@@ -13,12 +13,11 @@ export default function AllRecipesView() {
     return (
         <Container>
             <Stack>
-                <Typography variant="h2" sx={{mt:2}}>Mes recettes</Typography>
-                <Divider/>
+                <Typography variant="h2">Mes recettes</Typography>
+                <Divider sx={{mb: 4}}/>
                 <Box
                     sx={{display: "flex",
                         flexDirection: "row-reverse",
-                        backgroundColor: "lightgray",
                         border: "1px solid black"
                     }}>
                     <FormControlLabel control={<Checkbox

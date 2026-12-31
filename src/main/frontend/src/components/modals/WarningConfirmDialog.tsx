@@ -45,10 +45,14 @@ export default function WarningConfirmDialog({setOpen, open, onDisagree, onAgree
                 </DialogContentText>
             </DialogContent>
             <DialogActions>
-                <Button onClick={handleDisagree} autoFocus>
+                <Button onClick={handleDisagree}
+                        color="warning"
+                        autoFocus>
                     Annuler
                 </Button>
-                <Button onClick={handleAgree}>
+                <Button onClick={handleAgree}
+                        variant={"contained"}
+                >
                     Continuer
                 </Button>
             </DialogActions>

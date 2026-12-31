@@ -22,8 +22,9 @@ export default function Dashboard() {
     const navigate = useNavigate();
 
     return (
-        <Container sx={{py: 4}}>
-            <Typography variant="h2" sx={{mb: 4}}>Tableau de bord</Typography>
+        <Container>
+            <Typography variant="h2">Tableau de bord</Typography>
+            <Divider sx={{mb: 4}}/>
             <Stack direction={{xs: "column", sm: "row"}} spacing={2}>
                 <StatCard label="Ingrédients dans le garde-manger" value={pantryIngredients.length}/>
                 <StatCard label="Recettes enregistrées" value={recipes.length}/>

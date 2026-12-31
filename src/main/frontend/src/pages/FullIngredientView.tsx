@@ -33,9 +33,9 @@ export default function FullIngredientView() {
 
 
     return (
-        <Container sx={{mt: 4}}>
+        <Container>
             <Stack direction={{xs: "column", md: "row"}} spacing={4}
-                   sx={{alignItems: "center", border: "2px solid blue", padding: 2, backgroundColor: "lightgrey"}}>
+                   sx={{alignItems: "center", padding: 2}}>
                 <img
                     srcSet={`${i?.imageURL}?w=164&h=164&fit=crop&auto=format&dpr=2 2x`}
                     src={`${i?.imageURL}?w=600h=600&fit=crop&auto=format`}
@@ -55,7 +55,7 @@ export default function FullIngredientView() {
                     </Typography>
                 </Stack>
             </Stack>
-            <Button onClick={() => setItemEditOpen(true)}>Modifier cet item</Button>
+            <Button sx={{padding: 2}} onClick={() => setItemEditOpen(true)}>Modifier cet item</Button>
             <Divider sx={{marginBottom: 2, marginTop: 5}}/>
             <AllItemsView hook={recipeFunction} itemComponent={RecipeComponent} />
             {itemEditOpen &&

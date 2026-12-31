@@ -6,7 +6,7 @@ export default function Profile() {
     const user = useCurrentUser();
 
     return (<Container>
-        <Typography variant={"h2"} sx={{mt: 2}}>Mon profil</Typography>
+        <Typography variant={"h2"}>Mon profil</Typography>
         <Divider sx={{mb: 5}}/>
         <Stack spacing={3}>
             <Stack direction="row" sx={{mt: 2}}>

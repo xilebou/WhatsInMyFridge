@@ -39,9 +39,9 @@ export default function FullRecipeView() {
     }
 
     return (
-        <Container sx={{mt: 4}}>
+        <Container sx={{backgroundColor: "background.paper"}}>
             <Stack direction={{xs: "column", md: "row"}} spacing={4}
-                   sx={{alignItems: "center", border: "2px solid blue", padding: 2, backgroundColor: "lightgrey"}}>
+                   sx={{alignItems: "center", padding: 2}}>
                 <img
                     srcSet={`${r?.imageURL}?w=164&h=164&fit=crop&auto=format&dpr=2 2x`}
                     src={`${r?.imageURL}?w=600h=600&fit=crop&auto=format`}
@@ -76,15 +76,16 @@ export default function FullRecipeView() {
                     <Stack direction={{xs: "column", md: "row"}} sx={{alignSelf: "flex-end", justifySelf: "flex-end"}}>
                         <Button
                             disabled={!cookModeOn}
-                            color={"secondary"}
+                            color="warning"
+                            variant="outlined"
                             onClick={() => {
                                 setUncookWarningDialogOpen(true);
                             }}
                         >Annuler</Button>
                         <Button
                             disabled={cookModeOn}
-                            color={"primary"}
-                            variant="outlined"
+                            color="success"
+                            variant="contained"
                             onClick={() => cook(false)}
                         >Cuisiner</Button>
                     </Stack>
