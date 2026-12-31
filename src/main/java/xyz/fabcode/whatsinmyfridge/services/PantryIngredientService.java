@@ -46,11 +46,14 @@ public class PantryIngredientService {
                 if (generic == null) {
                     generic = createdIngredientEntity.getGeneric();
                     ingredientService.addIngredient(generic);
+                } else {
+                    generic.setName(ingredientDTO.getName());
                 }
             } catch (HttpClientErrorException.NotFound e) {
                 generic = createdIngredientEntity.getGeneric();
                 ingredientService.addIngredient(generic);
             }
+            applyDefaultServingForNewGeneric(createdIngredientEntity, ingredientDTO, generic);
             createdIngredientEntity.setGeneric(generic);
         } else {
             Ingredient generic = ingredientService.getIngredientWithUuid(ingredientDTO.getGenericUuid());
@@ -66,6 +69,18 @@ public class PantryIngredientService {
         } else {
             pantryIngredientRepository.save(createdIngredientEntity);
         }
+    }
+
+    /**
+     * The frontend cannot multiply by the default serving when the generic ingredient is
+     * created from the barcode, so the backend applies it when the user entered a plain count.
+     */
+    private void applyDefaultServingForNewGeneric(PantryIngredient pantryIngredient, IngredientDTO ingredientDTO, Ingredient generic) {
+        if (generic.getUnit() == null || generic.getUnit() == Ingredient.QuantityUnit.UNIT) return;
+        String unit = ingredientDTO.getUnit();
+        if (unit != null && !unit.isBlank() && !unit.trim().equalsIgnoreCase("UNIT")) return;
+        double serving = generic.getDefaultServing() > 0 ? generic.getDefaultServing() : 1;
+        pantryIngredient.setQuantity(pantryIngredient.getQuantity() * serving);
     }
 
     @Transactional

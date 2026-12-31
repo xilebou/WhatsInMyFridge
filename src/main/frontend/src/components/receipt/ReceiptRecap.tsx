@@ -38,7 +38,8 @@ function useIngredientFromBarcodeAndName(barcodes: string[], names: string[], am
             name: names[i],
             genericUuid: undefined,
             pantryUuid: "",
-            imageURL: ""
+            imageURL: "",
+            defaultServing: 1
         });
         i++;
     }

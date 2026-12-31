@@ -9,6 +9,7 @@ export type Ingredient = {
     genericUuid: string | undefined;
     pantryUuid: string;
     imageURL: string;
+    defaultServing?: number;
 }
 
 export const emptyIngredient: Ingredient = {
@@ -21,5 +22,6 @@ export const emptyIngredient: Ingredient = {
     pantryUuid: "",
     quantity: 0,
     unit: "UNIT",
-    uuid: ""
+    uuid: "",
+    defaultServing: 1
 }

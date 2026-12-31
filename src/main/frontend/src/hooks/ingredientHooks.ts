@@ -31,6 +31,13 @@ export function useGenericIngredients(): () => Promise<Ingredient[]> {
     }
 }
 
+export function applyDefaultServing(quantity: number, unit: string, generic: Ingredient | null | undefined): number {
+    if (!generic || !generic.unit || generic.unit === "UNIT") return quantity;
+    if (unit.trim().toUpperCase() !== "UNIT") return quantity;
+    const serving = generic.defaultServing && generic.defaultServing > 0 ? generic.defaultServing : 1;
+    return quantity * serving;
+}
+
 export function useIngredientAdder() {
     return async function (ingredient: Ingredient | Ingredient[]) {
         const request: RequestInit = {

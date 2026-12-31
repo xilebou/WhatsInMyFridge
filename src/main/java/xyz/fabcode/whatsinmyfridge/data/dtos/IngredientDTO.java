@@ -22,6 +22,7 @@ public class IngredientDTO {
     private UUID genericUuid;
     private UUID pantryUuid;
     private String imageURL;
+    private double defaultServing;
 
     @Override
     public boolean equals(Object o) {

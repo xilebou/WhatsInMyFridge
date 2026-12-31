@@ -170,4 +170,53 @@ class PantryIngredientServiceTest {
         assertNotNull(result);
         assertEquals(dto, result);
     }
+
+    @Test
+    void addPantryIngredientMultipliesByDefaultServingForNewGeneric() {
+        IngredientDTO dto = IngredientDTO.builder()
+                .barcode("123")
+                .name("Cereal")
+                .quantity(2.0)
+                .unit("UNIT")
+                .build();
+
+        PantryIngredient entity = new PantryIngredient();
+        entity.setQuantity(2.0);
+        Ingredient generic = new Ingredient();
+        generic.setUnit(Ingredient.QuantityUnit.G);
+        generic.setDefaultServing(250);
+
+        when(mapper.mapToEntity(dto)).thenReturn(entity);
+        when(ingredientService.createIngredientFromBarcode("123")).thenReturn(generic);
+        when(pantryIngredientRepository.save(entity)).thenReturn(entity);
+
+        pantryIngredientService.addPantryIngredient(dto);
+
+        assertEquals(500.0, entity.getQuantity());
+        assertEquals(generic, entity.getGeneric());
+    }
+
+    @Test
+    void addPantryIngredientDoesNotMultiplyWhenUnitIsGivenInGenericUnit() {
+        IngredientDTO dto = IngredientDTO.builder()
+                .barcode("123")
+                .name("Cereal")
+                .quantity(333.0)
+                .unit("G")
+                .build();
+
+        PantryIngredient entity = new PantryIngredient();
+        entity.setQuantity(333.0);
+        Ingredient generic = new Ingredient();
+        generic.setUnit(Ingredient.QuantityUnit.G);
+        generic.setDefaultServing(250);
+
+        when(mapper.mapToEntity(dto)).thenReturn(entity);
+        when(ingredientService.createIngredientFromBarcode("123")).thenReturn(generic);
+        when(pantryIngredientRepository.save(entity)).thenReturn(entity);
+
+        pantryIngredientService.addPantryIngredient(dto);
+
+        assertEquals(333.0, entity.getQuantity());
+    }
 }

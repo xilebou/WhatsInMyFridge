@@ -13,6 +13,7 @@ import xyz.fabcode.whatsinmyfridge.services.PantryIngredientService;
 import java.time.LocalDate;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.List;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -78,11 +79,11 @@ class PantryIngredientControllerTest {
                 .expiryDate(LocalDate.now().plusDays(5))
                 .build();
 
-        doNothing().when(pantryIngredientService).addPantryIngredient(any(IngredientDTO.class));
+        doNothing().when(pantryIngredientService).addPantryIngredients(any());
 
-        ResponseEntity<Void> response = pantryIngredientController.createPantryIngredient(dto);
+        ResponseEntity<Void> response = pantryIngredientController.createPantryIngredients(List.of(dto));
         assertEquals(HttpStatus.CREATED, response.getStatusCode());
-        verify(pantryIngredientService, times(1)).addPantryIngredient(dto);
+        verify(pantryIngredientService, times(1)).addPantryIngredients(List.of(dto));
     }
 
     @Test

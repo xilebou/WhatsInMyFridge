@@ -20,6 +20,7 @@ public class IngredientMapper {
         } catch (IllegalArgumentException e) {
             generic.setUnit(Ingredient.QuantityUnit.UNIT);
         }
+        generic.setDefaultServing(ingredientDTO.getDefaultServing());
         generic.setUuid(ingredientDTO.getGenericUuid());
 
         PantryIngredient pantryIngredient = new PantryIngredient();
@@ -46,6 +47,7 @@ public class IngredientMapper {
                 .expiryDate(pantryIngredient.getExpirationDate())
                 .genericUuid(pantryIngredient.getGeneric() != null ? pantryIngredient.getGeneric().getUuid(): null)
                 .imageURL(pantryIngredient.getImageURL())
+                .defaultServing(pantryIngredient.getGeneric() != null ? pantryIngredient.getGeneric().getDefaultServing() : 1)
                 .build();
     }
 
@@ -60,6 +62,7 @@ public class IngredientMapper {
                 .expiryDate(null)
                 .genericUuid(ingredient.getUuid())
                 .imageURL(null)
+                .defaultServing(ingredient.getDefaultServing())
                 .build();
     }
 
@@ -72,9 +75,16 @@ public class IngredientMapper {
 
         if (ingredient.getProductValue("categories") != null) generic.setDescription(ingredient.getProductValue("categories"));
         else generic.setDescription(ingredient.getCategories());
-        if (ingredient.getProductValue("generic_name") != null) generic.setName(ingredient.getProductValue("generic_name"));
-        else generic.setName(ingredient.getGenericName());
-        generic.setUnit(Ingredient.QuantityUnit.OTHER);
+        if (ingredient.getProductValue("generic_name") != null && !ingredient.getProductValue("generic_name").isEmpty()) generic.setName(ingredient.getProductValue("generic_name"));
+        else if (ingredient.getProductValue("name") != null && !ingredient.getProductValue("name").isEmpty()) generic.setName(ingredient.getProductValue("name"));
+        else generic.setName(ingredient.getCode());
+        try {
+            generic.setUnit(Ingredient.QuantityUnit
+                    .valueOf(ingredient.getProductValue("serving_quantity_unit").toUpperCase()));
+        } catch (IllegalArgumentException e) {
+            generic.setUnit(Ingredient.QuantityUnit.UNIT);
+        }
+        generic.setDefaultServing(Double.parseDouble(ingredient.getProductValue("serving_quantity")));
         generic.setUuid(UUID.randomUUID());
 
         PantryIngredient pantryIngredient = new PantryIngredient();

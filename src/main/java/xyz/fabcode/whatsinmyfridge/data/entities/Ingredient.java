@@ -23,4 +23,5 @@ public class Ingredient {
     @Enumerated(EnumType.STRING)
     private QuantityUnit unit;
     private String description;
+    private double defaultServing = 1;
 }

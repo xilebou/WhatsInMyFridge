@@ -7,7 +7,7 @@ import {emptyIngredient, type Ingredient} from "../models/Ingredient.ts";
 import {LocalizationProvider} from "@mui/x-date-pickers";
 import {AdapterDayjs} from "@mui/x-date-pickers/AdapterDayjs";
 import GenericIngredientPicker from "./GenericIngredientPicker.tsx";
-import {useIngredientAdder, useIngredientModifier, useIngredientRemover} from "../hooks/ingredientHooks.ts";
+import {applyDefaultServing, useIngredientAdder, useIngredientModifier, useIngredientRemover} from "../hooks/ingredientHooks.ts";
 
 export interface BetterItemEditType {
     ingredient: Ingredient,
@@ -34,17 +34,20 @@ export function IngredientEdit(itemEdit: BetterItemEditType = {ingredient: empty
         const formElement = document.getElementById("ingredient-form") as HTMLFormElement;
         const formData = new FormData(formElement);
         const f = Object.fromEntries(formData.entries());
+        const unit = f.unit?.toString() || "UNIT";
+        const rawQuantity = parseFloat(f.quantity as string) || 0;
         return {
             uuid: ingredient.uuid,
             barcode: f.barcode?.toString() || "",
             description: f.description?.toString() || "",
-            quantity: parseFloat(f.quantity as string) || 0,
-            unit: f.unit?.toString() || "UNIT",
+            quantity: isNew ? applyDefaultServing(rawQuantity, unit, genericIngredientRef.current) : rawQuantity,
+            unit,
             expiryDate: f.expiryDate?.toString() || "",
             name: f.name?.toString() || "",
             genericUuid: genericIngredientRef.current?.uuid,
             pantryUuid: "",
-            imageURL: imageValueRef?.current ?? ""
+            imageURL: imageValueRef?.current ?? "",
+            defaultServing: 1
         };
     }
 
