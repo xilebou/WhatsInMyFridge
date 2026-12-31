@@ -25,11 +25,11 @@ export default function ModifyPasswordForm({user}: {user : User | null}) {
 
     return (<form onSubmit={modifyPassword}>
         {Feedback && Feedback}
-        <Stack spacing={1}>
+        <Stack spacing={2} sx={{backgroundColor: "background.paper", mb: 2, p:2}}>
             <TextField type={"password"} label={"Mot de passe actuel"} id={"f-currentPassword"}/>
             <TextField type={"password"} label={"Nouveau mot de passe"} id={"f-newPassword"}/>
             <TextField type={"password"} label={"Confirmer le nouveau mot de passe"} id={"f-newPasswordConfirm"}/>
+            <Button sx={{sm: {alignSelf: "center"}, md: {alignSelf: "flex-end"}, width: 0.4}} type="submit" variant="contained">Modifier mon mot de passe</Button>
         </Stack>
-        <Button type={"submit"}>Modifier mon mot de passe</Button>
     </form>);
 }

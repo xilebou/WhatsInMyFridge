@@ -42,7 +42,7 @@ export default function LoginPage() {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                backgroundColor: "grey.100",
+                backgroundColor: "background.default",
                 p: 2,
             }}
         >
